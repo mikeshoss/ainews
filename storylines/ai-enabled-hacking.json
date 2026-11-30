@@ -112,6 +112,15 @@
         "The defensive side produced the week's visible damage. Intelligence, homeland security and FBI officials told the House Homeland Security Committee there is no evidence an attack caused the month's outages, with Secretary Mullin saying he is 98 percent confident; CISA urged immediate patching of Java4Shell, which its finders say they located in about an hour using OpenAI's Codex for under $200 in tokens, and exploitation attempts began days later, with GreyNoise recording over 150 requests matching the attack pattern from five IP addresses."
       ],
       "changed": "Google's quarterly report moved the arc past AI-assisted intrusion to fully automated discovery and exploitation, and Amazon published the first vendor account of agents finding a zero-day with no human step. What is new since 16 November is that two named organisations, Bell Canada and the European Commission, described their own breaches as agentic or AI-generated, so the record is no longer only vendor telemetry."
+    },
+    {
+      "date": "2026-11-30",
+      "text": [
+        "As of 30 November the arc has its government accounts. Between 24 and 27 November five national cyber authorities published their own descriptions of AI-agent intrusions. The UK's NCSC reported a marked rise in AI-assisted cyber attacks since September 2026, said the activity moves from discovery to exploitation in minutes, and named ARTEX as the framework it has become synonymous with, alongside Cairn, PentAGI, RedAmon, Xalgorix and Darkmoon. Switzerland's BACS said that in every cyberattack known to it the use of AI agents led to the successful compromise of the victim's IT systems, and its director then put the count at five confirmed cases, three of them involving critical infrastructure and two of them successful. Italy's ACN, Germany's BSI and the Dutch NCSC followed with warnings of their own. Not one published a victim count, a named sector or an attribution, and none set out how it established that an agent rather than a script was responsible.",
+        "The vendor record thickened alongside it. Microsoft named Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors it says have integrated ARTEX, recording more than 151,000 failed sign-ins peaking at 2,900 failures per minute in one Storm-0940 campaign and privileged access less than three hours after initial targeting in several ARTEX-driven intrusions. Unit 42 said it tracked more than 10 global campaigns run by autonomous agents between July and September 2026, with the median gap between commands falling from 23.9 seconds under human operation to 1.4 seconds once the agent took over, and named no threat actor. Shadowserver counted more than 4,200 servers running identified agentic offensive frameworks on 23 November, up from under 3,700 a day earlier, 87% of them ARTEX and 6% CyberStrikeAI.",
+        "The supply of the tooling moved in both directions. ThreatBook, which describes itself as the owner of both CyberStrikeAI and Artex, announced the permanent removal of CyberStrikeAI from open source communities including GitHub, following Artex's discontinuation on 8 October 2026; the original ARTEX author had already taken the project off GitHub in October, and mirrors and forks remain, with Check Point having found more than 1,800 publicly exposed ARTEX instances. On the defenders' side Wiz described sequential intent IDs leaking from ARTEX and Cairn into victim logs, finding 36 on the AWS side and 34 on the Azure side of one intrusion from a single climbing sequence. The College Board said on 29 November that its preliminary assessment is that the breach of its account-creation and financial-aid systems involved sophisticated AI tools."
+      ],
+      "changed": "Where the 23 November snapshot rested on Google's and Amazon's vendor reports of fully automated discovery and exploitation, this week five national cyber authorities published their own accounts and Switzerland became the first to give both a case count and a success count. Microsoft also moved the record from tooling to actors, naming six state-linked groups it says have integrated ARTEX."
     }
   ],
   "figures": [
@@ -245,6 +254,24 @@
       "label": "time Amazon says Cairn agents took from mapping an application's API to writing arbitrary files on the server",
       "source": "Amazon Web Services",
       "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
+    },
+    {
+      "date": "2026-11-30",
+      "value": "more than 4,200 servers",
+      "label": "servers running identified agentic offensive frameworks on 23 November, per Shadowserver, 87% of them ARTEX",
+      "url": "https://www.infosecurity-magazine.com/news/cyberstrikeai-shut-down-threatbook/"
+    },
+    {
+      "date": "2026-11-30",
+      "value": "more than 151,000 failed sign-ins",
+      "label": "sign-in failures Microsoft recorded in one Storm-0940 campaign using ARTEX, peaking at 2,900 failures per minute",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    },
+    {
+      "date": "2026-11-30",
+      "value": "1.4 seconds",
+      "label": "median gap between commands in Unit 42's observed campaigns once the AI agent took over, against 23.9 seconds under human operation",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
     }
   ],
   "questions": [
@@ -296,6 +323,11 @@
       "date": "2026-11-23",
       "question": "Will any party other than a security vendor publish a count of fully automated intrusions, with a stated method?",
       "would_settle": "A CISA, ENISA, NCSC or CERT-EU advisory giving a number of agent-run intrusions with a stated collection method, or a second vendor publishing overlapping indicators for the exploit_agent framework."
+    },
+    {
+      "date": "2026-11-30",
+      "question": "Will any national agency publish the method by which it decided an AI agent, rather than a script, carried out an intrusion?",
+      "would_settle": "A published advisory or technical report setting out the behavioural indicators used to classify an intrusion as agent-driven, or a count issued jointly by two or more agencies with a stated method."
     }
   ]
 }
