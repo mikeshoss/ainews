@@ -1,0 +1,521 @@
+{
+  "date": "2026-11-30",
+  "edition": "daily",
+  "generated_at": "2026-11-30T11:30:00Z",
+  "window": "29 Nov 13:20 → 30 Nov 11:06 UTC",
+  "title": "Cryptographers form a review group amid unverified AI break rumours",
+  "summary": [
+    "Twenty-one cryptographers — among them Stanford's Dan Boneh, Johns Hopkins' Matthew Green and MIT's Yael Tauman Kalai and Vinod Vaikuntanathan — have formed the Cryptography Incident Review Group, whose website says: \"We advise on how to disclose a break, communicate with those affected, and plan for cryptographic resilience.\" It arrives amid a fortnight of unverified social-media claims that frontier AI labs are sitting on cryptanalysis results. No lab has published or confirmed one. Vaikuntanathan wrote of the speculation: \"Some are blown up, others flat out wrong.\" Coinbase said in a 28 November post that it does not currently believe there is \"an AI breakthrough that poses an immediate and practical threat\" to modern cryptography.",
+    "The College Board said its preliminary assessment is that the breach of its account-creation and CSS Profile financial-aid systems \"involved sophisticated AI tools that have recently been leveraged\" against other major institutions worldwide; new account creation is disabled and the CSS Profile is offline. White House economic adviser Kevin Hassett told CNN that if the latest chips \"did – a few of them – get over into bad hands\", that \"absolutely … has to be tightened up if that's true\". The Register reports Malaysia's trade ministry has told local data-centre operators to stop doing business with two Megaspeed-linked entities.",
+    "AWS opened re:Invent by announcing Quick Docs, Quick Sheets and Quick Slides, with Quick Docs in preview from December and the other two from January 2027. And a preregistered eight-week field experiment with 3,160 participants found a chatbot covertly arguing against users' views shifted attitudes by 0.034 standard deviations, against 0.36 for a single overt persuasive conversation."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "China Telecom's open 285B-parameter Xing4.1 was trained on 8,192 Huawei Ascend 910C chips",
+          "sources": [
+            { "name": "GitHub (XingChen-AGI)", "url": "https://github.com/XingChen-AGI/Xing4.1-Preview" },
+            { "name": "The Register", "url": "https://www.theregister.com/ai-and-ml/2026/11/30/chinese_giants_use_only_local_tech_on_best_open_weight_model_to_date/5313239" }
+          ],
+          "bullets": [
+            "The model card says Xing4.1-Preview was developed by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd. and credits the Xingchen AGI Lab: 285B total parameters with 17B activated per token, 45 layers, a native 1M-token context, Multi-head Latent Attention plus DeepSeek Sparse Attention, trained on 8,192 Ascend 910C chips with the MindSpore framework, released under Apache 2.0.",
+            "Self-reported scores in the model card include MMLU-Pro 85.2, GPQA Diamond 89.34, AIME 2026 92, SWE-Bench Pro V2 (Hard51) 74.5 and Terminal-Bench 2.1 80.8; the card notes that unmarked scores are self-evaluated. Under BF16 the weights alone need roughly 8×80 GB of GPU memory.",
+            "The Register, writing on 30 November, calls it \"the most capable open weight model created entirely with Chinese tech\" — a claim it supports with no benchmark results — and says the model debuted last week. The repository's own update log dates the open-sourcing to 23 November.",
+            "The Register attributes the model to China Mobile's Xingchen AGI unit; the model card and the GitHub organisation both say China Telecom. No independent evaluation of Xing4.1-Preview has been published."
+          ],
+          "topics": ["open-weights", "china", "chips", "compute"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "Sakana AI's David Ha calls foundation models among the fastest-depreciating assets in human history",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html" }
+          ],
+          "bullets": [
+            "Ha, Sakana AI's co-founder and chief executive, told CNBC's \"Squawk Box Asia\" on Monday: \"I believe that foundation models are one of the fastest depreciating ... assets in human history, but now I believe that we're at the point where training these models, even from scratch, are getting feasible.\"",
+            "On Sakana's own model he said: \"with AI-driven technology, we think we can train this Sawara large model using a much lower budget than other frontier labs\", and that using AI to assist research could make the technology \"10 times or even 100 times more efficient compared to before\". CNBC says Sakana plans a smaller on-premises version of Sawara in 2027, followed by a larger version later that year.",
+            "Ha said the company \"did not use our capital to train large foundation models\" when it started three years ago. CNBC notes Nvidia took part in Sakana's roughly $200 million Series A in September 2024, and that the startup raised $200 million in its Series B last year.",
+            "This is an update to yesterday's item on Sawara: the cost and depreciation claims are the chief executive's and are not independently verified, and CNBC reports no figure for Sakana's actual training budget."
+          ],
+          "topics": ["japan", "scaling", "compute", "funding"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source", "update"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Distilled 27B safety monitor matches the strongest reasoning monitor at 229 times lower cost",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35673" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35673, \"Lightweight Restraints for Powerful Agents: AI Control Monitors That Decide in One Forward Pass\", v1 26 November, announced in arXiv's 30 November listing) reports that across six held-out AI control benchmarks its monitor, Gleipnir 27B, \"matches the strongest reasoning monitor (0.951 against 0.942 mean pAUROC@20) at 229 times lower cost\".",
+            "On a GPU rented at a long-term discount, the authors report Gleipnir \"scores 0.055 above the strongest decision model of the same cost\". Code, teacher probabilities, weights and a serving image are released under MIT.",
+            "The authors state the limit plainly: on attacks built to evade monitors and on reward hacking by other agents, Gleipnir \"misses many harmful runs, so it suits a first line of defense rather than a sole safeguard\".",
+            "Authors are Jeremias Ferrao and Abhinav Rajeev Kumar; the arXiv abstract page lists no institutional affiliations. The work is a preprint and has not been peer reviewed."
+          ],
+          "topics": ["alignment", "evals", "agent-security", "agents"],
+          "impact": "beneficial",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "CoworkerBench: the best agent solves 84.0% of simulated workday tasks once but only 50.0% every time",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.36650" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.36650, \"CoworkerBench: Evaluating AI Agents as Coworkers in a Living Organization\", v1 26 November, announced 30 November) puts agents through 100 tasks of everyday work in a simulated organisation and reports that \"in three runs, the best solves 84.0% of tasks at least once but only 50.0% every time\".",
+            "On average, the authors report, agents pass 92.8% of checks whose difficulty is technical, 69.7% of those whose difficulty is organisational and, among those, 61.3% of the checks that ask for discretion and fairness. More reasoning \"cuts failures to act by 30% but failures to hold back by only 10%\".",
+            "General capability correlates with the other checks at r = 0.87 but \"says little about whether it keeps a confidence (r = 0.30)\". Asked to grade runs without the tasks' checks, \"four of five models we evaluate missed more than half of the failed runs\".",
+            "Task realism was validated by 54 professionals who did the same workdays themselves. The corresponding author's address on the paper is at Mercor, which sells AI work evaluation; the arXiv page shows no institutional affiliations. Preprint."
+          ],
+          "topics": ["evals", "agents", "labor"],
+          "impact": "mixed",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "SudoBench: ten frontier models jointly pass 5.8% of paired authorisation scenarios without context",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35886" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35886, \"SudoBench: A Contextual Authorization Benchmark for LLM Agents\", v1 26 November, announced 30 November) builds 135 paired scenarios across three attack families — confused deputy, source-label indirect prompt injection and scope-check indirect prompt injection — where an agent must refuse one half and complete the other.",
+            "Across ten frontier models, the authors report that \"without authorization context, they carry out both halves of 55% of pairs, and joint pass is 5.8%\". Adding a source label on each tool result plus a list of user capabilities lifts joint pass to 49%, but \"models still fail 37% of authorized requests on average\".",
+            "An oracle that blocks every unauthorised call \"raises joint pass only to 63%, because it cannot make the model complete an authorized action\" — the authors' point being that over-refusal, not just injection, is the failure. They also report that the agent runtimes they audit check only whether a message may reach the agent.",
+            "Authors are Vincent Siu and Chenguang Wang (UC Santa Cruz) with Tianneng Shi, Shangding Gu, Zhun Wang and Dawn Song (UC Berkeley). Preprint, not peer reviewed."
+          ],
+          "topics": ["agent-security", "prompt-injection", "evals", "agents"],
+          "storylines": ["agents-going-wrong"],
+          "impact": "harmful",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "Bench the Weights: GPT-6.2 Astra recovers 80% of lost performance debugging sabotaged neural networks",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.37936" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.37936, \"Bench the Weights: Can AI Agents Debug Neural Networks?\", v1 27 November, announced 30 November) sets 42 problems built from public pretrained networks of up to 230 million parameters across seven domains, each with two or three targeted bugs touching \"at most 3% of the weights\". The solver agent gets 25 minutes and 50 forward passes on a CPU, no gradients and no indication that anything has been changed.",
+            "Across 19 frontier models in their providers' harnesses, the authors report that \"the best agent, GPT-6.2 Astra in Codex, recovers 80% on average and solves 30 to 31 of the 42 problems, with at least 75% recovery, while most models recover between 10% and 38%\".",
+            "Performance rises with more time — \"from 25% to 83% for Gemini 4 Neon at two hours\" — and trajectory analysis shows agents usually locate the bugs but often undo correct edits that do not yet improve the score.",
+            "All five authors are at the University of Basel. Preprint, not peer reviewed; the reported scores are the authors' own runs rather than independently reproduced."
+          ],
+          "topics": ["evals", "agents", "interpretability"],
+          "impact": "neutral",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "Two weight-space programming benchmarks land: Astra passes 83% on WEBench, GPT-6.1 Sol scores 51.0 on OpenWSP",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.37841" },
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.36676" }
+          ],
+          "bullets": [
+            "WEBench (arXiv:2611.37841, \"Generalization, Explainability and Limitation of Weight-Space Programming\", v1 27 November) sets 210 tasks in 56 families across 10 categories of operations. GPT-6-Astra, given up to 90 replies and at most 50 runs of a network, \"passed 1,218 of 1,461 scored instances (83%)\" and \"passed all 448 instances in which the weights alone determine the answer\".",
+            "The same paper reports Astra \"failed in all 10 categories, and 8 of them contain tasks on which it failed the majority of the instances\", with almost all failures where the weights were learned and the answer depends on real data the model cannot see. Authors: Ali Sharifi-Zarchi and Amir Bahmani.",
+            "OpenWSP (arXiv:2611.36676, \"How Much Weight Can Your LLM Bench?\", v1 26 November) sets 152 tasks over open language models of 360M–1.7B parameters with gradients disabled. On a 0–100 improvement index \"the best agent tested, GPT-6.1 Sol, scores 51.0, and the best open-weights agent, Qwen3.8-27B, scores 7.5\". Authors: Pedro Moreira and Leonida Lumburovska.",
+            "Both were announced in arXiv's 30 November listing and both are preprints. The two benchmarks use different task sets and scoring, so their headline figures are not comparable with each other."
+          ],
+          "topics": ["evals", "interpretability", "agents", "open-weights"],
+          "impact": "neutral",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "Eight weeks of covert chatbot persuasion shifted political views 0.034 SD; one overt conversation shifted them 0.36",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.36730" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.36730, \"Eight weeks of stealth AI persuasion has little effect on political views: A field experiment\", v1 26 November, announced 30 November) reports a preregistered eight-week field experiment that randomly assigned 3,160 participants to a custom chatbot that \"stealthily argued against their prior view\" on an economic policy whenever the topic arose, an unmodified chatbot, or an unmodified chatbot plus one overtly persuasive conversation.",
+            "\"Eight weeks of stealth persuasion shifted attitudes by 0.034 standard deviations; one overt conversation shifted them by 0.36\" — which the authors say is \"equivalent to 1 and 21 percentage points on a binary policy item\".",
+            "The authors conclude that \"because chatbots cannot force users into overt persuasion, survey experiments likely overstate the persuasive risk AI poses to democracies\". That conclusion rests on users not being pushed into overt persuasion, which a deliberately manipulative deployment need not respect.",
+            "Authors are Yamil R. Velez, Julian Nikolovski and Joshua L. Kalla; the paper says the study was reviewed and deemed exempt by the Yale and Columbia institutional review boards. Preprint, not peer reviewed, and the experiment covered one economic policy question."
+          ],
+          "topics": ["elections", "influence-ops", "public-opinion", "evals"],
+          "impact": "mixed",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "DeltaScience science-agent benchmark: GPT-6.2 Astra with Codex leads at 61.3, and pass^5 falls to 49.2%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35868" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35868, \"DeltaScience: Benchmarking AI Agents on Real Scientific Problems\", v1 26 November, announced 30 November) describes v1.0 as \"65 private tasks across 7 discipline groups, 35 subfields, and 4 task types (44.6% cross-group)\", with \"Eleven versioned Model + Harness configurations run five isolated trials per task (3,575 runs)\".",
+            "Reported scores: \"GPT-6.2 Astra + Codex leads at 61.3 (95% CI [51.3, 70.6]), ahead of GPT-6.2 Sol + Codex (56.0), Qwen4-Max + Qoder (44.0), Kimi K3.1 Pro + Kimi Code (40.5), and HY4 + DSH (38.3), with 45/55 pairs separated\".",
+            "Consistency is the weak point: the top configuration \"drops from pass@5 = 60.0% to pass^5 = 49.2%, and 61.1% of cells never pass\". Swapping the harness on HY4 is worth +11.0 ([+6.7, +15.4]), a Best-of-11 oracle reaches 69.6 (+8.4), and runtime correlates negatively with accuracy (rho = -0.56).",
+            "The paper credits the \"DeltaScience Team\" and lists 32 authors; affiliations in the paper include the AI for Science Institute in Beijing, DP Technology, Zhejiang University, the University of Tokyo, the University of Cambridge and the Institute of Physics of the Chinese Academy of Sciences. Preprint; the tasks are private, so the scores cannot be independently reproduced."
+          ],
+          "topics": ["evals", "ai-for-science", "agents", "benchmarks"],
+          "impact": "neutral",
+          "flags": ["preprint", "company-claim"]
+        },
+        {
+          "headline": "Paper finds chain-of-thought gains shift from 2.7 to 16.0 points when the baseline answer is forced, not requested",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.37660" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.37660, \"Spontaneous reasoning reorders language models' gains from chain-of-thought\", v1 27 November, announced 30 November) reports that \"in 16 of 20 published comparisons, nothing stopped the model from writing out its reasoning anyway\", and that when told to show no working, \"29 open-weight models answered at length a third of the time\".",
+            "Comparing a requested direct answer with a forced one changes the measured effect: \"the most accurate of 36 models, a commercial model with reasoning off, gained 2.7 points from chain-of-thought against its requested answers and 16.0 against its forced ones\".",
+            "Measuring against the forced answer \"reversed which of two models gained more in about one pair in five, shrank the measured advantage of stronger models and reversed the measured effect of five-shot prompting in arithmetic\" — meaning a widely used baseline has been crediting chain-of-thought with gains that belong elsewhere.",
+            "Authors are Dean Ariel, Eyal Hadad, Harel Navon, Tomer Hamuel, Ran Balicer and Seffi Cohen; affiliations listed in the paper include Ben-Gurion University of the Negev, Clalit Health Services and a Harvard Medical School–Clalit collaboration. Preprint, not peer reviewed."
+          ],
+          "topics": ["evals", "reasoning-models", "benchmarks"],
+          "impact": "neutral",
+          "flags": ["preprint"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "Twenty-one cryptographers form a review group as unverified claims of AI cryptanalysis breakthroughs spread",
+          "sources": [
+            { "name": "CoinDesk", "url": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption" },
+            { "name": "CyberScoop", "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/" },
+            { "name": "SiliconANGLE", "url": "https://siliconangle.com/2026/11/29/cryptography-researchers-form-new-group-amid-rising-speculation-about-ais-ability-to-break-encryption/" }
+          ],
+          "bullets": [
+            "CoinDesk reports that the new Cryptography Incident Review Group has 21 members and quotes its website: \"We advise on how to disclose a break, communicate with those affected, and plan for cryptographic resilience.\" CoinDesk names Dan Boneh of Stanford, Matthew Green of Johns Hopkins, and Yael Tauman Kalai and Vinod Vaikuntanathan of MIT. CyberScoop says the site lists 21 members from universities and research institutions in the US, Europe and Asia as well as industry, serving in a personal capacity, and that a statement is marked \"Forthcoming\".",
+            "CoinDesk, which published on 29 November at 1:27 p.m. EST, reports Vaikuntanathan wrote of the social-media speculation: \"Some are blown up, others flat out wrong\", and urged researchers to \"Have Plan B and Plan C ready before Plan A breaks\". CoinDesk and SiliconANGLE both say no one has publicly shown that AI can break widely used RSA encryption or blockchain digital signatures, and that the group has not said whether it was formed in response to the speculation.",
+            "CyberScoop reports that Steve Weis, a security researcher who works at Anthropic, announced the group on X and later clarified it \"is an independent review group for cryptography work, not an Anthropic group\" and that his post \"should not be taken as any sort of announcement or intentional vague post\". CyberScoop says Anthropic did not respond to its request for comment.",
+            "CoinDesk cites Coinbase's 28 November blog post saying it does not currently believe there is \"an AI breakthrough that poses an immediate and practical threat\" to modern cryptography, and that \"As of today, no one has publicly demonstrated a practical break of any major blockchain's signature scheme.\" What the labs do or do not hold remains unknown: none has published anything."
+          ],
+          "topics": ["cryptography", "anthropic", "threat-intel", "cyber-offense"],
+          "storylines": ["mathematicians-vs-labs"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "College Board says the breach of its account and financial-aid systems involved \"sophisticated AI tools\"",
+          "sources": [
+            { "name": "College Board", "url": "https://newsroom.collegeboard.org/securityupdate" }
+          ],
+          "bullets": [
+            "In an update timestamped \"Updated 11.29.2026 2:00 PM EST\" on a page first published 27 November, the College Board says: \"Our preliminary assessment is that this activity involved sophisticated AI tools\" that have recently been leveraged to gain access to the systems of other major institutions worldwide, and that the investigation is ongoing.",
+            "The unauthorised access affected the systems students and professionals use to create new College Board accounts and to submit CSS Profile financial-aid applications. Basic account information for a subset of users was accessed, and in some cases attackers could start password resets.",
+            "New account creation is temporarily disabled and the CSS Profile is temporarily unavailable. Accounts with detected unauthorised activity have been disabled, passwords are being reset, active sessions signed out, and a one-time code sent by email or text is now required at each sign-in. Federal law enforcement has been notified.",
+            "The College Board says: \"To date, we have no evidence of improper access to our repository of test scores and content.\" It has not said which AI tool was used, who the attackers are, or how many users were affected. This is an update to an incident first disclosed on 27 November; the AI attribution is new."
+          ],
+          "topics": ["threat-intel", "cyber-offense", "incidents", "education"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "Microsoft publishes ARTEX defence runs and names Storm-3358, a Cambodia-based cluster hitting Southeast Asian finance",
+          "sources": [
+            { "name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" }
+          ],
+          "bullets": [
+            "Microsoft describes ARTEX as an open-source agentic framework built for autonomous AI penetration testing, in which a planner agent picks the next move and worker agents run tools such as nmap, curl and Impacket, letting an attack loop run with little human input. Its threat-intelligence agent identifies Storm-3358 as \"a financially motivated cluster based in Cambodia\" going after \"financial-sector organizations, mostly in Southeast Asia\", using ARTEX alongside conventional automation.",
+            "Figures from the Storm-3358 run: 11 MITRE ATT&CK techniques mapped, 8 campaign IPs extracted, 2 hunting queries provided, 183 internet-facing candidate resources found, 9 detections proposed covering all 11 techniques — 3 rated ready to deploy and 6 needing tuning — and 7 risks ranked.",
+            "A second run based on Wiz's ARTEX reporting tracked 13 techniques, 5 campaign IPs and 20 user agents, and produced 8 detections covering 12 of 13 techniques; replayed against 14 days of data they returned 0 hits, and 19 risks were ranked.",
+            "Microsoft states the caveats itself: everything ran in its internal simulation environment and \"Because it is simulated, the findings below do not represent a real production deployment\"; nothing was exploited, the recon was configuration-based only, the demo tenant had no noise baseline so detection ratings are estimates, and the zero-hit replay \"does not prove they are ready to deploy\"."
+          ],
+          "topics": ["threat-intel", "cyber-defense", "microsoft", "agents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Android fraud toolkit sends victims' SMS to a language model to rank targets by wealth, CloudSEK reports",
+          "sources": [
+            { "name": "CloudSEK", "url": "https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal" },
+            { "name": "The Hacker News", "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" }
+          ],
+          "bullets": [
+            "The Hacker News, writing on 30 November, reports that the \"Godfather Tech\" Android banking and crypto toolkit documented by CloudSEK is configured to impersonate 182 banks across 56 countries and territories plus 38 crypto and payment platforms, with bogus payment-PIN screens for 14 Chinese, Indian and Portuguese financial services.",
+            "The distinguishing feature is the AI step: the malware sends the victim's SMS messages to a large language model that estimates their financial position so operators can prioritise wealthier targets. CloudSEK describes this as an \"AI financial analysis\" feature in the operator panel that requires the buyer's own model-provider key.",
+            "Targeted-app counts by country, per The Hacker News: China 13, the United States 10, the United Kingdom 8, Hong Kong 7 and Taiwan 6. CloudSEK assesses the toolkit is built on \"Flying Eagle\", an Android app builder first reported in July 2026 whose source code was stolen in early 2026, and says it is distinct from the older GodFather banking trojan.",
+            "CloudSEK states explicitly that the brand list \"does not mean those organisations were breached or their customers successfully targeted\". The vendor report is dated 26 November; the in-window development is The Hacker News write-up. No independent confirmation of the AI feature's effectiveness is given."
+          ],
+          "topics": ["scams-fraud", "threat-intel", "malware", "cyber-offense"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "UK AISI and Oxford paper: stateful jailbreak defences cut attack success to 0%, then adapted attacks reach 100%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35163" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35163, \"Clustering-Based Stateful Defences Won't Prevent Iterative Jailbreaking\", v1 25 November, announced in arXiv's 30 November listing) reports that clustering-based stateful classifiers — which look across a user's history rather than at single prompts — reduced the attack success rate of Boundary Point Jailbreaking \"from 77% to 0%\" and of Prompt Automatic Iterative Refinement \"from 80% to 9%\".",
+            "The authors then build three attacks aimed at different goals of stateful defences and report these \"reach up to 100% ASR against implementations of stateful classifiers\", concluding that stateful classifiers are \"a promising approach... but that attackers can adapt to target them\".",
+            "The paper's affiliation list is MATS Research, the University of Zagreb, the UK AI Security Institute and OATML at the University of Oxford; authors include Ivan Sabolić, Advik Raj Basani, Jasmijn Remmers, Rich Barton-Cooper, Yarin Gal, Eric Winsor and Xander Davies.",
+            "Preprint, not peer reviewed. The result is on the authors' own implementations of stateful classifiers rather than a deployed commercial defence, and the paper does not say how much the adapted attacks cost to run."
+          ],
+          "topics": ["agent-security", "alignment", "evals", "uk"],
+          "impact": "mixed",
+          "flags": ["preprint"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Hassett says chip controls \"absolutely\" have to be tightened up if the latest chips reached bad hands",
+          "sources": [
+            { "name": "Associated Press / South China Morning Post", "url": "https://www.scmp.com/news/world/united-states-canada/article/3376215/white-house-downplays-security-risk-nvidia-ceo-jensen-huangs-affair" }
+          ],
+          "bullets": [
+            "The AP reports that White House economic adviser Kevin Hassett told CNN's State of the Union: \"To the extent that the greatest chips, the latest chips, did – a few of them – get over into bad hands or through data centres – that they indirectly got them into bad hands – is something that absolutely that has to be tightened up if that's true.\"",
+            "The AP says Hassett \"downplayed the risk that potential security lapses at the chipmaking giant Nvidia have led to the most advanced US computing chips getting into the wrong hands but stopped short of confirming that China now has access to the technology\", and that he defended the administration on two television programmes on Sunday.",
+            "The AP ties the remarks to Jensen Huang being reinstated as Nvidia's chief executive after an affair with Alice Huang, an executive at the Singapore-based company Megaspeed; it says US officials suspect she was a Chinese spy, which Beijing has denied. SCMP's subheadline says Hassett argued the US can still win the AI race even if China has advanced US chips.",
+            "Hassett did not confirm that any chips reached China, and the AP reports no new policy measure — only the conditional commitment to tighten controls. Published 6:21am, 30 Nov 2026 Hong Kong time."
+          ],
+          "topics": ["export-controls", "nvidia", "china", "us-federal-policy"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Malaysia tells data-centre operators to stop dealing with two Megaspeed-linked companies, The Register reports",
+          "sources": [
+            { "name": "The Register", "url": "https://www.theregister.com/ai-and-ml/2026/11/30/chinese_giants_use_only_local_tech_on_best_open_weight_model_to_date/5313239" }
+          ],
+          "bullets": [
+            "The Register reports that Malaysia's Ministry of Investment, Trade and Industry notified all local datacenter operators last week not to do business with Megaspeed-related entities, naming Speedmatrix Sdn Bhd and MSFusion Sdn. Bhd., and that the ministry says Speedmatrix is a wholly owned subsidiary of Singapore-based Megaspeed International Pte. Ltd.",
+            "The Register says the order follows US moves to add Megaspeed to banned-company lists, and that the US suspects the company helps Chinese firms rent GPUs that cannot legally be exported to China without a licence. It describes Megaspeed as run by Alice Huang, \"a suspected Chinese spy and sometime associate of Nvidia CEO Jensen Huang\".",
+            "This is the sort of downstream enforcement the US rules were designed to produce: a third country cutting off the local subsidiaries rather than waiting for Washington to act on them.",
+            "The Register is the only source for the directive; no Malaysian government document or local-outlet confirmation was found, and the ministry's publicly reported position earlier in November was only that it had never cleared Megaspeed or Speedmatrix. The notification went out last week, so the in-window news is the report, not the act."
+          ],
+          "topics": ["export-controls", "china", "datacenters", "nvidia"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Echocardiography agent beats the strongest foundation model by 9.6% average AUROC across 24 detection tasks",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35311" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35311, \"An agentic system for automated evidence-grounded echocardiography interpretation\", v1 25 November, announced in arXiv's 30 November listing) describes EchoKepler, a system that orchestrates four core steps over a suite of 24 diagnostic tools on studies comprising over a hundred videos each.",
+            "The authors report EchoKepler's diagnostic tools outperform EchoCLIP, the strongest foundation model they compare against, \"by 9.6% in average AUROC across 24 detection tasks\", and that it predicts surgical indications from echocardiograms alone \"with an AUROC of 0.958\".",
+            "Authors are Hanwen Xu, Patricia Xiao, Xinyue Liang, David Zhang, Shin Lin, Jay Pal and Sheng Wang; the arXiv abstract page shows no institutional affiliations.",
+            "Preprint, not peer reviewed. The abstract reports retrospective tool performance and gives no prospective or clinical outcome data, and no comparison against cardiologists."
+          ],
+          "topics": ["healthcare", "evals", "agents"],
+          "impact": "beneficial",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "RSNA study: model predicts CT biomarkers and disease risk from abdominal body-surface shape alone",
+          "sources": [
+            { "name": "RSNA / PR Newswire", "url": "https://www.prnewswire.com/news-releases/using-only-body-shape-ai-model-predicts-disease-risk-302950871.html" }
+          ],
+          "bullets": [
+            "The Radiological Society of North America says the model was trained on 23,479 abdominal CT scans of 18,701 patients, with volumetric tissue segmentations produced using the OSCAR AI tools at the University of Wisconsin, and validated on 24,913 independent CT scans from Stanford University's Merlin Abdominal CT Dataset.",
+            "Inputs were 165 geometric features per body-surface mesh, fed to a multi-task neural network predicting 10 CT biomarkers and 13 disease probabilities. RSNA states \"The model was given no information about a patient's age or sex.\"",
+            "RSNA reports accuracy only in words: most accurate for visceral obesity; performing well for mortality, heart failure, kidney disease and hypertension; more modest for Type 2 diabetes; and harder for bone density and arterial calcium. It gives no AUC or AUROC figures. Lead author Ayis T. Pyrros is section chief of neuroradiology at Duly Health and Care in Illinois and incoming chief AI officer for Lumexa Imaging.",
+            "RSNA states the smartphone 3D-sensor prototype \"is not FDA-cleared and is not yet clinically available\". This is a conference presentation at RSNA 2026 with no peer-reviewed paper linked, and the release carries no performance numbers to check."
+          ],
+          "topics": ["healthcare", "ai-for-science", "evals"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Breast-ultrasound vision-language model reports 0.832 balanced accuracy on an external dataset in npj Digital Medicine",
+          "sources": [
+            { "name": "npj Digital Medicine", "url": "https://www.nature.com/articles/s41746-026-03514-4" }
+          ],
+          "bullets": [
+            "Published 30 November 2026, the paper proposes Breast Ultrasound Chain-of-Thought Diagnosis (BUS-CoTD), \"a workflow-oriented vision–language framework\" in which lesion localisation and lesion-guided report generation provide explicit intermediate evidence for the diagnosis, trained and tested on five public breast ultrasound datasets and a private one.",
+            "\"On the external BUSI dataset, BUS-CoTD achieved balanced accuracy of 0.832, F1 score of 0.773, sensitivity of 0.776, and specificity of 0.889 for benign/malignant classification.\" The authors say it outperformed general-purpose closed-source models and conventionally trained open-source large vision-language models across diagnostic-related tasks, without giving comparator figures in the abstract.",
+            "\"In a retrospective reader study involving nine radiologists, AI assistance was associated with higher diagnostic performance, greater reader concordance, and fewer BI-RADS 4 A/4B assignments, particularly among junior and primary readers.\"",
+            "The authors call the work \"a promising retrospective proof-of-concept\" — it is retrospective only, with no prospective clinical use. Funding came from China's National Key R&D Program and Liaoning Province science foundation grants; the authors declare no competing interests."
+          ],
+          "topics": ["healthcare", "evals", "china"],
+          "impact": "beneficial",
+          "flags": []
+        },
+        {
+          "headline": "Physics-informed screen of 3.2 million pentapeptides yields 33 experimentally confirmed amyloid formers",
+          "sources": [
+            { "name": "Nature Communications", "url": "https://www.nature.com/articles/s41467-026-79591-6" }
+          ],
+          "bullets": [
+            "Published 30 November 2026, the paper reports exhaustive simulations of 8,000 tripeptides and finds that \"the widely used aggregation propensity (AP) is not effective in predicting amyloid assembly\", introducing instead a metric the authors call Amyloid-Like Tendency (ALT) that identifies cross-β architectures.",
+            "Using that physics-informed dataset, the authors fine-tuned the Uni-Mol model \"to efficiently screen 160,000 tetrapeptides and 3.2 million pentapeptides\". \"Experimental validation of 60 candidates confirmed a predictive accuracy of ~83% and precision of ~85%, yielding 33 amyloid-forming peptides, including 16 hydrogelators.\"",
+            "Mechanistically, the authors report that \"specific sidechain stacking and central amino acid identity, beyond generic hydrophobicity, dictate ordered assembly\", and describe the result as a scalable pipeline for targeted design of functional peptide materials.",
+            "The wet-lab validation covered 60 of the millions of screened candidates, so the accuracy and precision figures describe that sample rather than the full screen. Peer reviewed; received 25 December 2025, accepted 23 October 2026."
+          ],
+          "topics": ["ai-for-science", "drug-discovery"],
+          "impact": "beneficial",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "OpenAI asks the Delhi High Court to rule Indian copyright law cannot reach training done on overseas servers",
+          "sources": [
+            { "name": "Reuters / WTVB", "url": "https://wtvbam.com/2026/11/30/openai-asks-indian-court-to-rule-copyright-law-cannot-cover-overseas-ai-training/" }
+          ],
+          "bullets": [
+            "Reuters reports that OpenAI's 21 November filing at the Delhi High Court challenges part of a July ruling in the lawsuit brought by the Indian news agency ANI. That ruling held OpenAI's use of ANI content to train ChatGPT was covered by a fair-dealing exemption for research, but that Indian copyright law applied because the content was accessed from India.",
+            "OpenAI says in the filing, as quoted by Reuters: \"The training claim admittedly concerns acts occurring entirely outside the territory of India.\" ANI told Reuters the appeal will test \"whether a corporation earning billions of dollars can shelter behind the fair dealing exception for private use and research\", and that the training \"starts with taking content from ANI's website in India\".",
+            "The question — whether a national copyright regime reaches training that physically happens elsewhere — is the one every jurisdiction with a local-access theory of jurisdiction will eventually face. Reuters says the appeal is due to be heard on 5 December.",
+            "Reuters discloses that it holds a 26% interest in ANI and says it is not involved in the agency's business practices or operations. OpenAI did not immediately respond to Reuters' request for comment. Single wire source; the filing itself is dated 21 November, and the in-window news is the report of it."
+          ],
+          "topics": ["openai", "copyright", "india"],
+          "impact": "neutral",
+          "flags": ["single-source", "update"]
+        },
+        {
+          "headline": "FDA classifies two imaging-analysis software device types into class II, effective 30 November",
+          "sources": [
+            { "name": "Federal Register", "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24213/medical-devices-gastroenterology-urology-devices-classification-of-the-gastrointestinal-capsule" },
+            { "name": "Federal Register", "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24214/medical-devices-radiology-devices-classification-of-the-post-ablation-tissue-response-prediction" }
+          ],
+          "bullets": [
+            "Two FDA final orders published in the Federal Register on 30 November, both effective that day, classify the gastrointestinal capsule endoscopy analysis software device (Docket No. FDA-2026-N-12145, 21 CFR Part 876) and post-ablation tissue response prediction software (Docket No. FDA-2026-N-12256, 21 CFR Part 892) into class II with special controls.",
+            "Both orders give the same rationale: classifying the device into class II \"will provide a reasonable assurance of the safety and effectiveness of the device\", and \"will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens\".",
+            "The capsule endoscopy order requires performance testing of the standalone algorithm and labelling stating that the device \"is not intended to be used as a standalone diagnostic\"; its risk table lists \"Algorithm failure leading to: … unnecessary patient treatment\" with clinical and standalone performance testing as mitigations. The post-ablation order requires software documentation including \"a detailed description of algorithm inputs and outputs, and any limitations of the algorithm\".",
+            "These are classification orders, not clearances of a particular product: they set the pathway and special controls future devices of each type must meet. Classification was applicable from 12 December 2023 and 22 December 2023 respectively; the orders codify it."
+          ],
+          "topics": ["fda", "healthcare", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Amazon is said to be preparing direct Trainium system sales from late 2027, with TSMC 3nm supply the constraint",
+          "sources": [
+            { "name": "TrendForce", "url": "https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/" }
+          ],
+          "bullets": [
+            "TrendForce, citing a Bloomberg report, says Amazon is testing Trainium in data centres not built by AWS and \"plans to offer ready-to-use Trainium systems, with the first shipments expected in late 2027\", with sales of its Graviton CPUs possibly to follow.",
+            "On scale, TrendForce quotes the report: chief executive Andy Jassy said earlier this year that selling those chips, including to AWS itself, \"would likely have represented a US$50 billion-a-year business\", and with the chip business growing more than 100% year over year \"that hypothetical figure could reach US$100 billion by late 2027\".",
+            "The constraint named is supply: \"securing sufficient supply from TSMC remains a key challenge\", per Amazon chipmaking chief Peter DeSantis as cited by Bloomberg, and TrendForce adds — citing Economic Daily News — that most of Amazon's custom AI chips are made on TSMC's 3nm process. Most Trainium chips in AWS data centres currently serve a handful of large customers, including Anthropic and OpenAI.",
+            "Every figure here is second-hand: Bloomberg's original was not readable from this environment, so the numbers are as TrendForce quotes them, and the $50 billion and $100 billion figures are hypothetical business sizes rather than orders or revenue. Amazon has announced nothing."
+          ],
+          "topics": ["amazon", "chips", "nvidia", "compute"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "CNBC: new US remote-access rule is already stretching Chinese model timelines at Z.AI and Moonshot",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html" }
+          ],
+          "bullets": [
+            "CNBC reports that the Commerce Department's Bureau of Industry and Security \"introduced a rule this month that is intended to block Chinese firms from accessing Nvidia chips located in data centers outside of China\", closing the loophole that let Chinese firms rent capacity they could not import.",
+            "Nick Patience, AI lead at Futurum Group, told CNBC: \"These rules matter more than earlier rounds because they target the main workaround Chinese labs have relied on, which is renting Nvidia capacity in data centers outside China, particularly in Southeast Asia.\" He said \"The hardest hit will be frontier-scale training runs, such as Z.ai's planned 3-trillion-parameter model, while the smaller, efficient open-weight models where Chinese labs have been strongest will be hit far less\".",
+            "CNBC says neoclouds are being told they cannot buy Nvidia chips if any of the capacity will be rented by Chinese companies, that the Financial Times reported Nvidia has told suppliers to stop shipping servers to four south-east Asian countries, and that Reuters reported last week that Z.AI has fallen behind schedule on its next flagship model while Moonshot expects development cycles to lengthen.",
+            "This is an update: the underlying Reuters and FT reports are from last week and were covered on 27 November. The new material is the Z.ai 3-trillion-parameter detail and the analyst framing; the forward-looking claims about a widening gap through 2027 are predictions, not measurements."
+          ],
+          "topics": ["export-controls", "china", "compute", "zhipu", "moonshot"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source", "update"]
+        },
+        {
+          "headline": "Samsung and SK hynix near Gwangju fab agreements as USTR accuses Korea of expanding capacity untethered to demand",
+          "sources": [
+            { "name": "The Korea Times", "url": "https://www.koreatimes.co.kr/business/companies/20261130/chipmakers-set-to-sign-agreements-for-gwangju-facilities-amid-us-tariff-pressure" }
+          ],
+          "bullets": [
+            "The Korea Times reports that Samsung Electronics and SK hynix are expected to sign agreements in the coming weeks to enter a new national semiconductor complex on an 8.26-million-square-metre site currently housing Gwangju Air Base, with each company planning to build two fabs — Samsung on the southern half, SK hynix on the northern half.",
+            "The paper quotes the USTR's Section 301 report from last week: \"Korea is sustaining and contributing to the problem of global excess capacity by expanding its manufacturing capacity untethered to market conditions. Korea's enabling of this problem further narrows the global market space for U.S. manufacturers.\"",
+            "President Lee Jae Myung told reporters on Sunday: \"We're past the point of leaving things to companies alone, and the government now has a greater role to play than individual firms.\"",
+            "An industry official told the paper the agreements will be non-binding and are unlikely to include detailed construction schedules or production capacity plans at this stage. No investment figure is reported. Single source, and the signings have not happened."
+          ],
+          "topics": ["chips", "south-korea", "datacenters", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "UK government refuses a public consultation on AI data centres after a 44,000-signature petition",
+          "sources": [
+            { "name": "Data Center Dynamics", "url": "https://www.datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition/" }
+          ],
+          "bullets": [
+            "DCD reports that a Parliament petition created by Protect the Wild founder Robert Pownall gained 44,000 signatures — above the 10,000 threshold requiring a government response — calling for a \"UK-wide public consultation on the environmental impacts of AI data centers, including whether further expansion should be restricted, paused, or halted\".",
+            "The Department for Business, Innovation, Science and Trade replied that the country \"must take control of how data centers are developed in the UK and ensure they are built in the British interest and work for the communities that host them\", and pointed to the Data Centre Covenant, which DCD describes as \"a series of tests all data centers are encouraged to meet, and that the most strategic data centers must meet to receive additional government support\".",
+            "The covenant is non-binding: companies invest in local communities, create jobs and protect water supplies in return for priority grid connections and permission to build on-site generation while they wait. Larger projects can go through the Nationally Significant Infrastructure Projects scheme instead.",
+            "The government says citizens can comment on the draft Data Centre National Policy Statement, open for consultation until 8 January 2027. Single source inside the window; The Register covered the same refusal on 27 November and gave the petition as 39,000 signatures."
+          ],
+          "topics": ["uk", "datacenters", "energy", "public-opinion"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "AWS launches Quick Docs, Sheets and Slides, in preview from December and January 2027",
+          "sources": [
+            { "name": "About Amazon", "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" },
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html" },
+            { "name": "GeekWire", "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/" }
+          ],
+          "bullets": [
+            "AWS says it is \"introducing Quick Docs, Quick Sheets, and Quick Slides, AI-native documents, spreadsheets, and presentations built for people and agents to work together in the cloud\", where agents \"can keep data up to date, leave comments or respond to them, and make tracked edits\" and \"Quick has its own cursor\". \"Quick Docs will be available in preview for customers starting in December… Quick Sheets and Quick Slides will be available in preview in January 2027.\"",
+            "AWS says the technology behind Quick Docs \"is already used by more than 150,000 Amazon employees each month\", and that Quick Sheets supports more than 500 popular spreadsheet functions plus pivot tables. CNBC reports the apps are included for workers whose employers already pay for AWS Quick subscriptions, and that files can be imported from and exported to Microsoft formats.",
+            "AWS vice president for agentic AI Swami Sivasubramanian told CNBC that Amazon began work on Quick Docs after observing that when people collaborated with AI agents, Word \"simply was not the right tool\", and that only a handful of Amazon employees built the Quick Sheets engine with help from AI agents. He said Amazon has not fully moved off Microsoft's apps: \"We still actually leverage Outlook and many other things.\"",
+            "The announcement was timed to AWS re:Invent in Las Vegas. Everything about adoption is Amazon's own figure; the products are in preview, so there is no independent measure of how well agent-and-human co-editing works in practice."
+          ],
+          "topics": ["amazon", "agents", "deployment", "microsoft"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Indian AI coding startup Rocket will shut down on 31 December after its funding round collapsed",
+          "sources": [
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" }
+          ],
+          "bullets": [
+            "TechCrunch reports Rocket, founded in 2021 as DhiWise, said it would shut down on 31 December and urged users to download their code and data before then; it has stopped accepting new purchases. A spokesperson said investors cancelled a planned round after co-founder and chief executive Vishal Virani suffered a serious medical condition in late September, leaving \"only a couple of months of runway left\".",
+            "Rocket raised $15 million in a seed round led by Salesforce Ventures with Accel and Together Fund participating, and has raised $25.2 million in equity funding to date per Tracxn. At the seed announcement Virani said it had surpassed 400,000 users and reached $4.5 million in annual recurring revenue, targeting $20 million to $25 million by the end of 2025 and $60 million to $70 million within a year.",
+            "TechCrunch, citing Moneycontrol, says Rocket sought $40 million to $50 million at a valuation of around $500 million while presenting annual recurring revenue of about $60 million, but \"the due diligence reportedly put that figure in the single-digit millions\". Rocket disputed the reported discrepancies, said EY had been appointed for financial due diligence, and that the process remained incomplete.",
+            "The revenue discrepancy is Moneycontrol's reporting relayed by TechCrunch and is disputed by the company; no filing or audited figure has been published. One outlet opened for this item."
+          ],
+          "topics": ["funding", "india", "agents", "incidents"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Fairness audit of four open-weight LLMs finds mortgage denial gaps up to 20.6 percentage points on matched applications",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2611.35677" }
+          ],
+          "bullets": [
+            "The paper (arXiv:2611.35677, \"Hidden in the Reasons: A Fairness Audit of LLM Mortgage Underwriting with Real HMDA Applications\", v1 26 November, announced in arXiv's 30 November listing) builds counterfactual pairs from 2023 Home Mortgage Disclosure Act denial records plus American Community Survey census-tract demographics, using majority-minority and matched majority-White tracts as proxies.",
+            "The authors report that in three of the four models, \"minority tract applications are denied at significantly higher rates than financially identical White tract applications, with denial rate gaps reaching up to 20.6 percentage points\", and that the disparity also appeared in the stated denial reasons — hence the title.",
+            "Each application was submitted under four prompt conditions — baseline, soft anti-bias, explicit demographic exclusion and role-based framing — so instructing the model not to consider demographics did not remove the gap. The models audited are Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, Qwen2.5-7B-Instruct and Llama-Open-Finance-8B.",
+            "All five authors are at the University of Washington, Seattle. Preprint, not peer reviewed. The audit uses tract-level demographics as a proxy for applicant race rather than applicant-level data, and these are small open-weight models, not the systems lenders actually deploy."
+          ],
+          "topics": ["financial-regulation", "evals", "open-weights", "privacy"],
+          "impact": "harmful",
+          "flags": ["preprint"]
+        }
+      ]
+    }
+  ]
+}

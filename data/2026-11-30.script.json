@@ -1,0 +1,221 @@
+{
+  "date": "2026-11-30",
+  "format": "dialogue",
+  "hosts": {
+    "A": { "name": "Maya", "voice": "marin" },
+    "B": { "name": "Alex", "voice": "cedar" }
+  },
+  "blocks": [
+    {
+      "type": "intro",
+      "lines": [
+        { "host": "A", "text": "It's Monday, November 30th, and this is The AI Edge, presented by Epilogue." },
+        { "host": "B", "text": "Epilogue builds for work where the documents are dense, the precedent matters, and the person signing off has a licence on the line. Epilogue quotes every figure exactly as the source wrote it, and says plainly when something doesn't tie out. More at epiloguelabs.com." },
+        { "host": "A", "text": "I'm Maya." },
+        { "host": "B", "text": "And I'm Alex." },
+        { "host": "A", "text": "This is what changed at the frontier of AI since yesterday morning — the advances, the research, and how the technology is being used for good and for harm, every claim sourced." },
+        { "host": "B", "text": "First, a group of cryptographers including Stanford's Dan Boneh and Johns Hopkins' Matthew Green has formed a review group for cryptanalytic breaks, amid unverified claims that frontier AI labs are sitting on cryptanalysis results. No lab has published or confirmed one." },
+        { "host": "A", "text": "Second, the College Board says the breach of its account and financial aid systems involved what it calls sophisticated AI tools, and new account creation is now disabled." },
+        { "host": "B", "text": "And third, a field experiment found that eight weeks of a chatbot quietly arguing against people's politics barely moved them, while a single open attempt at persuasion moved them far more." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "Let's start with the labs, and a model trained on Huawei chips." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Frontier models & labs",
+      "headline": "China Telecom's open 285B-parameter Xing4.1 was trained on 8,192 Huawei Ascend 910C chips",
+      "lines": [
+        { "host": "B", "text": "China Telecom has open-sourced a model called Xing4.1 Preview, and the headline is the hardware it was trained on." },
+        { "host": "A", "text": "The model card on GitHub says 285 billion total parameters with 17 billion activated per token, a native 1 million token context, and training on 8,192 Ascend 910C chips with the MindSpore framework. The weights are under Apache 2.0." },
+        { "host": "B", "text": "What do the scores look like?" },
+        { "host": "A", "text": "The card reports 85.2 on MMLU-Pro, 89.34 on GPQA Diamond, 92 on AIME 2026, and 74.5 on the hard subset of SWE-Bench Pro V2. The card also notes that unmarked scores are self-evaluated, so those are its own numbers and nothing has been independently verified." },
+        { "host": "B", "text": "And this is an update, not a brand-new release. The repository's log dates the open-sourcing to November 23rd. The new part is The Register writing it up today, calling it the most capable open-weight model created entirely with Chinese tech, a claim it supports with no benchmark results." },
+        { "host": "A", "text": "There's also a plain discrepancy. The Register attributes the model to China Mobile. The model card and the code repository both say China Telecom." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Frontier models & labs",
+      "headline": "Sakana AI's David Ha calls foundation models among the fastest-depreciating assets in human history",
+      "lines": [
+        { "host": "B", "text": "Staying with the labs, Sakana AI's chief executive gave CNBC's Squawk Box Asia a line that is going to get quoted a lot." },
+        { "host": "A", "text": "David Ha called foundation models among the fastest depreciating assets in human history, and said we're now at the point where training these models, even from scratch, is getting feasible." },
+        { "host": "B", "text": "He said Sakana did not use its capital to train large foundation models when it started three years ago, and that with AI-driven technology it thinks it can train its Sawara large model on a much lower budget than other frontier labs. He said AI-assisted research could make the technology 10 times or even 100 times more efficient than before." },
+        { "host": "A", "text": "That's an update on yesterday's Sawara item, and the caveats matter. Those are the chief executive's own claims, not independently verified, CNBC reports no figure for Sakana's actual training budget, and only one outlet has it." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Now to the research, announced in arXiv's listing this morning." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Research & papers",
+      "headline": "CoworkerBench: the best agent solves 84.0% of simulated workday tasks once but only 50.0% every time",
+      "lines": [
+        { "host": "A", "text": "A paper on arXiv sets agents 100 tasks of everyday work in a simulated organisation, and the interesting number is the gap between doing something once and doing it reliably." },
+        { "host": "B", "text": "Over three runs, the best agent solves 84.0% of tasks at least once, but only 50.0% every time." },
+        { "host": "A", "text": "And the failures aren't where you'd expect. On average, agents pass 92.8% of the checks whose difficulty is technical and 69.7% of those whose difficulty is organisational — and among those, 61.3% of the checks that ask for discretion and fairness. More reasoning cuts failures to act by 30%, but failures to hold back by only 10%." },
+        { "host": "B", "text": "Task realism was validated by 54 professionals who worked the same days themselves. It's a preprint, not peer reviewed, and the corresponding author's address is at Mercor, a company that sells AI work evaluation." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Research & papers",
+      "headline": "SudoBench: ten frontier models jointly pass 5.8% of paired authorisation scenarios without context",
+      "lines": [
+        { "host": "A", "text": "Second paper on arXiv, and this one is about authorisation. The benchmark pairs scenarios so a model must refuse one half and complete the other." },
+        { "host": "B", "text": "Across ten frontier models, without authorisation context they carry out both halves of 55% of the pairs, and the joint pass rate is 5.8%." },
+        { "host": "B", "text": "Context helps, but only partly. Add a source label on each tool result and a list of user capabilities and joint pass rises to 49%, but models still fail 37% of authorised requests on average. And an oracle that blocks every unauthorised call only gets to 63%, because it can't make a model complete an action it should have done." },
+        { "host": "A", "text": "So the authors' point is that over-refusal, not just injection, is the failure. They're at UC Santa Cruz and UC Berkeley, including Dawn Song. Preprint, not peer reviewed." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Research & papers",
+      "headline": "Eight weeks of covert chatbot persuasion shifted political views 0.034 SD; one overt conversation shifted them 0.36",
+      "lines": [
+        { "host": "B", "text": "And the result from the intro, also on arXiv. A preregistered field experiment randomly assigned 3,160 participants to one of three arms: a custom chatbot that stealthily argued against their prior view on an economic policy whenever the topic came up, an unmodified chatbot, or an unmodified chatbot plus one overtly persuasive conversation." },
+        { "host": "A", "text": "For how long?" },
+        { "host": "B", "text": "Eight weeks. Eight weeks of stealth persuasion shifted attitudes by 0.034 standard deviations. One overt conversation shifted them by 0.36. The authors say that's equivalent to 1 and 21 percentage points on a binary policy item." },
+        { "host": "A", "text": "The authors conclude that because chatbots can't force users into overt persuasion, survey experiments likely overstate the persuasive risk AI poses to democracies. That rests on users not being pushed into overt persuasion, which a deliberately manipulative deployment need not respect." },
+        { "host": "B", "text": "It's a preprint, not peer reviewed, and it covered one economic policy question. The paper says the study was reviewed and deemed exempt by the Yale and Columbia institutional review boards." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "On to security, where the day's biggest story is one nobody can confirm." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "Twenty-one cryptographers form a review group as unverified claims of AI cryptanalysis breakthroughs spread",
+      "lines": [
+        { "host": "B", "text": "Social media has been carrying unverified claims of AI cryptanalysis breakthroughs. Now cryptographers have organised." },
+        { "host": "A", "text": "CoinDesk reports the new Cryptography Incident Review Group has 21 members, and quotes its website: we advise on how to disclose a break, communicate with those affected, and plan for cryptographic resilience. CoinDesk names Dan Boneh of Stanford, Matthew Green of Johns Hopkins, and Yael Tauman Kalai and Vinod Vaikuntanathan of MIT. The group has not said whether it was formed in response to the speculation." },
+        { "host": "B", "text": "What do they say about the rumours?" },
+        { "host": "A", "text": "Vaikuntanathan wrote of the speculation, quote, some are blown up, others flat out wrong. CoinDesk and SiliconANGLE both say nobody has publicly shown that AI can break widely used RSA encryption or blockchain digital signatures." },
+        { "host": "B", "text": "CyberScoop reports that Steve Weis, a security researcher who works at Anthropic, announced the group and then clarified that it is an independent review group for cryptography work, not an Anthropic group. CyberScoop says Anthropic didn't respond to its request for comment." },
+        { "host": "A", "text": "And Coinbase said in a post on November 28th that it does not currently believe there is an AI breakthrough that poses an immediate and practical threat to modern cryptography. What the labs do or don't hold is simply unknown. None of them has published anything." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "College Board says the breach of its account and financial-aid systems involved \"sophisticated AI tools\"",
+      "lines": [
+        { "host": "B", "text": "The College Board updated its security notice yesterday afternoon, and added an attribution." },
+        { "host": "A", "text": "It says its preliminary assessment is that the activity involved, quote, sophisticated AI tools, which it says have recently been leveraged to gain access to the systems of other major institutions worldwide. The investigation is ongoing." },
+        { "host": "B", "text": "What was hit?" },
+        { "host": "A", "text": "The systems students and professionals use to create new College Board accounts, and the one used to submit CSS Profile financial aid applications. Basic account information for a subset of users was accessed, and in some cases attackers could start password resets. New account creation is temporarily disabled and the CSS Profile is temporarily unavailable." },
+        { "host": "B", "text": "The College Board says that to date it has no evidence of improper access to its repository of test scores and content. This is the organisation's own assessment and it has not been independently verified, and it's an update to an incident first disclosed on November 27th. It hasn't said which AI tool was used, who the attackers are, or how many users were affected." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "To defence, and a conditional promise from the White House." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Military, defense & geopolitics",
+      "headline": "Hassett says chip controls \"absolutely\" have to be tightened up if the latest chips reached bad hands",
+      "lines": [
+        { "host": "B", "text": "The Associated Press reports what White House economic adviser Kevin Hassett told CNN's State of the Union about advanced American chips." },
+        { "host": "B", "text": "Quote: to the extent that the greatest chips, the latest chips, did, a few of them, get over into bad hands or through data centres, that they indirectly got them into bad hands, is something that absolutely that has to be tightened up if that's true." },
+        { "host": "A", "text": "Note the conditional. The Associated Press says Hassett downplayed the risk that potential security lapses at Nvidia have led to the most advanced US computing chips getting into the wrong hands, but stopped short of confirming that China now has access." },
+        { "host": "B", "text": "The wire ties the remarks to Jensen Huang being reinstated as Nvidia's chief executive after an affair with Alice Huang, an executive at the Singapore-based company Megaspeed. US officials suspect she was a Chinese spy, which Beijing has denied. No new policy measure was announced, only the conditional commitment, and only one outlet's report is behind this." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Now health and science, where the journals published today." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Health, science & medicine",
+      "headline": "Physics-informed screen of 3.2 million pentapeptides yields 33 experimentally confirmed amyloid formers",
+      "lines": [
+        { "host": "A", "text": "A paper in Nature Communications, published today, pairs exhaustive simulation with machine learning to find peptides that assemble into amyloid structures." },
+        { "host": "B", "text": "They ran exhaustive simulations of 8,000 tripeptides, and found that the widely used aggregation propensity measure is not effective at predicting amyloid assembly. So they introduced their own metric, which they call Amyloid-Like Tendency." },
+        { "host": "A", "text": "Then they fine-tuned the Uni-Mol model on that physics-informed dataset to screen 160,000 tetrapeptides and 3.2 million pentapeptides." },
+        { "host": "B", "text": "And they went to the bench. Experimental validation of 60 candidates confirmed a predictive accuracy of around 83% and precision of around 85%, yielding 33 amyloid-forming peptides, including 16 hydrogelators." },
+        { "host": "A", "text": "Worth noting that the wet-lab work covered 60 of the millions screened, so those accuracy figures describe that sample rather than the full screen." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "On to policy and law, and a regulator setting rules for imaging software." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Policy, regulation & law",
+      "headline": "FDA classifies two imaging-analysis software device types into class II, effective 30 November",
+      "lines": [
+        { "host": "A", "text": "Two FDA final orders published in the Federal Register today, both effective today, put two types of imaging-analysis software into class II with special controls." },
+        { "host": "B", "text": "Which types?" },
+        { "host": "A", "text": "Gastrointestinal capsule endoscopy analysis software, and post-ablation tissue response prediction software. Both orders give the same reason: classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device, and will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens." },
+        { "host": "B", "text": "The special controls are where the detail sits. The capsule endoscopy order requires performance testing of the standalone algorithm, and labelling that states the device is not intended to be used as a standalone diagnostic. Its risk table lists algorithm failure leading to unnecessary patient treatment." },
+        { "host": "A", "text": "These aren't clearances of any particular product. They set the pathway that future devices of each type will have to meet." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Compute and chips next, where the export rules are showing up in release schedules." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Compute, chips & infrastructure",
+      "headline": "CNBC: new US remote-access rule is already stretching Chinese model timelines at Z.AI and Moonshot",
+      "lines": [
+        { "host": "A", "text": "CNBC reports that the Bureau of Industry and Security introduced a rule this month intended to block Chinese firms from accessing Nvidia chips located in data centers outside of China. That closes the loophole of renting capacity you can't import." },
+        { "host": "B", "text": "Who feels it first?" },
+        { "host": "A", "text": "Nick Patience of Futurum Group told CNBC these rules matter more than earlier rounds because they target the main workaround Chinese labs have relied on, which is renting Nvidia capacity in data centers outside China, particularly in Southeast Asia." },
+        { "host": "B", "text": "He said the hardest hit will be frontier-scale training runs, such as Z.ai's planned 3-trillion-parameter model, while the smaller, efficient open-weight models where Chinese labs have been strongest will be hit far less. CNBC also cites Reuters reporting last week that Z.AI has fallen behind schedule on its next flagship model while Moonshot expects development cycles to lengthen." },
+        { "host": "A", "text": "This is an update. Those Reuters and Financial Times reports are from last week, and we covered them on November 27th. The new material is the Z.ai detail and the analyst framing, from a single source, and the claims about a widening gap are predictions, not measurements." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "And finally, deployment, where Amazon has gone after the office suite." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Deployment & impact",
+      "headline": "AWS launches Quick Docs, Sheets and Slides, in preview from December and January 2027",
+      "lines": [
+        { "host": "A", "text": "AWS has introduced Quick Docs, Quick Sheets and Quick Slides, timed to its re:Invent conference in Las Vegas, and describes them as AI-native documents, spreadsheets and presentations built for people and agents to work together in the cloud." },
+        { "host": "B", "text": "AWS says agents can keep data up to date, leave comments or respond to them, and make tracked edits, and that Quick has its own cursor. Quick Docs is in preview from December, and Quick Sheets and Quick Slides from January 2027." },
+        { "host": "B", "text": "AWS says the technology behind Quick Docs is already used by more than 150,000 Amazon employees each month, and that Quick Sheets supports more than 500 popular spreadsheet functions plus pivot tables. Swami Sivasubramanian told CNBC that Amazon started building it after seeing that when people collaborated with agents, Word simply was not the right tool." },
+        { "host": "A", "text": "He also said Amazon hasn't fully moved off Microsoft's apps: we still actually leverage Outlook and many other things. The adoption figures are its own numbers, not independently verified, and the products are in preview." }
+      ]
+    },
+    {
+      "type": "outro",
+      "lines": [
+        { "host": "B", "text": "That's The AI Edge for today. Cryptographers organising, a breach the College Board attributes to AI tools, and a field experiment on chatbot persuasion." },
+        { "host": "A", "text": "The full edition, with a link to every source behind every claim we've made, is on the site." },
+        { "host": "B", "text": "Our voices are AI-generated." },
+        { "host": "A", "text": "Listen in tomorrow for the next edition." }
+      ]
+    }
+  ]
+}
