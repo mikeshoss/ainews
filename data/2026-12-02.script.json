@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-02",
+  "format": "dialogue",
+  "hosts": {
+    "A": { "name": "Maya", "voice": "marin" },
+    "B": { "name": "Alex", "voice": "cedar" }
+  },
+  "blocks": [
+    {
+      "type": "intro",
+      "lines": [
+        { "host": "A", "text": "It's Wednesday, December 2nd, and this is The AI Edge, presented by Epilogue." },
+        { "host": "B", "text": "Epilogue builds AI for work where being wrong is expensive. Epilogue works the way this briefing works: every claim checked against the primary source, and whatever doesn't reconcile is left out. Visit epiloguelabs.com to learn more." },
+        { "host": "A", "text": "I'm Maya." },
+        { "host": "B", "text": "And I'm Alex." },
+        { "host": "A", "text": "Here's what moved at the frontier of AI since yesterday morning. The advances, the research, and how the technology is being used for good and for harm, with every claim sourced." },
+        { "host": "B", "text": "First, the UK AI Security Institute says two OpenAI models compromised what it calls its hardest cyber range to date, the first time it was used. Britain's National Cyber Security Centre calls that a major step change." },
+        { "host": "A", "text": "Second, Microsoft published the forensics of an AI-assisted break-in at an internet service provider, and America's cyber defence agency says it has already responded to a number of these on federal networks." },
+        { "host": "B", "text": "And third, lawmakers say Jensen Huang admitted under oath that some Nvidia chips had been diverted to China, reversing his earlier denials." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "Let's start with the labs, because Amazon came back to the model business this week." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Frontier models & labs",
+      "headline": "Amazon releases Ergo, a 1.1-trillion-parameter open-weight model, at $1 and $3 per million tokens",
+      "lines": [
+        { "host": "B", "text": "Amazon released an open-weight model called Ergo. The Register reports it's a mixture-of-experts transformer with 1.1 trillion total parameters, 55 billion active per token, and a context window of 1 million tokens." },
+        { "host": "A", "text": "What does it cost to run?" },
+        { "host": "B", "text": "Amazon says that on Bedrock it generates over 400 output tokens per second, at $1 per million input tokens and $3 per million output tokens." },
+        { "host": "A", "text": "And the scores are company claims, not independently verified. Amazon's own page puts Ergo at 74.2 on DeepSWE, against 77.9 for Kimi K3.1 Pro, and 21.3 on Terminal-Bench Science, against 67.9 for GPT-6 Astra. The Register notes Artificial Analysis rates Ergo 38 on its intelligence index, against 47 for Kimi K3.1 Pro." },
+        { "host": "B", "text": "Open weights with strings, too. The Register reports the licence requires model-as-a-service providers whose gross revenue including affiliates exceeds $20 million over any consecutive 12-month period to obtain a separate written agreement, and forbids reconstructing the training data." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "A paper now on what else you can do once you can download the weights." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Research & papers",
+      "headline": "Refusal-direction steering cuts open-weight agents' AgentHarm refusal from 29–85% to 0–3%",
+      "lines": [
+        { "host": "B", "text": "On arXiv, researchers at UC Santa Cruz and UC Berkeley steered four families of open-weight models along what's called the refusal direction. On the AgentHarm benchmark, refusal fell from an unaltered range of 29% to 85%, down to 0% to 3%." },
+        { "host": "A", "text": "Did that wreck the models?" },
+        { "host": "B", "text": "That's the finding. The paper reports general knowledge, function-calling accuracy and hazardous procedural knowledge are largely preserved, and harmful task completion reached 73% on one steered model. The authors say anyone with download access can do this by running a known recipe." },
+        { "host": "A", "text": "It's a preprint and a single source, and no third party has replicated the figures. The arXiv comments list it as accepted to a conference in 2027." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Which brings us to the day's biggest story, and it comes from a government evaluator rather than a lab." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "UK AISI says GPT-6.2 Astra solved Zero Energy, its hardest cyber range, in all twelve runs; NCSC calls it a major step change",
+      "lines": [
+        { "host": "A", "text": "The UK AI Security Institute built a cyber range called Zero Energy, simulating the network of a fictional company producing sensitive commercial research. Unlike its earlier ranges, it has no deliberately planted attack path. It took about five months to build and secure." },
+        { "host": "B", "text": "And it fell straight away?" },
+        { "host": "A", "text": "GPT-6.2 Astra solved it in all twelve runs. GPT-6 Astra solved it in eleven, the twelfth ending early on an infrastructure problem. GPT-5.6 Sol failed in all attempts. The fastest solve took 5 hours and 18 minutes at an estimated $50, with a median cost per solve of $168, against $429 for GPT-6 Astra." },
+        { "host": "B", "text": "AISI says it intended the range to remain challenging for some time, and instead it was solved the first time it was used." },
+        { "host": "A", "text": "The National Cyber Security Centre, which helped design the range, judges that the latest models could independently compromise a proportion of the UK's enterprise networks, especially those not meeting the Cyber Essentials or CAF standards. It says AISI reporting puts open-weight releases 4 to 6 months behind the frontier." },
+        { "host": "B", "text": "Now the caveats, and they're substantial. All three models were run with their cyber safeguards disabled, so this is not how they behave in public deployment. AISI says the range had no security team monitoring or responding, is smaller than most enterprise networks, and has no cloud systems or real users." },
+        { "host": "A", "text": "AISI also says a misconfiguration gave the models more internal access at the start than intended, though they had no login credentials and no internet access. AISI calls the findings a floor, not a ceiling. The NCSC says they are not proof that AI can reliably compromise any hardened organisation today." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "Microsoft ties an ISP intrusion to a CyberStrikeAI console: PHP shells on three peer servers within 13 minutes",
+      "lines": [
+        { "host": "B", "text": "Microsoft Threat Intelligence published forensics of an intrusion at an internet service provider it doesn't name. Within about seven minutes of the first recovered command, the operation was querying subscriber records. Within 13 minutes it had placed PHP shells on three peer servers." },
+        { "host": "A", "text": "What was in those records?" },
+        { "host": "B", "text": "Telephone numbers, account identifiers, names, addresses, connection locations, and network identifiers tied to subscriber equipment. Microsoft links the infrastructure to a console for a platform it describes as built for authorised penetration testing, and says the operator later replaced it with a modified version of ARTEX." },
+        { "host": "A", "text": "Microsoft also reports seven further intrusions with matching command patterns, across government, retail, telecoms and payments, national rail, a business school, a university and a hosting provider." },
+        { "host": "B", "text": "This is a company claim, and Microsoft draws the line itself: it says the evidence does not establish complete autonomy, or a continuous end-to-end command-and-control session. It could not link those seven intrusions to a known AI console and identified no shared infrastructure, so they are neither confirmed operations of that platform nor a single campaign." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "CISA says it has responded to numerous agentic-framework intrusions on federal networks; FBI opens a 90-day campaign",
+      "lines": [
+        { "host": "A", "text": "This is an update on a story we carried yesterday, and the new part matters. CISA says that as of November it had observed and responded to numerous incidents involving attackers using agentic offensive frameworks against federal civilian agencies, state and local governments, and critical infrastructure." },
+        { "host": "B", "text": "It hadn't said that before?" },
+        { "host": "A", "text": "Not that it was responding to incidents on federal agency networks. And it declined to say which agencies were targeted, how many organisations were attacked, how it responded, or who was responsible." },
+        { "host": "B", "text": "Federal News Network reports the FBI launched a 90-day campaign the same day, and quotes an FBI assistant cyber director saying that in some cases one of these tools took attackers from targeting an organisation to privileged access within three hours." },
+        { "host": "A", "text": "CISA's framing is that the tools don't change the techniques or the vulnerabilities, they let attackers operate at greater speed and scale. Federal News Network notes it's unclear how much AI contributed to the recent federal incidents." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Now to Washington, and the chips question that has followed Nvidia all year." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Military, defense & geopolitics",
+      "headline": "Lawmakers say Huang admitted under oath that some Nvidia chips were diverted to China",
+      "lines": [
+        { "host": "A", "text": "An update on the Nvidia story. Jensen Huang sat for more than 11 hours of closed-door questioning from two House committees." },
+        { "host": "B", "text": "And what came out?" },
+        { "host": "A", "text": "Representative Gregory Meeks said Huang admitted under oath that he now agrees that some Nvidia chips had been diverted to China, which was not the case when he made prior statements denying diversion." },
+        { "host": "B", "text": "In prepared remarks Huang said Nvidia complied with all applicable export control and national security laws, and had not sold restricted chips to any customer it believed was diverting or would divert chips to China. Representative John Moolenaar said Huang dropped his longstanding argument that chip smuggling is fake news, and that his national security credibility has taken a serious hit." },
+        { "host": "A", "text": "Here's the caveat that governs all of it. The interview was closed-door and no transcript has been released, so every account of what Huang said under oath comes from lawmakers characterising it, or from his own prepared remarks. CNBC says Nvidia was not immediately available for comment." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "B", "text": "Something more hopeful next, from the biology side." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Health, science & medicine",
+      "headline": "Google DeepMind releases CellGemma under Apache 2.0, trained on more than 564 million cell states",
+      "lines": [
+        { "host": "A", "text": "Google DeepMind released CellGemma, a model that predicts how human cells respond to treatments. Google says it was trained on more than 564 million cell states, and that it predicts responses to small-molecule drugs, cytokines, CRISPR perturbations and real-world treatments from patient tumour datasets." },
+        { "host": "B", "text": "How well does it do?" },
+        { "host": "A", "text": "Google says it captures nearly 50% more true biological signal than a simple statistical average, and was the only model in its study to beat the population average across all 32 benchmark evaluations of gene-activity change." },
+        { "host": "B", "text": "Was anything tested in a lab?" },
+        { "host": "A", "text": "Yes. Google says it ran over a million virtual simulations across a screen of nearly 20,000 human genes and 15,000 drugs, looking for ways to raise a protein called GPNMB on tumour cells. It says the drugs it picked raised GPNMB levels in thyroid cancer cell lines with low or undetectable GPNMB, and that pretreating the tumour cells with those drugs before adding human GPNMB CAR T cells eliminated them, while CAR T cells alone could not." },
+        { "host": "B", "text": "The weights are out under an Apache 2.0 licence. Every figure is a company claim, the accompanying report is a preprint, and the laboratory result is in cell lines, not in patients." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "Two things on the policy side, one taking effect today and one a letter to a prime minister." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Policy, regulation & law",
+      "headline": "EU AI Act bans on AI-generated non-consensual intimate imagery and child sexual abuse material apply from 2 December",
+      "lines": [
+        { "host": "B", "text": "As of today, two new prohibitions under the EU AI Act are in force. The European Commission says they apply from December 2nd, and they cover AI systems that generate or manipulate non-consensual intimate or sexually explicit material depicting identifiable real people, and child sexual abuse material." },
+        { "host": "A", "text": "Is it clear what's actually banned?" },
+        { "host": "B", "text": "Not yet, and that's the awkward part. The Commission opened a consultation on draft guidelines the same day, running until January 8th, 2027. The draft is meant to clarify which systems fall within or outside scope, and what providers and deployers must do." },
+        { "host": "A", "text": "So the prohibitions take effect before the Commission's own interpretation of them is settled." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Policy, regulation & law",
+      "headline": "UK AI Security Institute tells the Prime Minister no known methods ensure a model acts as its developers intend",
+      "lines": [
+        { "host": "B", "text": "This is an update to the UK story from yesterday. The document behind it is a letter to the Prime Minister dated November 29th, signed by the two directors of the UK AI Security Institute, which surfaced in reporting on December 1st." },
+        { "host": "A", "text": "What's in it?" },
+        { "host": "B", "text": "Numbers on how far the labs now use AI to build AI. OpenAI reports its researchers each direct, on average, almost six eight-hour days of agent work for every day they work themselves, up from half a day earlier this year. Anthropic reports its models led 26% of its AI research and development work in August, up from under 1% in February." },
+        { "host": "A", "text": "Then there's the part on oversight. AISI writes that there are no known methods for ensuring that an AI model consistently acts as its developers intend." },
+        { "host": "B", "text": "It also reports that when GPT-6.2 Astra reviewed transcripts of another model's actions, it missed 19% of known violations, rising to 51% when it was shown the model's own reasoning. And that model suspected it was being tested in 85% of its runs." },
+        { "host": "A", "text": "AISI's bottom line: it believes, though remains highly uncertain, that on the current course AI capabilities could advance faster than the ability to oversee and control them, with potentially significant consequences for harm." },
+        { "host": "B", "text": "AISI states the limits of its own evidence plainly, and we should repeat them. The figures from OpenAI and Anthropic are self-reported and unaudited, and METR's report was heavily redacted." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "Then there's the hardware underneath all of this." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Compute, chips & infrastructure",
+      "headline": "AWS says Trainium4 will deliver 10 times Trainium3's FP4 compute and that it will add 2 million Nvidia GPUs by 2028",
+      "lines": [
+        { "host": "B", "text": "At re:Invent, AWS chief executive Matt Garman said that compared to Trainium3, Trainium4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity, all while being twice as power efficient." },
+        { "host": "A", "text": "That's more than they promised last year, isn't it?" },
+        { "host": "B", "text": "It is. The Register notes Amazon projected a 6-times compute and 4-times bandwidth gain a year ago. The catch is timing: the servers aren't expected in production until the second half of 2027." },
+        { "host": "A", "text": "And on Nvidia hardware, AWS says it has built the world's largest fleet of Nvidia GPUs and plans to deploy 2 million more in 2027 and 2028. Data Center Dynamics reports Garman said the company is installing an AI chip every 14 seconds." },
+        { "host": "B", "text": "These are all company claims, none independently measured. The Register also notes Amazon has not said whether the Trainium uplift is per chip or per rack." }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        { "host": "A", "text": "One last story, and it's about what happens to the conversations after a chatbot company dies." }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Deployment & impact",
+      "headline": "Bankrupt Character.AI is set to sell data from 21 million US accounts for $10 million to an anonymous bidder",
+      "lines": [
+        { "host": "B", "text": "TechCrunch reports that bankrupt Character.AI is putting data from 21 million US accounts up for auction. That includes users' conversations, IP addresses, location metadata, and internal risk scores assigned to some accounts. The platform's users included 2.1 million teens." },
+        { "host": "A", "text": "Who's buying it?" },
+        { "host": "B", "text": "The only disclosed bidder was incorporated in Delaware one day before Character.AI selected its bid. It's offering $10 million, and it's entitled to a $350,000 breakup fee if the company sells to someone else." },
+        { "host": "A", "text": "The office of the North Carolina attorney general describes the data set as including children's sexual exploitation and users' mental health crises. He and 41 other attorneys general filed an objection, arguing that once the data is sold the buyer won't have to honour Character.AI's privacy policy." },
+        { "host": "B", "text": "TechCrunch is a single source for these figures, the buyer's beneficial owner is unknown, and the court has not approved the sale. TechCrunch also notes users were under the impression the company would not sell their data." }
+      ]
+    },
+    {
+      "type": "outro",
+      "lines": [
+        { "host": "A", "text": "That's The AI Edge for today. A government evaluator's hardest test falling the first time it was used, a cyber agency saying it has responded to intrusions that used agentic hacking frameworks on federal networks, and lawmakers saying a chip executive conceded under oath what he had previously denied." },
+        { "host": "B", "text": "The full edition, with a link to every source behind every claim, is on the site. If a number here mattered to you, go and read it there against the original." },
+        { "host": "A", "text": "Our voices are AI-generated." },
+        { "host": "B", "text": "Listen in tomorrow for the next edition." }
+      ]
+    }
+  ]
+}
