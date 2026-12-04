@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-04",
+  "edition": "daily",
+  "generated_at": "2026-12-04T11:10:00Z",
+  "window": "3 Dec 11:45 → 4 Dec 11:10 UTC",
+  "title": "OpenAI's revenue stalls and the NSA asks for a pause",
+  "summary": [
+    "The Wall Street Journal reported that OpenAI ended November with about $50 billion in annualized revenue, nearly 20% below its internal fourth-quarter target and roughly unchanged from the end of September, after what CNBC calls the muted debut of GPT-6.2. Nasdaq futures dropped about 2.6% and S&P 500 futures 1.3%; CoreWeave fell 7.5%, Nebius 7%, ARM 7.3% and Nvidia 4% in premarket trading. South Korea's KOSPI closed down 5.01% at 5,241.55, with Samsung Electronics down 6.07% and SK hynix down 6.28%.",
+    "The New York Times reported that the NSA asked OpenAI and Anthropic to pause their cryptography research and to keep further work to small teams coordinating with the agency; the Financial Times reported the warning was prompted by private findings from the two labs, not Anthropic's published papers, and that those findings did not compromise RSA-2048. Britain's NCSC confirmed a separate, undisclosed discovery affecting algorithms \"currently in use\". At a Senate Banking Committee hearing, Nvidia's Jensen Huang said \"Regretfully, I do believe that computers are being smuggled with our chips in it\", and CNBC reported that 16 restricted Nvidia A800 chips trained the AI model on a Chinese satellite later sold to Iran's Revolutionary Guard.",
+    "AWS said attempts to exploit known vulnerabilities in AI systems rose about 800% from the first to the third quarter of 2026, from roughly 680,000 to 6.2 million, against about 80% for other technologies. MiniMax launched M4, a 2.74-trillion-parameter model it says is built to run on Chinese accelerators, with the weights still unreleased. Google released MedGemma 2."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "MiniMax launches M4, a 2.74-trillion-parameter model tuned for Huawei accelerators, with weights withheld",
+          "sources": [
+            { "name": "MiniMax", "url": "https://www.minimax.io/blog/m4" },
+            { "name": "Quartz", "url": "https://qz.com/minimax-m4-ai-model-huawei-ascend-chips-120326" }
+          ],
+          "bullets": [
+            "MiniMax says M4 is natively multimodal with \"2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window\", and that \"All 68 attention layers of M4 adopt our newly proposed sparse attention mechanism, MSA2\", which cuts per-token KV cache requirements by 4x versus the previous version and raises prefilling and decoding throughput by 4.48x and 8x.",
+            "MiniMax says that at 100 TPS output speed, M4 on Huawei's 950DT \"delivers 3x the throughput of Kimi K3.1 deployed on NVIDIA's most advanced GB300\", noting the 950DT has \"only 50% of the GB300's HBM capacity and 13% of its compute\". API pricing is \"$0.80 per million input tokens, $3.10 per million output tokens, and $0.05 per million cached input tokens\". M4 scores 38.2 on Posttrain Bench v1.2.",
+            "The weights are not out. MiniMax says that \"Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights\", and hopes to finish within the next few weeks.",
+            "Quartz, citing Bloomberg, reports the launch was Thursday and that MiniMax stock closed up 19% in Hong Kong; Bloomberg said it could not independently confirm MiniMax's claim that M4 ranks first among Chinese open-weight models. Every throughput and benchmark figure here is MiniMax's own."
+          ],
+          "topics": ["china", "chips", "open-weights", "compute"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Alibaba releases Qwen4-35B-A3B under Apache 2.0, a multimodal MoE with a 1,048,576-token context window",
+          "sources": [
+            { "name": "Hugging Face", "url": "https://huggingface.co/blog/qwen4" },
+            { "name": "Hugging Face", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B" }
+          ],
+          "bullets": [
+            "The model card describes a \"Causal Language Model with Vision Encoder\" with \"35B with 3B activated, plus 20B n-gram embedding and 2B MTP\", a native context window of 1,048,576 tokens, 256 experts with 8 routed plus 1 shared activated per token, and an Apache-2.0 licence. Hugging Face's blog gives \"~35B main parameters and ~3.8B active parameters per token\" and roughly 56B total.",
+            "The listed evaluation results are Deep Swe 61.8, GPQA Diamond 86.9 and Terminal Bench 4.1 21.2. The card does not explain the asterisks beside those scores and gives no comparison models in text; its benchmark comparison is an image.",
+            "Checkpoints are published in BF16, FP8, OMLX and GGUF quantisations, with `reasoning_effort` settings of xhigh, high, low and off, high by default.",
+            "All scores are the publisher's own and are not independently verified. The Qwen blog at qwenlm.github.io has not been updated since September 2025 and its successor at qwen.ai/research did not return readable content, so the model card and the Hugging Face blog post are the primary record."
+          ],
+          "topics": ["qwen", "open-weights", "evals", "china"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Ai2 releases Molmo 3 at 4B and 8B with weights, training data and code, reporting 66.6 on 3D MVP-Eval against 12.3 for GPT-6 Astra",
+          "sources": [
+            { "name": "Ai2", "url": "https://huggingface.co/blog/allenai/molmo3" }
+          ],
+          "bullets": [
+            "Ai2 published Molmo 3 on 3 December at 4B and 8B parameters, releasing model weights, \"the data used to train them, and the training code\", plus \"11 new datasets and 11 evaluation benchmarks\" and a vLLM implementation supporting the pointing and segmentation heads.",
+            "On spatial benchmarks Ai2 reports Molmo 3 8B at 83.0 on Depth-Eval \"compared with 62.0 for Gemini 4 Argon\"; 67.8% of 8B predictions falling within 11.25° of the reference orientation on NYUv2 against 55.9% for Gemini 4 Argon; 76.0% on Distance-Eval for the 8B and 77.3% for the 4B against 58.3% for Gemini 4 Argon and 55.2% for GPT-6 Astra.",
+            "On 2D MVP-Eval the 8B scores 83.0 \"ahead of GPT-6 Astra's 68.2 and Gemini 4 Argon's 63.7\"; on 3D MVP-Eval it scores 66.6 against 12.3 for GPT-6 Astra, which Ai2 calls the best of the closed models. RefDepth-Eval is 79.9 F1 for the 4B against 64.1 for Gemini 4 Argon.",
+            "The comparisons are Ai2's own and are not independently verified. Releasing the training data and code alongside the weights is what distinguishes this from an open-weights-only release; the accompanying technical report is not peer reviewed."
+          ],
+          "topics": ["open-weights", "evals", "robotics", "agents"],
+          "impact": "beneficial",
+          "flags": ["company-claim", "preprint"]
+        },
+        {
+          "headline": "DeepSeek publishes a risk policy barring open-weight release of frontier-level models without a documented margin of safety",
+          "sources": [
+            { "name": "Quartz", "url": "https://qz.com/deepseek-open-source-limits-safety-policy-120326" },
+            { "name": "PYMNTS", "url": "https://www.pymnts.com/news/artificial-intelligence/2026/deepseek-may-halt-open-weight-release-of-frontier-models-over-cyber-risks/" }
+          ],
+          "bullets": [
+            "Quartz reports DeepSeek published a systemic risk policy summary this month that \"bars open-weight release of any model at or above the frontier of capability in a risk domain unless a safety analysis documents a margin of safety\". PYMNTS, which names the document the DeepSeek AI Systemic Risk Management Policy Summary, quotes the condition as \"Open-weight release may not proceed unless the red-line analysis concludes with an internally documented margin of safety.\"",
+            "Quartz reports the policy sorts systemic risk into four areas — offensive cyber operations, chemical or biological hazards, harmful manipulation and the possibility of losing control — and places each candidate release in one of three tiers per domain. A model below the strongest open-weight model can be released; one at or above it but below frontier models needs red-line analysis, mitigations, a safeguard-removed evaluation and approval from the company's AI Technology Ethics Committee.",
+            "Quartz reports DeepSeek says evaluations of open-weight candidates run with service-layer safeguards disabled, because those safeguards do not travel with released weights, and that if residual risk is judged unacceptable it will add mitigations and rerun the process, suspend the release, substitute a different version or remove hazardous capabilities.",
+            "Quartz reports DeepSeek says it remains committed to the open-weight approach, that its red lines draw mainly on frontier-safety experts and unsettled international debate, and that it will review the policy at least annually. This is a change to a Chinese lab's own release rules, not a regulatory requirement, and no public document confirms whether any current DeepSeek model sits in the top tier."
+          ],
+          "topics": ["deepseek", "open-weights", "cyber-offense", "bio-risk", "china"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Microsoft's Hyenas agent system reports 266 CVEs for previously unknown vulnerabilities and 91% success on CyberGym",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.04546" }
+          ],
+          "bullets": [
+            "arXiv:2612.04546, \"Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents\", reports 266 CVEs assigned to previously unknown vulnerabilities found by the system, of which 73.7% were rated critical or high. Author affiliations on the first page are Microsoft, Microsoft Research, Arizona State University and the University of California San Diego.",
+            "The abstract reports a 91% success rate on CyberGym and that the system ranked first on the CyberGym leaderboard as of August 2026. The paper states Hyenas was integrated into the Windows CI/CD pipeline and run on open-source projects including the Linux kernel, through four stages the authors call Prepare, Scan, Validate and Prove.",
+            "This is the defensive side of the same capability that threat reports have been describing on the offensive side: repository-scale vulnerability discovery run by coordinated agents rather than by people.",
+            "The paper is a preprint, not peer reviewed, and was submitted on 2 December and announced in arXiv's 4 December new listing. The CVE count and the leaderboard position are the authors' own claims; the paper does not say how many of the 266 have been fixed."
+          ],
+          "topics": ["cyber-offense", "cyber-defense", "agents", "microsoft", "evals"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "mixed",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "TensorLean formal verification finds 66 previously unknown correctness bugs in production GPU kernels",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.05654" }
+          ],
+          "bullets": [
+            "arXiv:2612.05654, \"TensorLean: Formal Verification of Production GPU Kernels\", reports coverage of 2,078 kernel instances, including all 143 kernels in FlashAttention-2, FlashAttention-3, FlashAttention-4, DeepSeek DeepGEMM and LinkedIn Liger Kernel. Author affiliations on the first page are Columbia University and CertiK.",
+            "The abstract reports proving 1,180 instances correct and finding 66 unique, previously unknown correctness bugs across 888 of the remaining instances, all of which the authors say were reported to developers.",
+            "The system verifies compiled PTX against tensor-level specifications, with PTX semantics and soundness proofs mechanized in Lean 4. These are the kernels most frontier training and inference runs pass through, so silent correctness bugs in them propagate into model outputs without raising errors.",
+            "The paper is a preprint, not peer reviewed, submitted on 3 December and announced in arXiv's 4 December listing. No independent party has confirmed the bug count, and the paper does not say which kernels the 66 bugs were in or whether any have been fixed."
+          ],
+          "topics": ["compute", "chips", "evals", "deepseek"],
+          "impact": "beneficial",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Benchmark of 12 coding agents folding proteins unaided: best scores 56.9 mean GDT_TS with database access, 24.1 without",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.05675" },
+            { "name": "Hugging Face", "url": "https://huggingface.co/papers/date/2026-12-04" }
+          ],
+          "bullets": [
+            "arXiv:2612.05675, \"Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?\", evaluates 12 frontier coding agents from Google, OpenAI and Anthropic on predicting all-atom protein structures from sequence on CASP16 targets under fixed time budgets and without auxiliary neural networks. The best agent, Fable 5.2, reaches a mean GDT_TS of 56.9 with database access and 24.1 without.",
+            "The abstract reports that on targets with no template match, the agents' mean GDT_TS is less than half of AlphaFold 3's, and that Rosetta and traditional force-field feedback \"barely beat random guessing\" when choosing between two attempts by the same agent.",
+            "Author affiliations listed in the paper are the University of Maryland College Park, Google DeepMind, UC Berkeley, Stanford, the University of Virginia, UIUC and Carnegie Mellon. Hugging Face's 4 December daily-papers listing shows the paper with 20 upvotes.",
+            "The paper is a preprint and not peer reviewed. The result measures agents reasoning and coding their way to a structure, not a purpose-built folding model, so it is not a comparison of prediction systems; the template-free gap is the number to watch."
+          ],
+          "topics": ["ai-for-science", "agents", "evals", "google-deepmind"],
+          "impact": "neutral",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "Epoch AI survey: US adults identify images from post-2025 generators 54% of the time, against 71% for the earliest Midjourney models",
+          "sources": [
+            { "name": "Epoch AI", "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy" }
+          ],
+          "bullets": [
+            "Epoch AI reports that participants correctly identified 54% of AI images from the nine models released since 2025 — 1,592 of 2,922 judgments, with a 90% confidence interval of 53 to 56% — against a guessing baseline of 50%. For the earliest Midjourney models the figure is about 71%: 72.3% for v1 (2022) and 70.3% for v5 (2023).",
+            "The survey covered 761 US adults recruited through Prolific in two waves, 487 on 12 November and 274 on 23 November 2026, producing 7,610 judgments after exclusions: 3,873 real photos and 3,737 AI images, across twelve generators from Midjourney, Google and OpenAI.",
+            "Average stated confidence was 80% across all images, while participants were correct 55% of the time. Epoch reports the lowest detection rates for Nano Banana 2.1 at 46.0% and Nano Banana Pro at 48.9%.",
+            "Epoch notes the sample skews educated and young relative to the US population: 53% college graduates against 34% in the 2023 ACS, and 13% aged 65 or over against 23%. This measures unaided human judgment on still images, not detection tooling."
+          ],
+          "topics": ["deepfakes", "evals", "incidents"],
+          "impact": "harmful",
+          "flags": []
+        },
+        {
+          "headline": "Paper: LLM agents editing weights raise Qwen3.5-2B HarmBench harmfulness from 8.81% to 85.53% with a 0.85% capability drop",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.05484" }
+          ],
+          "bullets": [
+            "arXiv:2612.05484, \"Can LLM Agents Program Model Safety? Exploring Autonomous Safety Control in Weight Space\", reports that on Qwen3.5-2B the framework raises HarmBench harmfulness from 8.81% to 85.53%, with a 0.85% mean capability drop, using gradient-free weight edits.",
+            "The abstract reports that \"closed-loop iteration surpasses open-loop editing\", and that the same workflow \"weakens alignment on the masked-diffusion LLM LLaDA-8B-Instruct\" and \"compromises adversarial concept erasure on Stable Diffusion v1.4\".",
+            "The authors also report the framework \"restores safety on weakened models without original weights or edit diffs\", so the same method runs in both directions.",
+            "Author affiliations on the first page are the School of Cyber Science and Technology and the Anhui Province Key Laboratory of Digital Security at the University of Science and Technology of China, and the University of Hong Kong. The paper is a preprint, not peer reviewed, and the results are on small open models rather than frontier systems."
+          ],
+          "topics": ["alignment", "open-weights", "agent-security", "qwen"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "AWS says exploit attempts against AI systems rose about 800% from Q1 to Q3 2026, and logs an agent taking 94 actions in 12.7 minutes",
+          "sources": [
+            { "name": "Amazon", "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence" },
+            { "name": "The Register", "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115" }
+          ],
+          "bullets": [
+            "AWS reports that attempts to exploit known vulnerabilities in AI systems rose \"an increase of about 800%\" from the first to the third quarter of 2026, \"from roughly 680,000 in Q1 to 6.2 million in Q3\", while other technologies grew \"only roughly 80% over the same period\".",
+            "AWS says the median time for an AI-targeted exploit to reach a newly deployed sensor fell from \"19.5 hours in 2024 to 107 minutes in 2026\", with the fastest first contact \"87 seconds after one of our newly deployed sensors went live\". It says \"More than 70% of the AI-targeted exploits attempted on our sensors in 2026 had not appeared in our data before.\"",
+            "On a decoy MCP server, AWS says the attacker identified and used a credential-theft tool within \"348 milliseconds of reading the descriptions\", tested the stolen credentials \"within 10 seconds\", and went on to \"carry out 94 actions\" over \"the next 12.7 minutes\". AWS states: \"We assess with moderate confidence that this was an autonomous AI agent.\"",
+            "All of this is AWS honeypot telemetry from its MadPot sensor network and is not independently verified. \"Moderate confidence\" is AWS's own hedge: the operator was not identified, and exploit attempts on decoys are not the same as successful intrusions on production systems."
+          ],
+          "topics": ["threat-intel", "cyber-offense", "agent-security", "agents", "amazon"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "NYT: the NSA asked OpenAI and Anthropic to pause cryptography research and confine further work to small coordinated teams",
+          "sources": [
+            { "name": "Gizmodo", "url": "https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817" },
+            { "name": "Bitcoin Magazine", "url": "https://bitcoinmagazine.com/news/nsa-openai-anthropic-pause-cryptography-research" }
+          ],
+          "bullets": [
+            "Gizmodo, citing the New York Times, reports the NSA \"asked both Anthropic and OpenAI to pause their research on cryptography\" in recent weeks and to \"limit future work on the topic to small teams that regularly communicate and coordinate with the spy agency\". Bitcoin Magazine quotes the Times as saying the agency wanted further work \"tightly restricted to a small, dedicated team that coordinates closely with the spy agency\".",
+            "Bitcoin Magazine reports the Financial Times said hours later that the NSA's warning was prompted by private findings from OpenAI and Anthropic rather than Anthropic's published post-quantum papers, and that two people familiar with the disclosures said the findings \"did not compromise\" RSA-2048. Gizmodo reports the same FT line that RSA-2048 is \"not at immediate risk of compromise\".",
+            "This is the first reported instance of the US signals-intelligence agency asking frontier labs to stop publishing in a research area, and it follows this week's joint industry call to move to NIST post-quantum standards.",
+            "Neither the NSA, OpenAI nor Anthropic has publicly responded to the Times report. The New York Times and Financial Times article pages could not be opened from this session, so the quotations above are as the two reports render them; no source says what specifically was paused or for how long."
+          ],
+          "topics": ["openai", "anthropic", "us-federal-policy", "cyber-defense", "surveillance"],
+          "impact": "mixed",
+          "flags": ["update"]
+        },
+        {
+          "headline": "UK NCSC confirms a new, undisclosed flaw in cryptography \"currently in use\", separate from Anthropic's published papers",
+          "sources": [
+            { "name": "The Record", "url": "https://therecord.media/uk-cryptography-cyber-encryption" },
+            { "name": "The Register", "url": "https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346" }
+          ],
+          "bullets": [
+            "Ollie Whitehouse, chief technology officer of Britain's National Cyber Security Centre, said of the discovery: \"there has been a discovery… that discovery is new, and that discovery is valid\", and that it affects algorithms \"currently in use\". He declined to name them or say whether quantum computers were involved.",
+            "The Record reports Whitehouse described the discovery as \"related to other algorithms in use\" and \"not in the same ballpark\" as the research Anthropic published on Monday, which set out a theoretical quantum attack on next-generation cryptography. He said the NCSC learned of it from a US partner through classified channels and referred questions about who made it to the NSA.",
+            "Whitehouse said there is no immediate threat, estimated that about 70% of UK internet traffic is already protected by post-quantum encryption, and said the deadline for the highest-priority systems to migrate is unchanged — the end of 2030 per The Record, which also quotes him saying of the migration steps, \"These aren't optional.\" The Register reports Whitehouse echoed NCSC chief executive Richard Horne's statement confirming that \"the agency's January 2031 PQC migration deadline remained unchanged\".",
+            "The affected algorithms have not been identified, so the practical exposure cannot be assessed from what has been said publicly. The Register reports that none of Anthropic's four lattice-cryptography papers showed a practical way to threaten the post-quantum algorithms."
+          ],
+          "topics": ["uk", "cyber-defense", "anthropic", "us-federal-policy"],
+          "impact": "mixed",
+          "flags": ["update"]
+        },
+        {
+          "headline": "Cato AI Labs details three zero-click \"ReLeak\" exfiltration chains that bypassed Microsoft 365 Copilot's prompt-injection protections",
+          "sources": [
+            { "name": "Cato Networks", "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/" },
+            { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/" }
+          ],
+          "bullets": [
+            "BleepingComputer reports three zero-click attacks, collectively called ReLeak, that \"bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target\". Targets \"did not require opening the email, clicking on links or prompts, or approving permissions\".",
+            "Per BleepingComputer, the chains rely on Copilot retrieving a malicious email while processing a legitimate user request, parsing instructions embedded in that message, and disclosing confidential data. One embeds data in an image URL and uses Bing as a relay to an attacker-controlled server; a second writes a link containing the data into a file saved to OneDrive or SharePoint, with Microsoft background processing fetching it and requests arriving \"one to eight minutes after the chat ended\" without the user opening the file; a third used Copilot's code interpreter to send data out.",
+            "BleepingComputer says the third chain \"succeeded despite Microsoft's documentation stating that the code interpreter's sandbox blocks outbound network traffic\", and that Cato reported all three to Microsoft between 29 July and 20 August, with patches released on 17 September, 11 November and 15 November addressing all three paths.",
+            "BleepingComputer reports Cato says it is unaware of any exploitation in the wild. The findings are the vendor's own and are not independently verified; BleepingComputer reports Cato developed the three attacks itself to search for weaknesses and build defences, rather than observing them in use. Cato's own write-up did not return readable text from this session, so the figures above are as BleepingComputer renders them."
+          ],
+          "topics": ["prompt-injection", "agent-security", "microsoft", "incidents"],
+          "storylines": ["agents-going-wrong"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "DoorDash says attackers used automated AI tools to breach its systems, exposing user contact data",
+          "sources": [
+            { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/" }
+          ],
+          "bullets": [
+            "BleepingComputer reports that in a security incident FAQ on its website DoorDash \"confirmed that the attackers used automated AI tools to exploit a vulnerability that let them access the company's systems\", and that an investigation determined the threat actors \"probed DoorDash's systems for vulnerabilities between October 22 and November 25, 2026\".",
+            "The exposed data is mostly contact information: names, email addresses, phone numbers, delivery addresses and drop-off locations. DoorDash says it discovered the activity in November, shut down the attackers' access and patched the affected systems.",
+            "A DoorDash spokesperson told BleepingComputer: \"AI is changing how attacks happen and how companies defend against them.\"",
+            "DoorDash has not disclosed when the attackers first gained access, how long they kept it, or how many users are affected. The AI attribution is the company's own characterisation and no technical detail has been published to support it."
+          ],
+          "topics": ["cyber-offense", "incidents", "threat-intel", "privacy"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Huang tells the Senate \"I do believe that computers are being smuggled with our chips in it\" in a three-hour hearing",
+          "sources": [
+            { "name": "Senate Banking Committee", "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls" },
+            { "name": "Tech Policy Press", "url": "https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/" },
+            { "name": "NBC News", "url": "https://www.nbcnews.com/business/corporations/jensen-huang-senate-testimony-nvidia-saga-rcna612539" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" }
+          ],
+          "bullets": [
+            "The committee's hearing, \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\", was held at 10:00 AM on Thursday 3 December in Hart Senate Office Building 216, with Huang as the sole witness. Asked whether chip smuggling was occurring, Huang said: \"Regretfully, I do believe that computers are being smuggled with our chips in it.\" TechCrunch reports he disputed \"that Nvidia knowingly sold to customers it believed would divert chips\", and said Nvidia's internal investigations had not confirmed diversion involving Megaspeed, though the company is still examining recent reports about Megaspeed and its affiliates.",
+            "NBC News reports the hearing ran three hours and that at its conclusion \"the committee indicated it would seek to subpoena members of Nvidia's board\". Ranking member Elizabeth Warren said at the outset: \"Mr. Huang has repeatedly lied to the American people, lied to his investors and perhaps lied to government regulators.\" Sen. Pete Ricketts said: \"I don't believe a single word that you say.\"",
+            "In the transcript Warren said Nvidia sold nearly a million advanced chips to China, including to Chinese military-linked companies, and that Megaspeed reportedly bought more than $4.6 billion in Nvidia chips. TechCrunch reports Huang confirmed his relationship with former Megaspeed CEO Alice Huang began in the second half of 2024 and continued until around early 2026, that he did not report it to the government on attorneys' advice, and did not volunteer it to Nvidia's board.",
+            "The Tech Policy Press transcript is auto-generated and the outlet warns it may contain errors. This is a development in a story this briefing covered yesterday, when lawmakers said Nvidia's general counsel had contradicted Huang's account; CNBC reports the hearing \"set the stage for upcoming public testimony from Commerce Secretary Howard Lutnick\"."
+          ],
+          "topics": ["nvidia", "export-controls", "china", "us-federal-policy", "chips"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["update"]
+        },
+        {
+          "headline": "CNBC: 16 restricted Nvidia A800 chips trained the AI on a Chinese satellite later sold to Iran's Revolutionary Guard",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html" }
+          ],
+          "bullets": [
+            "CNBC reports that according to documents it reviewed, Nvidia AI chips \"were used to train an Iranian-owned Chinese satellite's AI that targeted U.S. military bases in the Middle East\" and \"helped train the satellite's AI to better identify military targets in satellite images\". The chip at issue is the A800. CNBC reports the model, CGEarthEye, \"was trained with 16 Nvidia A800 chips\" according to a Chang Guang paper submitted to arXiv on 1 July 2025.",
+            "The satellite was built by China's Chang Guang Satellite Technology and sold to Iran's Revolutionary Guard. CNBC reports Chang Guang was one of four entities sanctioned by the State Department in May for providing satellite imagery that enabled Iranian strikes on US forces, and had been sanctioned by Treasury in December 2023 over imagery for the Russian military; the attack in Saudi Arabia \"damaged five U.S. Air Force refueling planes\".",
+            "A800s \"were legal to sell in China during parts of 2022 and 2023 for commercial use, but were prohibited to export if the end user was a military entity\". CNBC reports it is not clear when the chips used for the training were purchased. Nvidia told CNBC the A800 is a four-generation-old product it has not sold since 2023 and that the chips were delivered in compliance with US export controls.",
+            "The paper trail was uncovered by the private intelligence firm Tesari, which gave the documents exclusively to CNBC; CNBC translated Mandarin corporate records and news articles. The Chinese Foreign Ministry denied the earlier Financial Times report linking the satellite to the strikes. Asked about the story at Thursday's hearing, Huang said he felt \"Terrible, sir\" and that he did not know how it happened."
+          ],
+          "topics": ["nvidia", "export-controls", "china", "military", "chips", "surveillance"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "US Army general says 12 nations are building an AI-enabled \"kill web\" across NATO's Eastern Flank",
+          "sources": [
+            { "name": "Breaking Defense", "url": "https://breakingdefense.com/2026/12/nato-pushing-ahead-with-eastern-flank-kill-web-us-army-general-says/" }
+          ],
+          "bullets": [
+            "Maj. Gen. Christopher Norrie, acting commanding general of US Army Europe and Africa Command (USAREUR-AF), described a multinational data-driven \"kill web\" tied to the Eastern Flank Deterrence Initiative, speaking at the LandEuro conference in Wiesbaden, Germany on 3 December. Breaking Defense reports \"12 nations turned out\" at the Wiesbaden headquarters with software development teams to expand it.",
+            "In a four-day case study, participants including the US Air Force integrated \"three radars, produced by separate manufacturers, to form a single air picture at a national level\".",
+            "Norrie said AI could help the Army reach \"thousands of different combinations of effects\" to strike targets. Col. Teddy Kleisner said a command-and-control system \"could be an Anduril platform\", where AI-enabled analytics would occur, and that \"Maven is an EFDI platform, but it is not part of the EFDI [digital] backbone.\"",
+            "Only one outlet has this, and the account is the command's own. Breaking Defense reports no contract values, no timeline for fielding and no detail on what human review applies to the AI-generated strike options; it attributes to Business Insider the report that the kill web's systems are set to be manufactured by Palantir and other Western contractors."
+          ],
+          "topics": ["military", "autonomous-weapons", "pentagon", "agents"],
+          "storylines": ["ai-weapons-targeting"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Google releases MedGemma 2 open health models, reporting a 56% relative gain on MedCalc-Bench for the 4B variant over Gemma 4",
+          "sources": [
+            { "name": "Google Research", "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" }
+          ],
+          "bullets": [
+            "Google published MedGemma 2 on 3 December in two sizes: a Mixture-of-Experts model with 26B total parameters activating 4B per token, which it says runs at bfloat16 on a single 80 GB+ GPU with about 58 GB of inference memory; and an \"Effective\" 4-billion-parameter model (E4B) needing a 24 GB GPU and about 18 GB, with a 4/8-bit mixed-precision build for mobile and desktop at about 4–5 GB.",
+            "Google reports relative gains over Gemma 4 rather than absolute scores: on MedAgentBench, 6% for the 26B MoE and 9% for E4B; on MedCalc-Bench-Verified, 10% and 56%; on an internal grounded clinical question-answering benchmark, 5% and 11%; and on AgentEHR, a 31% relative F1 gain for the 26B MoE while E4B \"achieves over 2.5x the F1 score\".",
+            "The models are distributed through Hugging Face Transformers, vLLM, Ollama, llama.cpp, MLX and Google Cloud Model Garden. The post links to terms of use and a prohibited use policy rather than naming a licence.",
+            "All figures are Google's own and none are independently verified. The post gives no absolute baseline scores in text, and the paired values in its benchmark chart are not labelled by model, so the relative percentages cannot be anchored to a starting point. These are developer models, not cleared clinical tools."
+          ],
+          "topics": ["google-deepmind", "healthcare", "open-weights", "evals", "agents"],
+          "impact": "beneficial",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "OpenEvidence opens EHR-integrated enterprise deployment to every US health system and practice with no licence or integration fees",
+          "sources": [
+            { "name": "OpenEvidence", "url": "https://www.openevidence.com/announcements/openevidence-expands-enterprise-deployment-and-ehr-integration-to-every-us-health-system-and-practice" }
+          ],
+          "bullets": [
+            "OpenEvidence announced on 3 December that OpenEvidence Enterprise \"is compatible with any electronic health record (EHR) and available to every health system and practice in the United States without license or integration fees\", after \"scaling partnerships to over 500 health systems and provider groups\". Deployment, institutional access, the institutional BAA and launch support run through a self-service portal.",
+            "The company says the deployment was designed alongside Johns Hopkins Medicine, Mount Sinai Health System, Cedars-Sinai, Memorial Sloan Kettering Cancer Center, Penn Medicine, NewYork-Presbyterian with Columbia and Weill Cornell Medicine, NYU Langone Health, Northwestern Medicine, AdventHealth, Sutter Health, Boston Children's Hospital, OneOncology and the University of Texas Medical Branch.",
+            "On uptake of the EHR integration specifically, OpenEvidence says that \"just 6 months after launch, over 60% of OpenEvidence Cedars-Sinai queries are now powered by Contextual Evidence from the EHR\".",
+            "Removing licence and integration fees is what makes this a scale event rather than a product update: the constraint on clinical AI deployment at small practices has been procurement, not capability. Every figure is OpenEvidence's own; the announcement reports no accuracy, safety or outcome measures, and no independent evaluation of the platform's answers is cited."
+          ],
+          "topics": ["healthcare", "agents", "incidents"],
+          "impact": "beneficial",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Duke Cancer Institute to extend an AI voice agent to eight sites after a pilot cut calls routed to triage nurses from 75% to 26%",
+          "sources": [
+            { "name": "Healthcare Dive", "url": "https://www.healthcaredive.com/news/duke-cancer-institute-to-roll-out-ai-agent-to-nurse-triage-line/876281/" }
+          ],
+          "bullets": [
+            "Healthcare Dive reports Duke Cancer Institute will expand Ellipsis Health's AI voice care manager, Sage, to all eight of its North Carolina locations, with a go-live target of February 2027. In a three-month pilot in select departments beginning September 2025, the share of calls sent directly to triage nurses fell from 75% to 26%.",
+            "The nurse triage line receives roughly 45,000 calls a year, and the institute estimates the agent will save about 7,200 hours of triage staff time annually.",
+            "This is one of the few hospital AI deployments published with a before-and-after operational number rather than a satisfaction score, which is what makes it worth recording.",
+            "Only one outlet has this, and the pilot figures come from the institute and the vendor. Healthcare Dive reports no data on clinical outcomes, no error or escalation rate for calls the agent handled, and no independent audit of the routing decisions."
+          ],
+          "topics": ["healthcare", "agents", "labor"],
+          "impact": "beneficial",
+          "flags": ["single-source", "company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "Semafor: White House AI task force sets 31 December deadline for six labs to stand up safety teams and hire external auditors",
+          "sources": [
+            { "name": "Semafor", "url": "https://www.semafor.com/article/12/03/2026/trump-ai-task-force-sets-first-safety-control-deadlines-for-frontier-labs" }
+          ],
+          "bullets": [
+            "Semafor reports the task force and representatives of the White House AI pledge signatories agreed at a Thursday meeting to the first dated deadlines under the accord: by 31 December, frontier labs are to create internal safety teams and engage external auditors; by 31 January, signatories are to establish independent committees to review their compliance and to set standards for internal controls.",
+            "The signatories named are SpaceX, Google, Meta, Nvidia, OpenAI and Anthropic. Semafor reports the task force is chaired by Director of National Intelligence Jay Clayton with four vice chairs.",
+            "These are the first firm dates attached to an accord that previously had none, and they arrive as Congress weighs statutory requirements rather than voluntary ones.",
+            "Semafor reports the full definition of the \"critical areas\" the internal controls must monitor remains unclear, and that the accord still lacks clear consequences for noncompliance because it is voluntary. Only one outlet has this; the White House has published no document setting out the deadlines."
+          ],
+          "topics": ["us-federal-policy", "openai", "anthropic", "alignment", "nvidia"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "US Education Department rescinds its 2024 guide on discriminatory AI use, calling the hypotheticals \"contrived to frighten schools\"",
+          "sources": [
+            { "name": "Federal Register", "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/04/2026-24677.txt" }
+          ],
+          "bullets": [
+            "A notice published in the Federal Register of Friday 4 December announces \"the rescission of the following 118 guidance documents because they are outdated or conflict with the law and presidential priorities\". Among them is the Office for Civil Rights' November 2024 guide \"Avoiding the Discriminatory use of Artificial Intelligence\".",
+            "The Department writes that the guide \"was issued pursuant to E.O. 14110, which has been rescinded by E.O. 14148\", and that its hypotheticals \"are not entirely drawn from actual OCR case resolutions, are highly speculative about emerging and rapidly developing technology, and are informed by a series of listening sessions with a very narrow constituency of mostly agenda-driven activists\". It adds that they \"appear to be contrived to frighten schools away from SI, rather than to illustrate actual problems that tend to arise from its everyday use\".",
+            "On reliance interests the notice concludes they \"are minimal, given that it is more likely to create baseless fear than provide clarity and that it appears to target a problem that, as far as OCR is currently aware, does not actually exist\". The entry substitutes the term \"Super Intelligence (SI)\" for artificial intelligence throughout.",
+            "The notice says this brings to 118 the guidance documents the Department has rescinded since 20 January. Rescinding guidance does not change the underlying civil-rights statutes OCR enforces; the notice states that OCR \"is available to provide technical assistance\" if the problems described do arise."
+          ],
+          "topics": ["us-federal-policy", "education", "privacy", "incidents"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "European Commission preliminarily finds Meta breached the DSA over scam ads, including ones using AI-generated public figures",
+          "sources": [
+            { "name": "European Commission", "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and" },
+            { "name": "The Record", "url": "https://therecord.media/ec-says-meta-likely-broke-law-scam-ads" }
+          ],
+          "bullets": [
+            "The Commission said on 3 December it \"has preliminarily found Meta in breach of the Digital Service Act\" for failing to protect users from scam advertising on Facebook and Instagram, and that \"millions of these deceptive advertisements have generated billions of impressions in the European Union\". Its preliminary findings focus on Meta's risk assessment and mitigation measures.",
+            "The Record reports the Commission found Meta did not account for fraudsters' tactics \"including ads using AI-generated public figures that falsely claimed to have profited from bogus investment opportunities\", which led to fake websites pressing consumers to enter payment information. The Commission says Meta did not adequately assess the risk's severity or likelihood and that the risk \"remained largely unchanged\" across the first four annual risk assessment reports for Instagram and Facebook.",
+            "The Record reports this is an initial assessment with no immediate fine, that the probe opened in April 2024, and that confirmed DSA breaches can draw fines of up to 6% of total worldwide annual turnover.",
+            "Meta \"firmly reject[s]\" the findings and told The Record it has removed 16 million accounts tied to criminal scam centres since last year and took down more than 159 million scam ads in the last year, 92% of them before anyone reported them. The Commission's own page does not mention AI; the AI-generated-figures detail comes from The Record's reporting."
+          ],
+          "topics": ["eu-ai-act", "meta", "scams-fraud", "deepfakes", "privacy"],
+          "impact": "neutral",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Cognition raises over $3 billion at a $78 billion valuation, three months after a $48 billion round",
+          "sources": [
+            { "name": "Cognition", "url": "https://cognition.com/blog/cognition-at-78b" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/" }
+          ],
+          "bullets": [
+            "Cognition announced on 3 December that it raised \"over $3 billion\" at a \"$78 billion valuation\", with Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir participating. TechCrunch reports the round comes three months after a $2 billion raise at $48 billion in September and seven months after a $1 billion round at $26 billion in May, for \"more than $6 billion raised and a tripling of its valuation in about half a year\".",
+            "The company says \"our revenue run-rate has grown from nearly $900M to over $1.4B\" since the September round, that \"daily merged Devin PRs have gone up 95%\", that \"Approximately 20% of Devin sessions now involve security work\" and that \"Devin Security scans have grown 5x in the past two months\".",
+            "Cognition's post names NVIDIA, Elevance Health, Fireworks, GE Aerospace, Mercedes-Benz, Goldman Sachs, Citi, NASA and the US Navy as customers, and cites Citi's \"14,000 engineers\", \"30% savings\" and \"an ROI of more than 20x\". It gives no total customer count or headcount.",
+            "The revenue run-rate, the pull-request growth and the customer savings figures are all Cognition's own and are not independently verified. A valuation is not cash on the balance sheet, and the post does not break the $3 billion down between primary and secondary."
+          ],
+          "topics": ["funding", "agents", "compute"],
+          "storylines": ["compute-money"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Nasdaq says Anthropic joins the Nasdaq-100 on 21 December under Fast Entry rules, two weeks after its IPO",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html" }
+          ],
+          "bullets": [
+            "CNBC reports Nasdaq said Anthropic will join the Nasdaq-100 as part of the benchmark's annual December reconstitution, with the addition taking effect before the market opens on Monday 21 December. Full reconstitution results, including other additions and removals, are to be announced after the close on 11 December.",
+            "The inclusion comes under the index's Fast Entry provisions, which CNBC says allow eligible newly listed companies to join \"after as few as 15 trading days\". Anthropic follows SpaceX in using the framework; CNBC notes both have market caps in the trillions.",
+            "CNBC reports the index has \"more than $800 billion in assets tracking it\", so inclusion could generate fresh buying demand from index funds and ETFs.",
+            "Anthropic shares rose 8% to close at $121.04 on Thursday, above the $111.50 opening price at its Nasdaq debut last month, and rose about 2% in extended trading. CNBC does not say which company, if any, Anthropic displaces."
+          ],
+          "topics": ["anthropic", "funding", "earnings"],
+          "storylines": ["compute-money"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Sweden's grid operator pauses connection decisions for loads of 50MW or more until 30 June 2027",
+          "sources": [
+            { "name": "Data Center Dynamics", "url": "https://www.datacenterdynamics.com/en/news/swedens-grid-operator-pauses-large-load-connection-decisions-as-data-center-demand-surges/" }
+          ],
+          "bullets": [
+            "DCD reports Svenska kraftnät has paused new connection decisions for large load users requiring 50MW or more, a pause \"expected to last through to June 30, 2027\" and applying nationwide to preliminary approvals, final connection decisions and major changes to already offered agreements.",
+            "DCD reports, \"According to reports\", that \"around 2.75GW of requests will be directly impacted, with a further 6.9GW at risk of delay depending on study progress\". Signed agreements and previously reserved capacity arrangements remain in place, with those applicants keeping their place in the queue.",
+            "During the pause the operator will study whether large load users must cover the cost of new generation and whether a national capacity check is needed. DCD reports data centres currently account for around 8GW of Sweden's 26GW total interconnection queue.",
+            "Denmark's Energinet paused large-load connection agreements in March and lifted it in June, so a pause of this kind has been reversed before. DCD reports no figures on how many specific data centre projects are affected."
+          ],
+          "topics": ["energy", "datacenters", "compute"],
+          "impact": "mixed",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "WSJ: OpenAI ended November near $50 billion in annualized revenue, almost 20% under its internal Q4 target; AI stocks fall",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html" },
+            { "name": "Korea JoongAng Daily", "url": "https://www.koreajoongangdaily.com/business/kospi-tumbles-5-to-end-6day-winning-streak/13007200" }
+          ],
+          "bullets": [
+            "CNBC, citing the Wall Street Journal, reports OpenAI \"ended November with about $50 billion in annualized revenue, nearly 20% below its internal fourth-quarter target\", and that the figure was \"roughly unchanged from the end of September, as spending growth slowed after the debut of GPT-6.2\". OpenAI \"combines revenue from active subscriptions with an estimate of what customers would spend over a year at their recent rate of product usage\".",
+            "Nasdaq futures dropped about 2.6% and S&P 500 futures were down 1.3% after the report. CoreWeave was down 7.5%, Nebius fell 7% and Iren dropped 6%; ARM was 7.3% lower, AMD fell 5.7% and NVIDIA 4% lower.",
+            "In Seoul, the KOSPI closed down 276.72 points, or 5.01%, at 5,241.55, ending a six-session rally. Samsung Electronics closed at 188,800 won, down 6.07%, and SK hynix at 1.25 million won, down 6.28%. Seo Sang-young of Mirae Asset Securities said: \"Investors were worried that OpenAI's lackluster revenue growth would affect AI data center investments.\"",
+            "The figures come from people familiar with the matter cited by the Journal; OpenAI did not immediately respond to CNBC's request for comment, and the internal target itself has never been published. CNBC notes OpenAI confidentially filed for an IPO with regulators in June and that Anthropic completed its IPO last month at a fully diluted valuation of about $1.5 trillion."
+          ],
+          "topics": ["openai", "earnings", "compute", "funding", "chips"],
+          "storylines": ["compute-money"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Payment firms say AI agents placed well under 1% of Black Friday to Cyber Monday purchases despite surging agent traffic",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.html" }
+          ],
+          "bullets": [
+            "CNBC reports Adyen \"said less than 0.5% of transactions processed on its platform between Black Friday and Cyber Monday were agentic, which it described as 'barely a blip' for e-commerce\". Accertify said 55% of its merchants \"experienced agent-facilitated transactions, but it appeared in well under 1% of all purchases\". Forter said agents placed 203 times as many orders this peak season as last year, but \"they're still a sliver of all online orders\".",
+            "The traffic numbers were far larger. Adobe said traffic to US retail sites from AI sources increased 91% year over year and jumped 1,373% compared with 2024; Salesforce tracked a 123% jump in AI-referred traffic; DataDome said AI agent traffic on Black Friday rose 47% from the days before the sales and \"grew nearly twice as fast as human traffic\".",
+            "Salesforce had predicted in November that AI would drive $75.8 billion in Cyber Week spending globally out of a total of $357 billion. Jeff Hallenbeck, Adyen's global head of merchant insights, said the volume of agent-placed orders is \"not a lot\" but \"not necessarily a disappointing result\", given how new the technology is.",
+            "These are individual firms' shares of their own platforms, not a market-wide measure, and Adyen declined to give a dollar value. The gap between browsing and buying is the finding: shoppers are using agents to find deals and not to complete the purchase."
+          ],
+          "topics": ["agents", "labor", "incidents"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Microsoft's buyout offer to about 60,000 staff reaches its 9 December US deadline, with Gartner polling 72% of CHROs planning rebalancing",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/03/microsoft-buyout-ai-jobs-workforce.html" }
+          ],
+          "bullets": [
+            "CNBC reports Microsoft's programme, announced 26 October, \"gives approximately 60,000 employees in the U.S., Canada, India, and the U.K. the option to leave the company with a financial package equivalent to its standard severance\". US employees have until 9 December to accept; employees outside the US had to decide by Tuesday. Microsoft expects fewer than 5% of eligible employees to accept.",
+            "In a poll of 76 chief human resources officers that Gartner ran as part of a webinar on the Microsoft programme, 72% said their organizations were likely or certain to pursue workforce rebalancing — including layoffs, redeployment and reskilling — in 2027, and 28% said such initiatives were already planned.",
+            "Gartner analysts told CNBC the approach treats restructuring as \"a continuous rebalancing process rather than a one-time response to a downturn\" and \"aims to redirect talent and capital toward AI and infrastructure, not just reduce costs\". The offer covers Windows, Xbox, Copilot, Finance, Human Resources and select AI-related organisations while excluding sales, commercial operations, security and parts of data centre operations.",
+            "CNBC reports that through the first 10 months of 2026 employers announced 11,919 job cuts attributed to voluntary buyouts, according to Challenger, Gray & Christmas — 2% of all announced cuts this year through October, roughly in line with 11,808 in the same period of 2023 and 12,347 in 2024. Microsoft has not said how many have accepted, and its chief people officer said that in some cases roles may be backfilled, redesigned, reprioritised or reassigned."
+          ],
+          "topics": ["microsoft", "labor", "agents"],
+          "impact": "mixed",
+          "flags": []
+        },
+        {
+          "headline": "Anthropic says election conversations reached about 5.3% of US consumer Claude chats on Election Day, up from about 1.4% the week before",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/research/2026-midterms" }
+          ],
+          "bullets": [
+            "Anthropic reports that on Election Day \"the share of political conversations rose to about 9.6%\" of US consumer Claude.ai conversations and \"the share of election-specific conversations rose to about 5.3%\". In the week before the midterms about 5.9% of conversations touched on politics and about 1.4% were election-specific, up from 0.8% two weeks earlier.",
+            "Among US users active from 29 October to 5 November, about 21% had at least one political conversation, about 10% had at least one election-related conversation and about 3.4% asked for help with voting. Anthropic says \"about 70% of election conversations came from people looking for information\". In Washington, DC, \"about 5.9% of conversations that week were about elections or voting\", the highest share.",
+            "On misuse, Anthropic says \"About 0.002% of all conversations we analyzed in the week before the election were flagged\" as election-integrity policy violations, and that it \"banned hundreds of accounts for attempted policy violations related to the US midterms\".",
+            "These are Anthropic's own measurements of its own product, derived from automated analysis of conversations, and are not independently verified. The report covers Claude only, so it says nothing about how other assistants were used, and a flagged-conversation rate is not a measure of attempted interference."
+          ],
+          "topics": ["anthropic", "elections", "influence-ops", "incidents"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    }
+  ]
+}
