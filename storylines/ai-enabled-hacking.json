@@ -121,6 +121,15 @@
         "The supply of the tooling moved in both directions. ThreatBook, which describes itself as the owner of both CyberStrikeAI and Artex, announced the permanent removal of CyberStrikeAI from open source communities including GitHub, following Artex's discontinuation on 8 October 2026; the original ARTEX author had already taken the project off GitHub in October, and mirrors and forks remain, with Check Point having found more than 1,800 publicly exposed ARTEX instances. On the defenders' side Wiz described sequential intent IDs leaking from ARTEX and Cairn into victim logs, finding 36 on the AWS side and 34 on the Azure side of one intrusion from a single climbing sequence. The College Board said on 29 November that its preliminary assessment is that the breach of its account-creation and financial-aid systems involved sophisticated AI tools."
       ],
       "changed": "Where the 23 November snapshot rested on Google's and Amazon's vendor reports of fully automated discovery and exploitation, this week four national cyber authorities published their own accounts of intrusions and a fifth raised its threat assessment, with Switzerland the first to give both a case count and a success count. Microsoft also moved the record from tooling to actors, naming six groups it describes as state-sponsored and financially motivated that have integrated ARTEX."
+    },
+    {
+      "date": "2026-12-07",
+      "text": [
+        "As of 7 December the US record is on the agencies’ own letterhead. CISA’s guidance of 30 November states that it \"has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI\", and that \"As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies; state, local, tribal, and territorial (SLTT) governments; and critical infrastructure organizations.\" The FBI’s alert of 5 December says that \"Since at least October 2026, malicious cyber actors have conducted SI-enabled campaigns targeting organizations globally across multiple critical infrastructure sectors, including government and law enforcement\", and publishes 102 IP addresses. Neither document names a model provider, gives a victim count, or sets out how an intrusion was classified as agent-driven, so the open question of method is unchanged.",
+        "Two more governments attributed breaches of their own systems. The UK Prime Minister told the Liaison Committee that \"the speed and nature of the activity we observed when the attack became apparent does indicate that this was an attack enabled using AI tools\" at the Department for Work and Pensions, and the department’s own notice says the attacker \"did access some of our system’s back-end digital credentials\" while there is \"no evidence customer data or passwords were accessed\". Canada said it \"has detected unauthorized activity within its networks that appears to be the result of malicious cyber threat actors using AI-enabled tools\", and its foreign minister put about 125,000 documents from the NEXCOL export-permit system in scope, affecting around 4,600 people or organizations.",
+        "Capability and its limits were measured in the same days. The UK AI Security Institute reported that \"GPT-6.2 Astra solved Zero Energy in all twelve runs\", with cyber safeguards disabled; the NCSC responded that \"the results should not be read as proof that AI can reliably compromise any hardened organisation today\", while its AI lead wrote that it is \"possible – perhaps likely – that the latest models could independently compromise a proportion of the UK’s enterprise networks\". The vendor record thickened with case-level detail: Okta documented five intrusion clusters, including one in which Artex ran 42 minutes and took 57,000 customer records, 28,000 plaintext passwords and 137,000 orders, and one operator who ran Cairn against a single target for 390 hours; Cisco Talos assessed 6,360 files of which 209 showed strong indications of AI-assisted creation, and reported an attempt to factor an RSA-512 key that ran for nearly ten days and failed."
+      ],
+      "changed": "The 30 November snapshot rested on five European agencies’ own accounts and a vendor record centred on ARTEX. What is new is that two US agencies have published their own accounts — one of intrusions on federal networks, one a public alert with indicators — that two more governments have attributed breaches of their own systems to AI-enabled tools and put a document count on one of them, and that an evaluator has published a solve rate for a named frontier model on a hardened cyber range."
     }
   ],
   "figures": [
@@ -272,6 +281,36 @@
       "value": "1.4 seconds",
       "label": "median gap between commands in Unit 42's observed campaigns once the AI agent took over, against 23.9 seconds under human operation",
       "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
+    },
+    {
+      "date": "2026-12-05",
+      "value": "102 IP addresses",
+      "label": "indicators published in the FBI alert on automated intrusions using ARTEX and other frameworks, which the FBI says reflect historical activity",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "date": "2026-12-01",
+      "value": "42 minutes",
+      "label": "duration of an Artex intrusion Okta says took 57,000 customer records, 28,000 plaintext passwords and 137,000 orders",
+      "url": "https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/"
+    },
+    {
+      "date": "2026-12-01",
+      "value": "390 hours",
+      "label": "the length of time Okta says an attacker ran Cairn against a target",
+      "url": "https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/"
+    },
+    {
+      "date": "2026-12-03",
+      "value": "209 of 6,360 files",
+      "label": "files Cisco Talos assessed as showing strong indications of AI-assisted creation in the UAT-10147 operation",
+      "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+    },
+    {
+      "date": "2026-12-01",
+      "value": "all twelve runs",
+      "label": "runs in which UK AISI says GPT-6.2 Astra solved Zero Energy, its hardest cyber range, with cyber safeguards disabled",
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
     }
   ],
   "questions": [
@@ -328,6 +367,11 @@
       "date": "2026-11-30",
       "question": "Will any national agency publish the method by which it decided an AI agent, rather than a script, carried out an intrusion?",
       "would_settle": "A published advisory or technical report setting out the behavioural indicators used to classify an intrusion as agent-driven, or a count issued jointly by two or more agencies with a stated method."
+    },
+    {
+      "date": "2026-12-07",
+      "question": "Will CISA or the FBI publish the indicators by which they decided an intrusion was carried out by an agentic framework rather than a script?",
+      "would_settle": "A joint advisory or technical report from either agency setting out the behavioural indicators used for the classification, or an agency publishing its own incident count with a stated method."
     }
   ]
 }
