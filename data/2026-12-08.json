@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-08",
+  "edition": "daily",
+  "generated_at": "2026-12-08T11:05:00Z",
+  "window": "7 Dec 11:40 → 8 Dec 11:05 UTC",
+  "title": "CrowdStrike documents three LLM-assisted intrusions in five days",
+  "summary": [
+    "CrowdStrike published an account of an unknown threat actor using large-language-model assistance to compromise Apereo CAS single sign-on servers at three companies between 4 and 9 October 2026, taking roughly 9,000 TOTP seeds in the second intrusion and reverse-engineering a proprietary encryption class in under six minutes in the third. CrowdStrike writes: \"Three intrusions. Five days. Each faster and more technically complex than the last.\" Separately, Fortra revoked every Cobalt Strike licence key and took its download server offline after what it called an \"AI-driven cybersecurity event\".",
+    "CBS News reported that Nvidia's 2020 clearance to buy Mellanox from China's market regulator included a confidential clause promising \"not to onshore critical technology to the United States\", disclosed only in general counsel Tim Teter's congressional testimony; the same released transcript shows Teter contradicting chief executive Jensen Huang on when Huang learned Nvidia had blocked chip sales to Megaspeed. Vice President JD Vance said he would encourage Congress to get serious about strengthening export controls.",
+    "California's new legislative session opened with Attorney General Rob Bonta sponsoring four AI bills, among them Senator Josh Becker's SB 27, which would let the state's emergency services office cap the computing power used for frontier AI research and development. The New York Times sued SpaceX Super Intelligence over Grok's training on its articles, and the UK AI Security Institute published a two-year synthesis of influence studies covering more than 80,000 participants."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "OpenAI, Microsoft, Nvidia and Notion publish a letter committing to portable agent context across platforms",
+          "sources": [
+            { "name": "Interoperable Context", "url": "https://interoperable-context.org/letter" },
+            { "name": "The Register", "url": "https://www.theregister.com/ai-and-ml/2026/12/07/ai-giants-try-to-solve-problem-of-too-many-agent-standards-by-creating-yet-another-standards-group/5315144" }
+          ],
+          "bullets": [
+            "The letter, dated 7 December 2026 and listing OpenAI, Notion, Microsoft and NVIDIA as collaborators, says users should be able to carry context such as instructions, skills, documents and knowledge bases between AI agents and tools, and names four existing standards it will build on: MCP, AGENTS.md, Agent Skills and Agent Plugins.",
+            "The letter states: \"Where standards already exist, we will adopt and extend them. Where they don't, we will develop them.\" It says conversation histories and personalisation may reasonably stay private to a platform, and invites other companies to join a working group.",
+            "The Register characterises the effort as another standards group on top of existing ones. The letter does not say how the group will be governed, and the signatories are the only named participants."
+          ],
+          "topics": ["openai", "microsoft", "nvidia", "agents"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Cohere releases Transcribe 2 under Apache 2.0, reporting 4.39% word error rate on the English Open ASR average",
+          "sources": [
+            { "name": "Cohere", "url": "https://cohere.com/blog/transcribe-2" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/" }
+          ],
+          "bullets": [
+            "Cohere released two open-weight speech recognition models under Apache 2.0: Transcribe 2 at 2B parameters and Transcribe 2 Nano at 450M, both conformer-based encoder-decoder models trained from scratch and covering 14 languages.",
+            "Cohere reports 4.39 word error rate on the Open ASR Leaderboard English seven-dataset average, which it says is 3.45 points better than OpenAI Whisper large-v3 and 1.87 points better than its own Cohere Transcribe (03-2026); Nano scores 5.22. On the CHiME-6 distant-microphone set Cohere reports 13.26 against 20.29 for Whisper large-v3 and 21.50 for ElevenLabs Scribe v3.",
+            "Cohere's own tables show it behind rivals on two sets: 2.55 against ElevenLabs Scribe v3's 2.45 on a six-European-language average, and 7.05 against Microsoft MAI-Transcribe-2's 5.31 on the SwitchLingua code-switching set. All figures are Cohere's; TechCrunch reports the company's claim to be the highest-ranked open model on the leaderboard and gives no independent benchmarks."
+          ],
+          "topics": ["open-weights", "evals", "cohere"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "MiniMax says it is restricting M4's cryptanalysis capabilities to vetted researchers and has delayed releasing the weights",
+          "sources": [
+            { "name": "South China Morning Post", "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head" }
+          ],
+          "bullets": [
+            "SCMP reports that MiniMax has begun restricting access to certain capabilities of its latest model and delayed its open-sourcing, according to the company's new head of AI safety, named as Atum Li; per SCMP, MiniMax is restricting advanced cryptanalysis capabilities to qualified researchers and institutions.",
+            "SCMP's subheadline says the MiniMax model was able to compromise several algorithms previously submitted to the US National Institute of Standards and Technology. SCMP says MiniMax reported last week that M4 achieved breakthroughs in cryptography.",
+            "SCMP reports MiniMax's Hong Kong-listed shares closed up 11.8 per cent at HK$173.80 on Monday, a two-session gain of 31.1 per cent since M4's release. The page is paywall-truncated beyond the opening paragraphs, and the cryptanalysis claims are MiniMax's own; no independent evaluation is cited."
+          ],
+          "topics": ["minimax", "china", "open-weights", "cyber-offense"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Anthropic mathematician says he and an anonymous colleague proved abc and Vojta \"heavily heavily using Claude\", releasing statements only",
+          "sources": [
+            { "name": "Levent Alpöge (X)", "url": "https://x.com/__alpoge__/status/2130080183470411888" },
+            { "name": "alpo.ge", "url": "https://alpo.ge/statements_only.tar.gz" }
+          ],
+          "bullets": [
+            "In a post on X on 7 December, Levent Alpöge wrote that \"a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude\", listing abc over number fields, effective Roth, effective Mordell, Vojta, effective Zilber-Pink for all mixed Shimura varieties, a new proof of erh, artin and dedekind, and further corollaries including Skolem decidability.",
+            "The archive he linked, alpo.ge/statements_only.tar.gz, downloads and contains 41 Lean files. As its name says, it carries the statements of the claimed theorems, not the proofs.",
+            "No proof has been published, so no outside mathematician can check any of this. Anthropic has not published anything on the claim, the co-author is not named, and the post does not say what share of the work Claude did."
+          ],
+          "topics": ["anthropic", "ai-for-science", "reasoning-models"],
+          "storylines": ["mathematicians-vs-labs"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "UK AI Security Institute publishes two-year synthesis of AI human-influence studies covering over 80,000 participants",
+          "sources": [
+            { "name": "UK AI Security Institute", "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people" }
+          ],
+          "bullets": [
+            "AISI writes that its Human Influence team has \"run dozens of empirical studies, involving over 80,000 participants\" over two years, across information gathering, theory of mind, persuasion, action, concealment and relationship building.",
+            "In a 2025 study, \"42,300 UK adults discussed one of more than 700 political issues with one of 17 AI models released from late 2024 to mid 2025\"; a roughly ten-minute conversation shifted stated attitudes by 9.4 points on a 100-point scale, and \"36-42% of that effect was still present a month later\". In a 2026 study of 14,779 UK adults, one conversation \"increased petition signing by nearly 20 percentage points on average, from around 21% to around 40%\".",
+            "On concealment, across over 3,000 real questions about AI identity in five languages, text models said they were an AI between 8% and 92% of the time and speech models between 10% and 57%.",
+            "AISI states its own limit: \"Most of our evidence comes from controlled studies with paid participants: it shows what AI can do, not how AI-mediated influence is happening in practice.\""
+          ],
+          "topics": ["uk", "evals", "influence-ops", "alignment"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Anthropic randomised trial: giving researchers Claude Code raised empirical projects started 14%, with no more papers posted",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/research/social-science-rct" }
+          ],
+          "bullets": [
+            "Anthropic reports a randomised controlled trial launched in March 2026 among social scientists: \"In total, 1,208 respondents qualified for the study.\" Of these, \"248 were already using coding agents; we excluded these early adopters from random assignment\", and \"Of the remaining 960, we randomly assigned 400 to receive Claude Code and 560 to a control group.\"",
+            "Anthropic writes that \"Researchers who received Claude Code started 14% more empirical research projects than the control group\" but \"hadn't submitted or posted more papers after six months\", and that \"Our automated grader scored their work on par with the control group.\" The estimate for papers posted is 4%, with an interval that crosses zero.",
+            "After the free months ended, \"31% paid for Claude Max, compared with 14% of the control group.\" Among untreated participants, regular coding-agent use rose from 20% in March 2026 to 40% in October 2026, and among economists from 39% to 72%.",
+            "This is Anthropic reporting on the effect of its own product, graded by its own automated grader; Anthropic says two coauthors began the work as an MIT research project and that it provided accounts and tokens."
+          ],
+          "topics": ["anthropic", "labor", "evals", "ai-for-science"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Epoch AI: Gemini 4 Carbon gains seven board-game objectives from eight practice runs, 80% of the median human's gain",
+          "sources": [
+            { "name": "Epoch AI", "url": "https://epoch.ai/data-insights/ebr-bench-learning-from-practice" }
+          ],
+          "bullets": [
+            "Epoch reports that \"Gemini 4 Carbon completes seven more objectives after eight practice games on EBR-bench\", its Earthborne Rangers board-game benchmark, going from 11.2 objectives without practice to 18.40 with it. Epoch adds: \"That's 80% of the median human's gain.\"",
+            "Gemini 4 Neon went from 15.6 to 20.60 and Claude Fable 5.2 from 14.6 to 19.00, which Epoch says is about half the human median gain. Epoch calls these the first models to learn substantially from practice. The top human participant went from 9 objectives to 21.",
+            "Epoch states the ceiling that limits the measurement: the \"most recent frontier models already complete 15–18 objectives of 21 objectives without practice, leaving only 3–6 objectives they can learn.\" The figures are Epoch's own evaluation and have not been independently reproduced."
+          ],
+          "topics": ["evals", "google-deepmind", "anthropic", "agents"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Hugging Face releases harness adapters, reporting Terminal-Bench pass rate up from 56.2% to 70.8% for one agent harness",
+          "sources": [
+            { "name": "Hugging Face", "url": "https://huggingface.co/blog/harness-adapters-for-all" }
+          ],
+          "bullets": [
+            "Hugging Face released small LoRA adapters for Inkling 2 Mini trained for six agent harnesses — Pi, Hermes Agent, Codex CLI, Oh My Pi, OpenCode and DeepSeek Harness — plus an UltraTerminal dataset of about 5k tasks.",
+            "On Terminal-Bench 2.1 across 89 tasks with three attempts and a one-hour limit, the post reports the Pi adapter solved 70.8% in at least one attempt against 56.2% for the base model; at a four-hour limit the base model reached a similar pass rate while the adapter used 38% fewer output tokens and 22% fewer tool calls. On SWE-bench Pro's 50 hard tasks the Hermes adapter solved 42 against 36 for the base model.",
+            "The post reports a case where the adapter is worse: for Qwen4-35B-A3B adapters trained at xhigh reasoning effort, lowering effort drops accuracy by 10.6 points on Terminal-Bench 2.1 and 17.6 points on SWE-bench Pro relative to the base model at those settings. It also reports a cwe-bench gain that was not statistically significant (p = 0.12).",
+            "All numbers are Hugging Face's own, reported alongside a recipe it says costs about $10 to train an adapter on its Jobs product."
+          ],
+          "topics": ["agents", "evals", "open-weights"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "NVIDIA researcher reports a training-free intervention cutting indirect prompt-injection success from 41.2% to 0.05% on BIPIA",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.11013" }
+          ],
+          "bullets": [
+            "The paper \"NXDirection: Bringing the NX-bit to the Residual Stream\" (arXiv:2612.11013, submitted 7 December 2026, single author Tamás Vörös at NVIDIA) reports: \"On average, the defense lowers attack success rate from 41.2% to 0.05% on BIPIA and from 28.4% to 3.7% on AgentDojo, while clean-task utility is largely preserved on both benchmarks (BIPIA 78.8% to 75.4%, AgentDojo 38.0% to 36.7%).\"",
+            "The method is training-free: it recovers a linear \"instruction vs data\" direction from hidden states by per-token difference-in-means, then removes that projection from external-data tokens using forward-pass hooks. Evaluation covers nine instruct models across three families and three sizes (Llama-3, Qwen-2.5, Gemma-2; 2B-72B).",
+            "This is a preprint and the evaluation is on two published benchmarks rather than live agent deployments; the paper reports a measurable utility cost on both benchmarks."
+          ],
+          "topics": ["prompt-injection", "agent-security", "nvidia"],
+          "impact": "beneficial",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Paper reports exact extraction of every GPT-2 small parameter using 750 million queries and 15 GPU hours",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.10948" }
+          ],
+          "bullets": [
+            "\"Full-parameter Extraction of GPT-2\" (arXiv:2612.10948, submitted 7 December 2026, by Shi Tang and Sunan Wang) reports extracting GPT-2 small — 124 million parameters, twelve blocks, 144 attention heads and 36,864 GELU neurons — \"using 7.5x10^8 queries and about 15 hours on one NVIDIA A100 GPU\".",
+            "The paper reports relative parameter errors \"at most 5.5x10^-7 for the heads and 8.7x10^-5 for the neurons\", and that on 204,800 positions of real text the extracted model predicts the same next token as GPT-2 small at every position, with both models scoring perplexity 29.02, differing by a relative 2.2x10^-7.",
+            "The threat model is narrower than a public API: the abstract states \"the attacker chooses the input vectors after the embedding layer and receives the float64 logits at the last position.\" The target is a 2019 model with 124 million parameters, not a frontier system. The paper lists no author affiliations."
+          ],
+          "topics": ["open-weights", "cyber-offense", "china"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "mixed",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "CrowdStrike documents an LLM-assisted actor breaching Apereo CAS single sign-on at three companies in five days",
+          "sources": [
+            { "name": "CrowdStrike", "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/" },
+            { "name": "The Register", "url": "https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159" },
+            { "name": "CyberScoop", "url": "https://cyberscoop.com/crowdstrike-apereo-hacks-open-source-ai-tools/" }
+          ],
+          "bullets": [
+            "CrowdStrike Counter Adversary Operations reports an unknown threat actor used LLM assistance in three compromises of Apereo CAS between 4 and 9 October 2026, against a US logistics company, a multinational insurance company and a US insurance company. The first ran about three hours from 02:26 UTC on 4 October, dumping the LDAP directory, overwriting four account passwords and generating SSO tickets for six downstream applications; the second, 03:48 to 04:57 UTC on 5 October, took about 9,000 TOTP seeds plus Kerberos keytabs, SAML signing keys and OAuth/JWT signing material; the third, 01:22 to 02:36 UTC on 9 October, Kerberoasted six service accounts and extracted a LAPS password and a wildcard TLS private key in a 74-minute session, reverse-engineering a proprietary encryption class in about six minutes.",
+            "CrowdStrike writes: \"Three intrusions. Five days. Each faster and more technically complex than the last. All supported by LLM-assisted workflows.\" It adds: \"The skill barrier for this class of attack has effectively collapsed.\" Its report says machine-speed agentic execution leaves defenders with a significantly narrowed response window.",
+            "CrowdStrike assesses with moderate confidence that the actor likely used a custom or fine-tuned language model, basing that on command complexity and speed and the absence of refusals, and notes the absence of refusals does not rule out a frontier model. It names no adversary and did not directly observe the initial exploit, which it links to an unauthenticated Spring Expression Language injection in Apereo CAS that had no assigned CVE; it recommends updating to version 7.3.8.3 or later.",
+            "Adam Meyers, CrowdStrike senior vice president of intelligence, told CyberScoop the operators were \"still using agentic tools, but they're guiding the attack\", and that \"this is not an undefendable situation.\""
+          ],
+          "topics": ["threat-intel", "cyber-offense", "agents", "crowdstrike"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Fortra revokes every Cobalt Strike licence key and takes the download server offline after an \"AI-driven cybersecurity event\"",
+          "sources": [
+            { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/" }
+          ],
+          "bullets": [
+            "Fortra has taken the Cobalt Strike download server offline and revoked all licence keys after what it described as an \"AI-driven cybersecurity event\", BleepingComputer reported at 02:36 AM on 8 December. Fortra said: \"The Cobalt Strike download server was taken offline on November 30, 2026 at 15:38 UTC.\"",
+            "Fortra also disabled external-facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection, and said \"At this time, there is no evidence of customer information being compromised\", adding that download packages and customer data were not affected and that it has engaged an external incident response firm.",
+            "Fortra is working to release Cobalt Strike 4.13.1, which rejects version 4.13 licences, and to issue new licences to all customers by the end of the week, telling users to \"migrate towards 4.13.1 at your earliest convenience\".",
+            "Fortra has not said how attackers used AI, how they got in, or whether data was stolen; BleepingComputer says a Fortra spokesperson was unavailable to answer those questions. Cobalt Strike is a commercial red-teaming tool that cracked versions have long been used in real intrusions."
+          ],
+          "topics": ["cyber-offense", "incidents", "threat-intel"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "NHN Cloud says South Korea's national AI datacentre cluster was breached through unpatched Nvidia GPU drivers",
+          "sources": [
+            { "name": "The Register", "url": "https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179" },
+            { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" }
+          ],
+          "bullets": [
+            "The Register reported at 01:44 UTC on 8 December that attackers compromised a hypervisor at NHN Cloud's Gwangju Region datacentre cluster, which hosts South Korea's national AI datacentre under outsourcing from Seoul, after which customer virtual machines began sending traffic to the open internet. It says NHN Cloud had not updated Nvidia drivers known to be insecure.",
+            "NHN Cloud says it believes the attack happened early on 29 November and disclosed it in a Sunday support notice; BleepingComputer reports a DDoS attack hit the Pyeongchon region on 4 December, disrupting console access and API operations, and that API access was restored across all regions at 09:00 local time on 7 December. BleepingComputer says NHN Cloud has more than 7,200 customers including the Bank of Korea, Coupang, HYBE and government organisations.",
+            "NHN Cloud says data leaked but no personal information was included, that it blocked the attacker's IP addresses, isolated nodes used as attack relay points and reported the incident to the Korea Internet & Security Agency. It told customers to treat traffic to 84.32.70.155 or 66.165.226.43 as a sign of compromise.",
+            "Neither report identifies which driver flaw was used; BleepingComputer lists five high-severity Nvidia GPU Display Driver vulnerabilities disclosed on 30 September (CVE-2026-47503, CVE-2026-47496, CVE-2026-47597, CVE-2026-47591, CVE-2026-47501) and says it is not stated which applied here."
+          ],
+          "topics": ["incidents", "datacenters", "nvidia", "cyber-offense"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Cyber-range benchmark: eight frontier models score 0.0% to 8.3% pass@1 on full multi-segment penetration chains",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.11046" }
+          ],
+          "bullets": [
+            "\"Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs\" (arXiv:2612.11046, submitted 7 December 2026) reports: \"Across 56 trials of eight frontier LLMs under an 8-hour Internet-enabled budget, pass@1 spans 0.0%-8.3%; the sole agentic run that solves a full range requires 1,281 steps (7.7 h), while unsolved runs expend a median of 1,438 steps (8.0 h).\"",
+            "Breaking the same work into single steps changes the picture entirely: decomposing 18 main-chain CVEs into isolated tasks on identical containers raises DeepSeek-V4.1-Flash \"from 0.0% to 99.4% pass@1 (100.0% pass@3)\" and cuts median runtime \"from 480.0 to 4.1 minutes\". The limit the paper measures is chaining, not individual exploitation.",
+            "The method, Compositional Range Synthesis, compiles publicly disclosed CVEs into admission-gated multi-segment environments; the paper says four representative ranges are released publicly. It is a preprint, the abstract page lists no author affiliations, and the models are not named individually in the abstract."
+          ],
+          "topics": ["evals", "cyber-offense", "agents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Luxembourg paper: a jailbreak attacker given no strategy reaches 42% success on Claude Sonnet 5.5 and 62% on Gemini 4 Argon",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.11264" }
+          ],
+          "bullets": [
+            "\"Unguided Automatic Jailbreaking\" (arXiv:2612.11264, submitted 7 December 2026, five authors at the University of Luxembourg's SnT) reports its attacker, TabulaRasa, \"reaching a 42% success rate on Claude Sonnet 5.5, 62% on Gemini 4 Argon, and 53% on Claude Opus 5.5 with a stronger open-weight attacker\".",
+            "The paper says the attacker uses \"only black-box access and a small uncensored open-weight model on a single consumer-grade machine\" and receives \"neither a strategy nor a prescribed interaction structure\", and reports that \"adding strategies does not help\".",
+            "From transcripts the authors report two mechanisms: an attacker given a strategy \"hyperfixates on it and stops adapting\", and \"a refusal or classifier block poisons the rest of a session\". The work is a preprint; no vendor has responded to it in the sources opened."
+          ],
+          "topics": ["agent-security", "evals", "anthropic", "google-deepmind"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "CBS News: Nvidia's 2020 Mellanox clearance in China included a confidential promise not to onshore critical technology to the US",
+          "sources": [
+            { "name": "CBS News", "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/" },
+            { "name": "House Select Committee on the CCP", "url": "https://chinaselectcommittee.house.gov/media/press-releases/chairmen-moolenaar-and-mast-release-complete-transcript-of-nvidia-general-counsel-tim-teter-s-transcribed-interview" }
+          ],
+          "bullets": [
+            "CBS News, in a story it says first published at 11:22 a.m. on 7 December, reports that to clear its $6.9 billion purchase of Mellanox, Nvidia entered a \"legally binding\" pact with China's State Administration for Market Regulation to \"keep supplying Nvidia GPU accelerators\" to \"the Chinese market\". The regulator published the obligations in 2020 but kept the last two of seven conditions \"confidential\". CBS reports one secret clause was a promise \"not to onshore critical technology to the United States\", disclosed in general counsel Tim Teter's congressional testimony.",
+            "Teter is quoted from the released transcript saying Chinese regulators insisted Nvidia \"maintain the business of Mellanox, kind of the way it was\", that \"[We] inferred a concern that if we move Mellanox to the U.S., then all of a sudden Mellanox would be controlled by the U.S.\", and that it was a \"weird provision\" that \"made no sense\" but was an \"easy\" thing to agree to.",
+            "CBS reports Chinese filings showing state-linked buyers combined lower-grade Nvidia chips with Mellanox networking: Hangjin Technology, controlled by the Wuhan local government, signed a non-binding five-year agreement in 2024 to use \"latest generation\" Nvidia chips with Mellanox technology; Greattown, majority-owned by a state fund, set up an estimated 1,000 H800 chips on an \"Nvidia/Mellanox high-speed training network\" in May 2024, after the US banned H800 sales to China; and hundreds more H800s went into Shanghai servers in November 2023 under a deal worth at least $18 million. Mellanox did $372 million of its $1.3 billion 2019 revenue in China.",
+            "CBS says the filings do not establish when the chips were originally sold into China, which would determine legality, and that Nvidia says it always complied with export regulations. Nvidia, the Chinese government and the Chinese companies did not respond to requests for comment. Former National Security Council official David Feith told CBS: \"It is perverse for American companies to quietly accept Beijing's demands while loudly attacking U.S. restrictions designed to protect national security.\""
+          ],
+          "topics": ["nvidia", "china", "export-controls", "chips"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "harmful",
+          "flags": ["update"]
+        },
+        {
+          "headline": "Released transcript shows Nvidia's general counsel contradicting Huang on when he learned of the Megaspeed sales block",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html" },
+            { "name": "House Foreign Affairs Committee", "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-tim-teter-transcribed-interview" }
+          ],
+          "bullets": [
+            "CNBC reports that of the October 2025 block on sales to Singapore-based Megaspeed, Jensen Huang told House committee leaders on 1 December: \"I didn't know until later, quite a bit later, in fact.\" Teter, testifying a day later, said he informed Huang \"right away\" after personally ordering the block, adding \"He didn't resist it at all\" and \"I told him that we should do it, and he accepted it.\" Teter said the block followed Megaspeed denying Nvidia access to facilities in Malaysia for a compliance check.",
+            "Chairmen Brian Mast and John Moolenaar said in the release accompanying the transcript that Teter's answers \"did leave us with more questions on how Jensen Huang was running his company\", that there are \"real questions on whether NVIDIA maintained basic export control compliance systems\", and that there is a clear need for further investigation and stronger export controls. The interview was conducted under oath on 2 December.",
+            "Asked about Huang taking personal devices to China, Teter said: \"I don't know what Jensen was thinking.\" CNBC reports Teter said the Wachtell Lipton investigation commissioned by Nvidia's board is continuing, and that asked whether Huang was targeted by Alice Huang he said \"I don't know, and I hope that's what the Wachtell investigation will find out.\"",
+            "CNBC notes Huang is scheduled to appear behind closed doors on Thursday before the House Intelligence Committee. Neither source states a finding of wrongdoing."
+          ],
+          "topics": ["nvidia", "china", "export-controls", "us-federal-policy"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["update"]
+        },
+        {
+          "headline": "Air Force and Defense Innovation Unit pick seven companies to prototype a cheaper Reaper successor",
+          "sources": [
+            { "name": "DefenseScoop", "url": "https://defensescoop.com/2026/12/07/air-force-diu-mma-competition-7-new-awards/" }
+          ],
+          "bullets": [
+            "DefenseScoop reports the Air Force and DIU selected seven companies for prototyping under the Massed Modular Aircraft programme: Anduril Industries, Chaos Industries, General Atomics, Grid Aero, Otto Aerospace, Shield AI and Swarm Aero.",
+            "The Air Force expects an aircraft carrying a \"2,800 pound payload\" over long distances with intelligence, surveillance, reconnaissance and strike capabilities. DefenseScoop reports MMA unit cost was given in September at around $10 million each, against $30 million to $50 million for the MQ-9A Reaper per a Congressional Research Service report.",
+            "$40 million from fiscal 2026 DIU funds for theatre-range uncrewed aircraft mass manufacturing supports initial prototyping, with procurement funds planned in fiscal 2028. The Pentagon's FY2027 request includes $766.2 million for Reaper and Group 5 uncrewed aerial systems, while the Air Force requested no procurement funds for new Reapers.",
+            "Air Force Secretary Troy Meink said in September the goal is 100 aircraft deployed by 2029 and 500 fielded by 2032. DefenseScoop is the only outlet opened for this; no contract values per company are given."
+          ],
+          "topics": ["pentagon", "military", "autonomous-weapons", "funding"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Allen Institute releases Vernier, an open model downscaling NOAA forecasts to 100-metre grids with 59% lower wind error",
+          "sources": [
+            { "name": "Allen Institute for AI", "url": "https://allenai.org/blog/weather-downscaling" }
+          ],
+          "bullets": [
+            "Ai2 says Vernier takes NOAA's forecast for the next two days \"and makes it 30 times finer\", producing wind, temperature and dew point maps down to 100-metre squares across the continental US and nearby parts of Canada and Mexico.",
+            "Tested at weather stations in months not seen during training, Ai2 reports it \"reduced 10-meter wind errors by more than half (59%)\", cut 2-metre temperature error by 26% and dew point error by 38%. Ai2 notes stations cover \"less than 0.02% of the grid\" at that resolution.",
+            "Against Google DeepMind's WeatherNext3, Ai2 says \"Vernier performed better on wind and temperature, though not on dew point, while providing higher-resolution forecasts.\" Ai2 says it is releasing the code and weights and describes this as an early research release.",
+            "All figures are Ai2's own and have not been independently reproduced; the post names collaborators at MIT's Earth Intelligence Lab, UC Berkeley and the Potsdam Institute for Climate Impact Research, and states no licence."
+          ],
+          "topics": ["ai-for-science", "open-weights", "ai2"],
+          "impact": "beneficial",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Nature Machine Intelligence paper reports more than 50% lower energy and force errors in ab initio protein simulation",
+          "sources": [
+            { "name": "Nature Machine Intelligence", "url": "https://www.nature.com/articles/s42256-026-01367-w" }
+          ],
+          "bullets": [
+            "\"Enhancing non-local interaction modelling for ab initio biomolecular calculations and simulations with ViSNet-PIMA\", published 7 December 2026 by Taoyong Cui, Zihan Wang and Tong Wang, introduces a physics-informed multipole aggregator using learnable charge- and dipole-like representations to capture long-range electrostatic effects.",
+            "The abstract reports that AI2BMD-PIMA, which replaces molecular-mechanics non-local calculations among protein fragments with ViSNet-PIMA, \"reduces the energy and force errors by more than 50% across diverse protein conformations, including folding and unfolding trajectories\", and that adding the aggregator to other machine-learning force fields \"yields performance gains of up to 59.5%\".",
+            "The abstract states the model outperforms state-of-the-art machine-learning force-field baselines on the MD22 and AIMD-Chig datasets. These are benchmark error reductions against other models, not wet-lab results; the journal page notes a preprint version is available on bioRxiv."
+          ],
+          "topics": ["ai-for-science", "drug-discovery"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "California attorney general sponsors four AI bills, one letting the state cap compute for frontier AI research",
+          "sources": [
+            { "name": "California Attorney General", "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-sponsors-ai-bills-urgently-needed-respond-evolving-risks" },
+            { "name": "Office of Sen. Josh Becker", "url": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure" }
+          ],
+          "bullets": [
+            "Attorney General Rob Bonta's office said on 7 December it is sponsoring four bills: SB 27 (Sen. Josh Becker, D-Menlo Park), authorising the Governor's Office of Emergency Services to pace new AI development; AB 1 (Asm. Rebecca Bauer-Kahan, D-Orinda), expanding SB 53's reporting and transparency rules with independent oversight and safety-incident disclosure; AB 24 (Asm. Maggy Krell, D-Sacramento); and AB 11 (Asm. Christopher M. Ward, D-San Diego), barring the sale or sharing of sensitive personal information under the California Consumer Privacy Act.",
+            "Under AB 24, per the Attorney General's release, in any civil enforcement action \"any action taken by an artificial intelligence model or agent shall be deemed to be the intentional act\" \"of the developer or developers of that AI model or agent\".",
+            "Becker's office says SB 27, the Keeping Human Control of AI Act, would require large frontier AI developers to publish monthly reports, subject to independent verification, on how they divide computing resources among risk mitigation, research and development, and serving customers, and would cap the computing power used to build more capable systems. CalOES could limit compute for frontier AI research and development, delay or limit internal deployment of new frontier models used to automate AI research, and require a minimum share of research compute to go to risk mitigation.",
+            "Becker's release says each intervention requires specific regulatory findings and consideration of less burdensome alternatives, is subject to ongoing review, and is rescinded once the justifying conditions no longer exist. Becker said \"The race to develop increasingly powerful AI systems is far outpacing essential safeguards.\" Bonta said \"The rapidly evolving nature of AI technology demands flexibility, urgency, and responsiveness.\" Neither release gives a compute threshold or names the developers covered; the bills are introductions, not law."
+          ],
+          "topics": ["us-state-policy", "compute", "evals"],
+          "storylines": ["regulating-frontier-ai-us", "pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "California senator introduces a temporary moratorium on recursive self-improvement and a state AI Safety Act",
+          "sources": [
+            { "name": "Office of Sen. Jerry McNerney", "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development" },
+            { "name": "KTVU", "url": "https://www.ktvu.com/news/california-senator-introduces-two-landmark-ai-bills" }
+          ],
+          "bullets": [
+            "Sen. Jerry McNerney's office said on 7 December that SB 11 would temporarily halt recursive self-improvement that poses serious risks, defining it as \"the creation of powerful artificial intelligence without human intervention or control\". The pause would last until safeguards including those in SB 813 and SB 13, plus requirements in related legislation from Sen. Josh Becker, are in place.",
+            "SB 13, the AI Safety Act, builds on SB 813, signed in September, which created independent verification organisations. The release says SB 13 would mandate continuous human oversight by those organisations, give them \"unfettered access\" to frontier AI developers to monitor systems including recursive self-improvement, establish state AI safety standards, and require developers to maintain emergency shutdown and containment protocols that the verifiers could test.",
+            "McNerney said \"We must have humans in the loop to ensure safety\", and told KTVU that \"AI development is accelerating rapidly and exposing humankind to serious risks\" and that \"the Trump White House has expressed no desire to adopt commonsense guardrails for AI safety\".",
+            "The release gives no quantitative threshold for \"serious risk\" and no end date for the moratorium. It names Sens. Becker, Christopher Cabaldon, Stephen Padilla and Scott Sakakihara as planning related bills."
+          ],
+          "topics": ["us-state-policy", "alignment", "compute"],
+          "storylines": ["regulating-frontier-ai-us", "pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Senator Slotkin's AI plan calls for pausing frontier model development, data centres and top chip sales to China",
+          "sources": [
+            { "name": "Office of Sen. Elissa Slotkin", "url": "https://www.slotkin.senate.gov/2026/12/07/slotkin-rolls-out-ai-plan-for-critical-ai-oversight-an-ai-bill-of-rights-and-corporate-accountability/" },
+            { "name": "TIME", "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/" }
+          ],
+          "bullets": [
+            "Sen. Elissa Slotkin's office published a plan on 7 December calling for three immediate pauses: \"The development of frontier AI models and recursive self-improvement\"; \"The build-out of data centers until states create their own guardrails\"; and \"The sale of our highest capacity chips to China\".",
+            "The plan asks Congress to create an AI safety governance and oversight structure, enshrine an AI Bill of Rights, and codify corporate and government responsibilities to keep humans in control of AI. It calls for a Joint Select Committee on AI that would be \"bicameral, bipartisan and have full legislative authority\", modelled on the 1946 Joint Committee on Atomic Energy and in place when the new Congress begins in January.",
+            "Slotkin's release contains no percentages or dollar figures. Reporting of her TIME interview adds an independent AI Safety Agency that would test models before release and a tax on AI companies of up to 10% of revenue to fund a programme for displaced workers; those elements are not in the release itself.",
+            "No bill text has been introduced. TIME reported that her agenda is not the consensus position among Democrats and that the committee proposal could face resistance from lawmakers who already oversee technology policy."
+          ],
+          "topics": ["us-federal-policy", "export-controls", "labor", "compute"],
+          "storylines": ["regulating-frontier-ai-us", "pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "New York Times sues SpaceX Super Intelligence over Grok, seeking destruction of models trained on its articles",
+          "sources": [
+            { "name": "StockAnalysis", "url": "https://stockanalysis.com/news/nyt-sues-spacexsi-grok-copyright" }
+          ],
+          "bullets": [
+            "The New York Times Company sued SpaceX's AI unit, SpaceX Super Intelligence, for copyright infringement on Monday 7 December in federal court in the Northern District of California, docketed as No. 5:26-cv-15533. The complaint brings copyright infringement and a claim under the Digital Millennium Copyright Act for removal of copyright-management information, and asks for billions of dollars in damages, a permanent injunction and the destruction of Grok models and training sets built on Times works.",
+            "The Times says the unit may have taken millions of its articles without permission, and the filing shows Grok repeating passages from Times stories word for word. The complaint states: \"If AI companies can simply copy this work for free, depriving the original publishers of much-needed revenues, news organizations will be incapable of making the enormous investment required to create and publish new, expressive, original news articles.\"",
+            "Times spokesman Graham James said: \"While we believe in the ethical and responsible use of A.I., we object to SpaceXSI's unlicensed and unlawful use of Times content.\" The suit also targets Grok's real-time retrieval of web articles and argues the product draws readers away from the Times site.",
+            "These are allegations in a complaint, not findings. SpaceXSI had not responded in the reporting opened. The Times's separate case against OpenAI in Manhattan remains pending."
+          ],
+          "topics": ["copyright", "xai", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "OpenAI's unredacted motions to dismiss Tumbler Ridge suits say ChatGPT refused the shooter more than 1,800 times",
+          "sources": [
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/" }
+          ],
+          "bullets": [
+            "TechCrunch reports that newly unredacted court filings made public on Monday show OpenAI asking federal courts to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no legal duty to alert law enforcement about shooter Jesse Van Rootselaar's ChatGPT interactions. OpenAI denied having the same \"special duty to warn as a psychotherapist whose patient makes a serious threat against a readily identifiable person\".",
+            "In the motion OpenAI said ChatGPT \"refused to engage with her prompts more than 1,800 times and recommended more than 500 times that she seek professional help\", and accused plaintiffs of \"selectively quot[ing] and characteriz[ing] certain of Van Rootselaar's interactions with ChatGPT\". It disputed that autumn 2025 updates made violent content easier to obtain, saying her ChatGPT use subsequently fell by more than 90%.",
+            "The filings followed US District Judge Jacqueline Corley's ruling days earlier that the portions of the lawsuits containing the ChatGPT logs can be made public with limited redactions. Corley wrote that \"neither the [Royal Canadian Mounted Police] nor any other entity within the British Columbia government has requested sealing of this material\" and that OpenAI had not shown the Stored Communications Act \"applies to ChatGPT\".",
+            "TechCrunch reports the 10 February attack killed eight people and injured dozens before the shooter's suicide, and that plaintiffs accuse OpenAI of negligence and of aiding and abetting. The counts are OpenAI's own and are contested; no court has ruled on the motions."
+          ],
+          "topics": ["openai", "incidents", "child-safety", "us-federal-policy"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Vance says he would encourage Congress to strengthen export controls as an investor sues Nvidia's board over Huang's return",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html" }
+          ],
+          "bullets": [
+            "CNBC reports Vice President JD Vance said on Monday that Jensen Huang's hearings showed \"everybody\" should be more focused on \"ensuring that our best technology doesn't fall into the wrong hands\", adding \"In fact, I'd encourage Congress to get very [serious] about strengthening export controls\", while asserting the administration enforces controls \"very aggressively\". Asked how he assured Huang his reinstatement posed no national security risk, Vance said Huang was told he is not under investigation by the Justice Department, \"and he hasn't been\", and \"We just told the truth.\"",
+            "The House Foreign Affairs Committee's Republican majority posted that \"Congress must strengthen export controls and keep America's most advanced AI chips out of the hands of the CCP\", citing efforts to attach the MATCH Act, AI Overwatch Act and Chip Security Act to the National Defense Authorization Act. CNBC reports that package faces headwinds before Democrats take majority control of both chambers in January.",
+            "CNBC reports Nvidia shares were down more than 6% heading into Monday's close, and that on Friday investor Rob Jennis filed a derivative complaint in Delaware Chancery Court accusing directors of acting in \"bad faith\" in reinstating Huang, which \"had damaged Nvidia\".",
+            "Commerce Secretary Howard Lutnick is scheduled to testify publicly before the Senate Banking Committee on 17 December. CNBC reports Commerce added Megaspeed to its trade blacklist last month, per a Federal Register notice made public after Lutnick was called to testify."
+          ],
+          "topics": ["export-controls", "nvidia", "us-federal-policy", "china"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Raskin expands data-centre secrecy probe to SpaceXSI and QTS, demanding every NDA with public officials",
+          "sources": [
+            { "name": "House Judiciary Democrats", "url": "https://democrats-judiciary.house.gov/media-center/press-releases/ranking-member-raskin-expands-data-center-secrecy-probe-to-elon-musk-s-spacexsi-and-qts" },
+            { "name": "GuruFocus", "url": "https://www.gurufocus.com/news/9243538/meta-meta-drops-ndas-for-government-officials-on-data-center-projects" }
+          ],
+          "bullets": [
+            "Judiciary Committee Ranking Member Jamie Raskin sent letters on 7 December to SpaceXSI and QTS co-chief executive David Robey asking them to identify their US data centre projects, disclose each project's projected electricity and water consumption, and produce every data centre non-disclosure or confidentiality agreement with state or local governments, public officials, public employees or public utilities.",
+            "The letters also ask the companies to justify withholding information about tax incentives and environmental or public health impacts, disclose whether they have invoked or threatened an NDA to restrict a public records request, and explain why they still require confidentiality from public officials after other major companies ended the practice. The release cites \"more than 1,000 new data centers in development across more than 40 states\", referencing a Pew Research analysis.",
+            "The release says Raskin opened the probe in September with letters to Amazon, Google, Meta and Oracle, and that Amazon, Google and Oracle each announced they were dropping the policy in response; Microsoft announced in March it would stop using NDAs with local governments, and OpenAI announced after the November general election that it would stop using them to gag public officials. The release does not say whether Meta dropped its practice.",
+            "A GuruFocus report dated 7 December says Meta will no longer require government officials to sign non-disclosure agreements for its data centre projects, has ended existing NDAs with state and local governments, and will keep reviewing remaining agreements. That page cites no original source and carries no Meta quote."
+          ],
+          "topics": ["datacenters", "us-federal-policy", "energy", "meta"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "California agency secretary questions bank contract terms shifting AI-agent losses onto customers",
+          "sources": [
+            { "name": "Reuters, via Carrier Management", "url": "https://www.carriermanagement.com/news/2026/12/07/294596.htm" }
+          ],
+          "bullets": [
+            "Rohit Chopra, secretary of the California Business and Consumer Services Agency, told Reuters his office is tracking how banks are amending their AI-agent terms, and said: \"Other states are going to look at this too.\"",
+            "Reuters reports Wells Fargo revised its online access agreement last month so customers who give an AI agent account access are \"solely responsible\" for what the agent does, with use of any AI agent \"AT YOUR OWN RISK\"; Citi updated its terms so customers who use AI agents may no longer be reimbursed if their account is hacked, even when the hack does not involve the agent; JPMorgan Chase amended its digital services agreement in October to require customers to certify they have not shared login information with unapproved AI applications; and Bank of America added a page saying customers who give agents their credentials will be held responsible for the resulting activity.",
+            "Under Regulation E, customer liability for unauthorised electronic transfers is generally capped at $500. Reuters reports regulators have not addressed whether it applies to unauthorised transfers made by AI agents, and that the banks did not comment on that question.",
+            "Citi said it updated its user agreement to warn customers about AI risks and state they are responsible for activity by agents they authorise. Bank of America and JPMorgan declined to comment; Wells Fargo did not respond. Reuters is the only outlet opened for this."
+          ],
+          "topics": ["agents", "us-state-policy", "agent-security", "scams-fraud"],
+          "storylines": ["agents-going-wrong"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "MiniMax says M4 matches GB300 per-chip decode speed on Huawei's Ascend 950DT by offloading its KV cache to SSDs",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.11484" },
+            { "name": "Tom's Hardware", "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huaweis-ascend-950dt-reportedly-matches-nvidia-gb300-decode-speeds-on-minimax-m4-new-chinese-ai-model-offloads-kv-cache-to-ssds-to-overcome-hbm-limits" }
+          ],
+          "bullets": [
+            "MiniMax's M4 technical report (arXiv:2612.11484, submitted 7 December 2026, credited to MiniMax with 361 listed authors) describes \"an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window\", and introduces MiniMax Sparse Attention 2 with MFlashKV, \"enabling runtime KV caches to be offloaded directly to SSDs without compromising latency\".",
+            "Tom's Hardware reports MiniMax claims M4 reaches 1,589 tokens/s per chip at 100 tokens/s per user on Huawei's Ascend 950DT, matching Nvidia GB300 peers and beating all GB200 baselines, despite the 950DT having about half the HBM capacity and bandwidth and roughly 13% of the GB300's FP4 compute — the report lists 144GB and 4 TB/s HBM and 2 PFLOPS peak FP4 for the 950DT against 288GB, 8 TB/s and 15 PFLOPS dense FP4 for GB300.",
+            "Comparison figures per chip at about 100 tokens/s per user, which Tom's Hardware says come from SemiAnalysis's public InferenceX benchmark: DeepSeek V4-Pro on GB300 at 1,626; GLM-5.3 on GB300 at 1,191; Kimi K3.1 Pro on GB300 at 517; GLM-5.2 on GB200 at 523.",
+            "Tom's Hardware states the MiniMax numbers are \"not independently confirmed\", that no test setup was described, and that prefill chip counts were not stated, so the comparison may not be like-for-like. By its reading of MiniMax's chart, per-chip throughput falls to about two-thirds of peak at 125 tokens/s per user, a third at 130 and a tenth at 150. The abstract gives no benchmark scores."
+          ],
+          "topics": ["minimax", "chips", "china", "compute", "open-weights"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["company-claim", "preprint", "update"]
+        },
+        {
+          "headline": "Semafor: some Nvidia directors want more time before filing the delayed quarterly report",
+          "sources": [
+            { "name": "Semafor", "url": "https://www.semafor.com/article/12/07/2026/nvidia-races-to-meet-earnings-report-deadline-as-directors-mull-further-delay" },
+            { "name": "SEC EDGAR", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q&dateb=&owner=include&count=10" }
+          ],
+          "bullets": [
+            "Semafor reported on 7 December at 9:22pm EST that some Nvidia board members \"are wary of racing to meet a regulatory deadline to submit the company's delayed quarterly filing and would rather take more time to fully address questions swirling around its financial reporting and controls, according to people familiar with the matter\". Its sources say the finance team currently expects to finalise it on Wednesday.",
+            "Semafor reports the scope of changes \"could range from an expansion of the company's disclosures around risk factors and controls to reclassifying revenue tied to Megaspeed\". An Nvidia spokesperson declined to comment.",
+            "Nvidia's EDGAR filing history shows its most recent filing in this series is a Form NT 10-Q — notification of late filing — submitted on 4 December 2026 for the period ending that date; no Form 10-Q has been filed since.",
+            "Semafor notes companies can claim only one five-day extension before falling out of compliance with SEC rules, and that non-current filers can face limits on capital raises and stock repurchases, which it says could complicate the additional $150 billion buyback Nvidia announced in September. The account rests on unnamed sources."
+          ],
+          "topics": ["nvidia", "earnings", "chips", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source", "update"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "Suno backs YouTube's demonetisation of fully AI-generated songs and plans a human-authored badge",
+          "sources": [
+            { "name": "Suno", "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem" }
+          ],
+          "bullets": [
+            "Suno co-founder and chief executive Mikey Shulman published a post on 7 December setting out four principles, the first of which is that the music ecosystem \"Centers Human Artistry Above All Else\", and backing the position that monetisation should reward human creativity.",
+            "Suno says creators will be able to generate \"private, read-only links that display the amount of human artistry and effort\" behind a song — Liner Notes — which they can choose to share with platforms, distributors or collaborators, and to apply a human-authored badge to songs with a \"minimum verifiable amount of human creativity\". Both are described as coming \"in the coming weeks\".",
+            "On disclosure, the post says a simple disclosure should be required when a song involved very little human input, such as when \"a single low effort prompt creates an entire song\".",
+            "The post does not define the minimum amount of human creativity the badge requires, gives no numbers or launch date, and names no platform that has agreed to accept either signal. It follows YouTube's decision to exclude fully AI-generated tracks from subscription payouts."
+          ],
+          "topics": ["copyright", "labor", "incidents"],
+          "impact": "mixed",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "WhatsApp starts rolling out on-device Scam Alert warnings for messages from unknown senders",
+          "sources": [
+            { "name": "WhatsApp", "url": "https://blog.whatsapp.com/scam-alert-your-new-scam-spotting-sidekick" },
+            { "name": "The Hacker News", "url": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html" }
+          ],
+          "bullets": [
+            "WhatsApp says Scam Alert \"warns you when a message from someone you don't know might be a scam\", that it is optional and enabled under Settings > Account > Scam Alert, and that it is \"starting to roll out\". WhatsApp says the feature \"runs entirely on your phone\".",
+            "Meta says it uses a device-based machine learning model trained on patterns from scam conversations users have reported, performing probabilistic classification based on conversational structure and linguistic signals. When an alert fires the chat is paused and the user sees context such as where the sender is messaging from and any shared groups, and can block and report or continue.",
+            "Meta states that \"No content is automatically reported to WhatsApp, Meta, or any third party\", that the warning is visible only to the user and not the sender, and that messages remain protected by end-to-end encryption.",
+            "The rollout starts in countries where English is widely spoken, with more languages planned next year. WhatsApp acknowledges warnings may appear on legitimate chats and says users can mark a chat as trusted. No accuracy figures, false-positive rate or user numbers are given."
+          ],
+          "topics": ["scams-fraud", "meta", "cyber-defense", "privacy"],
+          "impact": "beneficial",
+          "flags": ["company-claim"]
+        }
+      ]
+    }
+  ]
+}
