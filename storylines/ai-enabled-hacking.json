@@ -130,6 +130,15 @@
         "Capability and its limits were measured in the same days. The UK AI Security Institute reported that \"GPT-6.2 Astra solved Zero Energy in all twelve runs\", with cyber safeguards disabled; the NCSC responded that \"the results should not be read as proof that AI can reliably compromise any hardened organisation today\", while its AI lead wrote that it is \"possible – perhaps likely – that the latest models could independently compromise a proportion of the UK’s enterprise networks\". The vendor record thickened with case-level detail: Okta documented five intrusion clusters, including one in which Artex ran 42 minutes and took 57,000 customer records, 28,000 plaintext passwords and 137,000 orders, and one operator who ran Cairn against a single target for 390 hours; Cisco Talos assessed 6,360 files of which 209 showed strong indications of AI-assisted creation, and reported an attempt to factor an RSA-512 key that ran for nearly ten days and failed."
       ],
       "changed": "The 30 November snapshot rested on five European agencies’ own accounts and a vendor record centred on ARTEX. What is new is that two US agencies have published their own accounts — one of intrusions on federal networks, one a public alert with indicators — that two more governments have attributed breaches of their own systems to AI-enabled tools and put a document count on one of them, and that an evaluator has published a solve rate for a named frontier model on a hardened cyber range."
+    },
+    {
+      "date": "2026-12-14",
+      "text": [
+        "As of 14 December the week's wave has a patch date, a framework name and a contested attribution. Microsoft patched CVE-2026-142748 on 8 December, a flaw Searchlight Cyber says Adam Kues of its research team found while reviewing IIS with access to OpenAI's Daybreak models, and that Searchlight Cyber and OpenAI reported jointly on 2 December. Sophos said on 10 December that it \"confirmed that the ARTEX agentic offensive framework (AOF) is being used to exploit\" it, and Microsoft Threat Intelligence said on 11 December that its analysts \"directly observed the use of ARTEX\", publishing a process tree and the string \"cmd /c echo artex-7421\". Huntress reports at least 3,395 servers in about 3,066 organizations affected as of 12 December. Unit 42 observed ransomware deployed on 12 December and again on 13 December.",
+        "Four vendors published counts of their own in the same seven days. Group-IB says it recovered logs of an agent that \"spent 54 hours inside a financial company\", \"reaching 15.6 million records\", and that it is tracking 12,491 internet-facing servers running nine named frameworks, against 6,728 on 5 November. CrowdStrike published three intrusions against Apereo CAS single sign-on in which around 9,000 TOTP seeds and signing keys were taken, and Adam Meyers told Axios the company observed about 600 AI-assisted intrusions in October and November. Zscaler described a campaign run with the Cairn framework against over 50 organisations. Fortra revoked every Cobalt Strike licence key after what it called an \"AI-driven cybersecurity event\".",
+        "What has not moved is independent confirmation that an agent was involved. Acronis, which found at least eight separate operations on the same flaw within 48 hours, wrote: \"None of this proves an AI agent was involved, and careful human operators produce the same signs.\" CISA's alert of 10 December does not mention AI or agentic frameworks. Separately, attacks the Associated Press says began on 4 December took unemployment portals offline in at least seven of at least 17 states, and Maryland declared a state of emergency on 11 December; no state or federal agency has published a count of its own, and the Labor Department has described an open criminal investigation without naming an actor."
+      ],
+      "changed": "The 7 December snapshot had two US agencies describing agentic-framework intrusions on federal networks in general terms. What is new is a named vulnerability with a patch date, two vendors stating they observed a named framework exploiting it, a five-figure count of affected servers inside one vendor's customer base, ransomware following the intrusions, a third vendor publicly disputing that any of it proves an agent was involved, and the first state emergency declaration over an AI-attributed cyber incident."
     }
   ],
   "figures": [
@@ -311,6 +320,34 @@
       "value": "all twelve runs",
       "label": "runs in which UK AISI says GPT-6.2 Astra solved Zero Energy, its hardest cyber range, with cyber safeguards disabled",
       "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    },
+    {
+      "date": "2026-12-12",
+      "value": "at least 3,395 servers in about 3,066 organizations",
+      "label": "hosts Huntress reports affected by exploitation of CVE-2026-142748",
+      "source": "Huntress",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "date": "2026-12-10",
+      "value": "12,491 internet-facing servers",
+      "label": "servers Group-IB says it is tracking running nine AI attack frameworks, against 6,728 on 5 November",
+      "source": "Group-IB",
+      "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+    },
+    {
+      "date": "2026-12-10",
+      "value": "about 600",
+      "label": "AI-assisted intrusions CrowdStrike says it observed in October and November, per Axios",
+      "source": "Axios via Newsmax Wires",
+      "url": "https://www.yahoo.com/news/us/articles/ai-assisted-cyberattacks-surge-nearly-152451779.html"
+    },
+    {
+      "date": "2026-12-09",
+      "value": "at least 17 states",
+      "label": "US state unemployment systems an official told the Associated Press were hit, with at least seven portals offline",
+      "source": "Associated Press",
+      "url": "https://www.clickondetroit.com/tech/2026/12/10/ai-attacks-hit-at-least-17-states-unemployment-systems-7-take-portals-offline-ap-source-says/"
     }
   ],
   "questions": [
@@ -372,6 +409,16 @@
       "date": "2026-12-07",
       "question": "Will CISA or the FBI publish the indicators by which they decided an intrusion was carried out by an agentic framework rather than a script?",
       "would_settle": "A joint advisory or technical report from either agency setting out the behavioural indicators used for the classification, or an agency publishing its own incident count with a stated method."
+    },
+    {
+      "date": "2026-12-14",
+      "question": "By what evidence does a defender decide an intrusion was run by an agentic framework rather than by a person with a script?",
+      "would_settle": "CISA, the FBI or a national CERT publishing a named indicator set for agentic frameworks, or two vendors publishing the same host-level artefacts for one intrusion."
+    },
+    {
+      "date": "2026-12-14",
+      "question": "What did the attackers on state unemployment systems obtain, and how many states were affected?",
+      "would_settle": "A Labor Department or state workforce agency publishing a count of affected claimants or a dollar figure, or an indictment describing what was taken."
     }
   ]
 }
