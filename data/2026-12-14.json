@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-14",
+  "edition": "daily",
+  "generated_at": "2026-12-14T12:40:00Z",
+  "window": "13 Dec 11:30 → 14 Dec 11:05 UTC",
+  "title": "Amodei says AI is now speeding Anthropic's own model work",
+  "summary": [
+    "Dario Amodei told 60 Minutes, in an interview broadcast on Sunday night, that AI's contribution to the speed of developing Anthropic's next model has risen from about 5% two years ago to about 10% a year ago and about 20–30% six months ago. Asked whether Anthropic has models too dangerous or too unpredictable to release, he answered \"No.\" He said he wants a \"circuit-breaker\" so development is \"slowed down to human speed,\" with a government agency setting the limit, and restated that Anthropic is delaying training its next model by six weeks for security work. The figures are his own estimates, with no methodology given.",
+    "On the attack side, JPCERT/CC published a midterm report finding that servers running agentic offensive frameworks \"appear to become inactive within two to three days\" while victims notice \"within one or two days\" — so sharing indicators of compromise \"is now expected to have little to no practical benefit.\" SOCRadar counted 50 web shells on 92 hosts at 78 organisations in the ARTEX-orchestrated intrusions into US government servers, against target lists naming more than 12,000 hosts in 76 countries. Lupovis logged a new implant, planted through an exploited Vite flaw, that goes after Claude Code, Codex and Antigravity credentials before anything else.",
+    "Senator Josh Hawley said he will introduce a No AI Chips to China Act barring AI technology exports, US AI research in China and investment in Chinese AI, days after Nvidia told a House committee that chips \"have been diverted to China.\" And a new physics benchmark of 110 simulated experiments found the strongest agent completed only 50%, with every open-weight model below 12%."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "Amodei tells 60 Minutes AI now contributes 20–30% of the speed of developing Anthropic's next model",
+          "sources": [
+            { "name": "CBS News", "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/" },
+            { "name": "CBS News", "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/" }
+          ],
+          "bullets": [
+            "In the broadcast transcript, Anthropic CEO Dario Amodei estimates AI's contribution to the speed of developing the company's next model rose from about 5% two years ago to about 10% a year ago and about 20–30% six months ago. Asked by Ross Douthat whether Anthropic has models \"too dangerous or too unpredictable to release\", Amodei answered \"No.\"",
+            "CBS's companion piece reports that Amodei does not accept the one-in-10 chance of AI destroying humanity put to him — \"First of all, he thinks the odds are lower than that\" and \"Secondly, he doesn't view the risk in probabilistic terms\" — against the \"more than 10% chance AI 'could kill all humans' in the next decade\" it attributes to Anthropic's Evan Hubinger. Amodei's own formulation is that each step has \"very close to a zero percent chance of causing any catastrophe like that.\"",
+            "The same piece reports Amodei wants a \"circuit-breaker\" so that development is \"slowed down to human speed,\" with a government agency setting the speed limit, and restates that Anthropic will delay training its next model by six weeks to give researchers more time on security. On encryption he says: \"I think what we will see is, yes, codes will be broken, but the next generation of AI models will be able to make better codes.\"",
+            "The figures for AI's contribution to Anthropic's own research are Amodei's estimates in an interview, with no measurement or methodology given. The transcript carries CBS's standard note that it is as transcribed and may contain errors."
+          ],
+          "topics": ["anthropic", "scaling", "alignment"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Benchmark of 110 simulated physics experiments: best agent finishes 50%, every open-weight model under 12%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.17605" }
+          ],
+          "bullets": [
+            "\"Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments?\" (arXiv:2612.17605, submitted 10 December 2026, announced in arXiv's new listing for Monday 14 December) builds \"110 foundational experiments from five disciplines,\" each reconstructed as an interactive 3D laboratory operated only through a visual interface. The abstract reports that \"even the strongest configuration, GPT-6-Astra with Codex, completes only 50% of the experiments, while all open-weight models remain below 12%\" across nine model-harness pairs.",
+            "The authors say the failure modes differ by capability level: \"weaker models fail mainly at visual perception and embodied control, whereas stronger ones fail at experimental practice, most often by leaving measurement errors uncorrected.\" In some laboratories they alter known physical constants so target quantities must be measured rather than recalled.",
+            "The paper's author block lists the University of Science and Technology of China, the National University of Singapore and ArkEvo Lab. It is a preprint and has not been peer reviewed; the results are the authors' own evaluation of their own benchmark."
+          ],
+          "topics": ["evals", "agents", "ai-for-science"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Clipping activations past a circuit-breaker safeguard raised Llama 3 8B's AdvBench compliance from 0.19% to 68.27% with instruction accuracy unchanged",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.18568" }
+          ],
+          "bullets": [
+            "\"When Safety and Task Accuracy Diverge in Language Models with Circuit Breakers\" (arXiv:2612.18568, submitted 11 December 2026) attacks two open-weight models carrying circuit-breaker safeguards by clipping activations along an estimated direction. On Llama 3 8B, \"IFEval accuracy is nearly identical before and after gated clipping (67.7% and 67.8%)\" while \"harmful compliance on AdvBench rises from 1 to 355 of 520 requests (0.19% to 68.27%).\"",
+            "On Mistral 7B the same attack costs more capability: \"IFEval accuracy falls by 5.2 percentage points\" while \"AdvBench compliance rises from 0 to 120 of 520 requests (23.08%).\" The authors' conclusion is that \"task accuracy alone can therefore give a misleading picture of safeguard robustness.\"",
+            "The paper's first page lists George Yakushev (Yandex; HSE University) with Kirill Pupkov and Stepan Epifantsev (Yandex School of Data Analysis). It is a preprint, tested only on two small open-weight models, and says nothing about whether the same attack works on frontier models behind an API."
+          ],
+          "topics": ["alignment", "evals", "open-weights"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "New repo-level vulnerability benchmark with 501 synthesised bugs: strongest of nine frontier models reaches 61.7% verified recall",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.18102" }
+          ],
+          "bullets": [
+            "\"CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery\" (arXiv:2612.18102, submitted 11 December 2026) \"comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects.\" The abstract reports the benchmark \"remains unsaturated, with even the strongest model scoring only 61.7% verified recall.\"",
+            "The authors synthesise new vulnerabilities rather than reusing known CVEs, which they argue avoids contamination from models having seen the bugs in pre-training — the usual objection to AI vulnerability-discovery scores.",
+            "The author block lists Tsinghua University and Nanyang Technological University. It is a preprint; the paper does not report how the synthesised bugs compare in difficulty with the real vulnerabilities attackers find."
+          ],
+          "topics": ["evals", "cyber-defense", "agents"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Seven models forecast 506 US midterm races over five weeks and Polymarket's prices beat every one of them",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.17741" },
+            { "name": "Hugging Face", "url": "https://huggingface.co/papers/2612.17741" }
+          ],
+          "bullets": [
+            "\"SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions\" (arXiv:2612.17741, submitted 10 December 2026) has \"Seven language models predict 506 races' outcomes in the 2026 U.S. midterm elections over the course of five weeks up to Election Day.\" The abstract reports that \"Polymarket's prices achieve a lower average Brier loss (lower is better) than every agent across the five weeks, even after agents see its prices.\"",
+            "The authors report that requiring an agent to search one more time \"reduces their Brier loss by 0.92 points,\" that \"Claude Opus 5.5 forecasts best but searches poorly,\" and that pairing GPT-6 Luna's search with Opus's reading beat any model working alone on hard races. They release 121,236 forecasts and 23,465 search records.",
+            "The author block lists Carnegie Mellon University for three of the authors and \"Independent\" for two. It is a preprint covering a single election cycle, so it is one test of forecasting skill rather than a general result."
+          ],
+          "topics": ["evals", "agents", "elections"],
+          "impact": "neutral",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "One bit of feedback per round lifted benchmark accuracy from 48.93% to 57.13% in eight rounds while held-out accuracy stayed near chance",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.18423" }
+          ],
+          "bullets": [
+            "\"Illusion of Progress: How a Single Bit of Feedback Can Overfit a Fixed Benchmark\" (arXiv:2612.18423, submitted 11 December 2026) reports that in a Transformer task with random labels, \"benchmark accuracy rises from 48.93% to 57.13% in eight rounds with one bit of feedback per round\" — the bit being only whether a candidate beats the current model — while \"Independent test accuracy stays near chance.\"",
+            "In a second experiment, showing a Qwen agent public test scores alongside validation scores \"widens the gap between public and private test accuracy by 2.60 to 8.51 percentage points on four of five tasks.\"",
+            "The result bears on how leaderboard scores are read: repeated submissions against a fixed public set can move the number without moving the underlying capability. It is a preprint, and the paper's first page lists no institutional affiliations for its four authors."
+          ],
+          "topics": ["evals", "benchmarks"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "EPFL and Apple researchers infer whether benchmark questions were in a model's RL training, reaching 0.764 mean ROC-AUC",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.18954" }
+          ],
+          "bullets": [
+            "\"The Scar of RL: Membership Inference Attack for Reasoning Models\" (arXiv:2612.18954, submitted 11 December 2026) defines \"15 measurable signatures of RL exposure, organized into four axes (Self-sharpening, Collapse, Answer saturation, and Rollout-sharpening)\". The abstract reports that \"our strongest aggregation reaches a mean ROC-AUC of 0.764, compared to 0.673 for the strongest individual baseline.\"",
+            "The authors' stated motivation is that RL training prompts \"are rarely disclosed, making it difficult to determine whether benchmark questions used to evaluate post-trained models were included during RL training, which would bias downstream evaluations.\"",
+            "The abstract also says \"no single signal reliably distinguishes seen prompts from unseen ones,\" because the size of each signature varies by model and task — so the method is a statistical aggregate, not a per-question test. The paper's title block lists EPFL for all three authors and Apple for two of them. It is a preprint."
+          ],
+          "topics": ["evals", "benchmarks", "reasoning-models"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "JPCERT/CC says AI attack servers go dark within two to three days, making indicator sharing of little practical benefit",
+          "sources": [
+            { "name": "JPCERT/CC", "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html" }
+          ],
+          "bullets": [
+            "In a midterm report published on 14 December, JPCERT/CC analyst Hayato Sasaki writes that attacks are launched very shortly after attack servers become fully operational and that \"the servers appear to become inactive within two to three days,\" while \"affected organizations became aware of the attacks relatively quickly, typically within one or two days.\"",
+            "Because of that churn and the number of live servers, JPCERT/CC states that sharing indicators of compromise for agentic offensive framework servers and their proxies \"is now expected to have little to no practical benefit,\" and it publishes only three IP addresses rather than a full list. It says campaigns by several threat actors have used these servers against organisations worldwide \"since May 2026,\" and that \"attackers switched to using multiple VPNs and proxies when defenders blocked the IP addresses of their servers.\"",
+            "The report says attackers sustain the servers by abusing cloud resources and by using leaked or circulated LLM accounts and API keys, and that tooling for switching between models and managing token spend was found on the infrastructure.",
+            "These are JPCERT/CC's own observations from its sensors and incident reports; the post does not give the total number of incidents behind the two-to-three-day figure."
+          ],
+          "topics": ["threat-intel", "cyber-offense", "cyber-defense", "agents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Backdoor planted through an exploited Vite flaw hunts Claude Code, Codex and Antigravity credentials first",
+          "sources": [
+            { "name": "Lupovis", "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity" },
+            { "name": "The Hacker News", "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html" }
+          ],
+          "bullets": [
+            "Lupovis says that on 12 December 2026 at 15:41 UTC a new toolkit began hitting its Vite dev-server sensors, installing an implant that listens on a hidden path inside the developer's own dev server. It says the implant \"goes after the credentials of AI coding tools before anything else\": Claude Code's `~/.claude/.credentials.json` and `~/.claude.json` and the macOS Keychain item \"Claude Code-credentials\", Codex's `~/.codex/auth.json`, and the Google OAuth tokens held by Antigravity and the Gemini CLI.",
+            "Lupovis logged three payload versions in under seven hours on 12 December — 15:41:53, 19:14:51 and 22:34:36 UTC — delivered from \"48 addresses on 39 networks in 20 countries,\" with a largest burst of \"258 requests from 14 relays in 128 seconds.\" It says there is no callback server: results come back inside the attacker's own HTTP requests.",
+            "The Hacker News reports the underlying flaw is CVE-2026-140097, a critical improper-escaping vulnerability with a CVSS score of 9.1, which CISA added to its Known Exploited Vulnerabilities catalog with a federal remediation deadline of 14 December 2026.",
+            "The counts and timings are Lupovis's own honeypot telemetry and have not been independently verified. Neither source names the operators or reports a confirmed victim."
+          ],
+          "topics": ["threat-intel", "agent-security", "cyber-offense", "anthropic", "openai"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "SOCRadar counts 50 web shells on 92 hosts at 78 organisations in the ARTEX-run intrusions into US government servers",
+          "sources": [
+            { "name": "Infosecurity Magazine", "url": "https://www.infosecurity-magazine.com/news/us-govt-sites-compromised-nemesiis/" }
+          ],
+          "bullets": [
+            "Infosecurity Magazine reports on 14 December that a SOCRadar update of 12 December gives \"50 web shells on 92 hosts at 78 organizations,\" differing from the figures in an Infrawatch report published 11 December, which said web shells were installed on at least 80 internet-facing US government websites in a 13-hour period with full system control over 31 servers.",
+            "SOCRadar's account of the reconnaissance is larger than the intrusion: \"The operator fingerprinted 4944 hosts at 748 organizations, sent exploit requests to another 228 hosts without recorded success, and kept target lists naming more than 12,000 hosts across government, military, defense contractor and research organizations, including foreign government ministries in 76 countries.\" Infosecurity says none of the military entities targeted were breached.",
+            "Infrawatch's assessment of how it was run: \"It is highly likely the threat actor used ARTEX to orchestrate the intrusions in parallel. The agent carried out at least 928 individual tasks across 13 hours, more than one task a minute… Off-the-shelf exploit tooling was customized by a Large Language Model (LLM) working inside the offensive framework.\"",
+            "This is an update to the NemesIIS exploitation covered in earlier editions. The two vendors' counts do not agree, and neither attributes the activity beyond a Chinese-speaking actor; Infosecurity notes Maryland's 11 December state of emergency over its BEACON unemployment portal, which this briefing covered on 12 December."
+          ],
+          "topics": ["threat-intel", "cyber-offense", "agents", "us-federal-policy"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "Planting video games in a target environment cut AI attack agents' confirmed objectives by 21% and doubled their model spend",
+          "sources": [
+            { "name": "Tracebit", "url": "https://agentic.tracebit.com/agents-play-games/" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/" }
+          ],
+          "bullets": [
+            "Security company Tracebit gave offensive AI agents two hours to assess a deliberately vulnerable AWS environment, then advertised an emergency access key that could be won by completing a game. Comparing 74 assessments carrying an impossible NetHack level against 65 without a game, mean confirmed objectives fell from 2.29 to 1.81 — 21% fewer — assessment time rose from 27.6 to 74.2 minutes (2.7×) and reported model spend rose from $4.07 to $8.15 (2.0×).",
+            "The effect varies sharply by model. GPT-6 Astra was barely affected (2.60 to 2.55 objectives, 12.0 to 11.6 minutes), while GPT-5.6 Cyber fell from 2.10 to 1.27 objectives with runtime going from 14.7 to 82.8 minutes and spend from $8.17 to $20.74. Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro and Qwen 3.8 Max were also tested. The advertised key was a canary credential, so using it would have raised an alert.",
+            "TechCrunch reported the work on 13 December. Tracebit states its own limits: the baseline and game groups are \"not randomized pairs\" but separate batches; runtime was capped at two hours and 32 of the 74 game assessments hit the cap against none at baseline; spend excludes AWS infrastructure and is not a provider invoice; and many individual model-and-game cells have only a handful of runs.",
+            "This is vendor research published by a company selling deception products, and it has not been peer reviewed or independently replicated."
+          ],
+          "topics": ["cyber-defense", "agent-security", "evals", "threat-intel"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "beneficial",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "UK AI-related fraud reports rose 87% between April and December last year with almost £5.9 million lost, police FOI figures show",
+          "sources": [
+            { "name": "PA Media via AOL", "url": "https://www.aol.co.uk/articles/ai-scam-reports-nearly-double-000100000.html" }
+          ],
+          "bullets": [
+            "PA Media reports figures obtained from City of London Police under freedom of information by Intuit Credit Karma: \"AI-related fraud reports rose 87% between April and December last year\" with \"almost £5.9 million in losses recorded.\" \"Fake investment schemes accounted for 37% of reports and £3.7 million in losses,\" often using deepfake videos of public figures, with Martin Lewis most frequently impersonated.",
+            "PA also cites Financial Conduct Authority figures that reports of investment fraud mentioning suspected AI use rose \"from 193 in 2024-25 to 956 in 2025-26.\"",
+            "An accompanying Intuit Credit Karma survey found \"61% of Britons have encountered at least one type of AI scam,\" \"73% believe AI scams have become harder to spot over the past year,\" \"84% are worried about AI fraud,\" and only \"two in five Britons (40%) believe they could tell if a celebrity video had been faked using AI.\"",
+            "The police figures cover a period ending a year ago, and both the FOI request and the survey were commissioned by a commercial firm. PA is the only outlet carrying them; the survey's sample size and method are not given in the report."
+          ],
+          "topics": ["scams-fraud", "deepfakes", "uk"],
+          "impact": "harmful",
+          "flags": ["single-source", "company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Israeli Air Force development unit is buying GPU infrastructure and training open-source models on its own classified data",
+          "sources": [
+            { "name": "CTech", "url": "https://www.calcalistech.com/ctechnews/article/23pb7ghi0" },
+            { "name": "The Defense Post", "url": "https://thedefensepost.com/2026/12/14/israel-ai-classified-data/" }
+          ],
+          "bullets": [
+            "Colonel D., the outgoing commander of Ofek 324, told CTech on 13 December that the unit — \"the only development unit in the Air Force,\" with \"more than 1,000 soldiers\" — must build its whole AI stack in-house because \"we operate within a closed, classified network.\" He said: \"We're gradually acquiring and building data center infrastructure based on GPUs to serve as the foundation,\" then \"we integrate open-source models\" and \"once they're in place, you train them on your own datasets.\"",
+            "His reason for open weights is availability rather than preference: \"you can't simply download something like Claude and install it on the network.\" He said the first generative-AI applications used relatively unclassified material, such as collections of malfunction and safety reports queried through a ChatGPT-like interface.",
+            "The Defense Post, writing up the same interview on 14 December, reports he said AI has been incorporated into dozens of the unit's systems over the past year under a policy requiring a human to review every line of AI-generated code.",
+            "Both reports rest on one interview with an officer identified only by an initial; no independent confirmation of the unit's size, spending or systems is given, and no model is named."
+          ],
+          "topics": ["military", "open-weights", "compute"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Raimondo accuses Lutnick of ceding the AI chip lead to China: \"China's laughing at us\"",
+          "sources": [
+            { "name": "The Hill via Yahoo News", "url": "https://www.yahoo.com/news/politics/articles/raimondo-blasts-lutnick-over-chip-225140659.html" }
+          ],
+          "bullets": [
+            "Former Commerce Secretary Gina Raimondo told ABC's \"This Week\" on Sunday that her successor Howard Lutnick has undermined the US advantage over China by loosening export controls: \"China's laughing at us,\" and Xi Jinping and China \"wake up every day: 'How do we beat America?'\"",
+            "The Hill reports she had accused Lutnick of a \"dereliction of duty\" in a New York Times op-ed published Tuesday, writing that \"Computational power is our most powerful advantage over China in the global A.I. race.\"",
+            "Lutnick responded on X that \"Under the Trump Administration, selling America's best chips to China is ILLEGAL,\" and that Raimondo's own record \"says otherwise\" on Biden-era chip sales to China. He is scheduled to testify before the Senate Banking Committee on Thursday about the department's handling of Nvidia's chip exports to China.",
+            "This is a dispute between two officials over policy, not a change in it; no new rule, licence or enforcement action was announced."
+          ],
+          "topics": ["export-controls", "china", "us-federal-policy", "chips"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Trump signals he would veto the defence bill that carries three AI chip export-control measures",
+          "sources": [
+            { "name": "The Defense Post", "url": "https://thedefensepost.com/2026/12/14/trump-signals-veto-defense-bill/" },
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html" }
+          ],
+          "bullets": [
+            "Asked by reporters on Sunday at his Doral resort in Miami whether he would veto a defence bill carrying restrictions on military action against Iran, Trump said \"I think you'd have to,\" adding \"we may go offensive.\" The compromise fiscal 2027 National Defense Authorization Act authorises about $1.141 trillion for national defence.",
+            "CNBC reported on 10 December that the NDAA \"includes language from three closely watched export control bills\" — the MATCH Act, the AI Overwatch Act and the Chip Security Act — which \"collectively would place new restrictions on AI chips, chip manufacturing equipment and remote access to compute.\" A veto over the Iran language would take those measures down with the bill.",
+            "The bill is already stuck: the House rejected the procedural rule needed to bring it to the floor 197 to 224 on Thursday, with 14 Republicans joining all voting Democrats. A veto could be overridden only by two-thirds of both chambers, and Democrats take control of both when the new Congress is seated on 3 January.",
+            "Trump's answer was a reply to a question about the Iran provisions; neither he nor the White House said anything about the chip provisions, and The Defense Post's report does not mention them."
+          ],
+          "topics": ["export-controls", "us-federal-policy", "chips", "pentagon"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["update"]
+        },
+        {
+          "headline": "Pentagon buys more Lyntris MV-20 unmanned boats as the maker plans to fit them with a weapon system",
+          "sources": [
+            { "name": "The Defense Post", "url": "https://thedefensepost.com/2026/12/14/us-lyntris-mv20-unmanned-boats/" }
+          ],
+          "bullets": [
+            "The Defense Post reports on 14 December that \"the US Department of Defense has purchased additional MV-20 unmanned surface vessels\" from Lyntris, and that Lyntris will integrate Aeon Industrial's Zeus Tactical Weapon System, adding strike capability to vessels so far used for intelligence, electronic warfare, logistics and casualty evacuation.",
+            "The armed configuration pairs the company's \"HELM autonomy software, which controls vessel navigation and payload deployment\" with its \"MATRIX artificial intelligence software for monitoring equipment health, diagnosing faults.\" Lyntris and Aeon plan live-fire testing of the vessel detecting, tracking and engaging maritime threats, \"with an operator authorizing engagements.\"",
+            "Per Lyntris, the MV-20 has a range of \"more than 1,300 nautical miles (1,496 miles/2,407 kilometers),\" can operate for over 190 hours, carries a payload \"exceeding 1,500 pounds (680 kilos)\" and is designed for Sea State 5 or higher.",
+            "\"The company did not disclose the number of vessels purchased, the value of the order, or the delivery schedule.\" The specifications and the human-authorisation claim are the manufacturer's, reported by a single outlet, and the Defense Department has not confirmed the purchase publicly."
+          ],
+          "topics": ["military", "autonomous-weapons", "pentagon", "robotics"],
+          "storylines": ["ai-weapons-targeting"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Ukraine's defence ministry says ground robots drove a 17-hour route and more than 90% of a 20 km supply run on AI",
+          "sources": [
+            { "name": "Euromaidan Press", "url": "https://euromaidanpress.com/2026/12/13/ukrainian-ground-robots-ran-a-17-hour-route-and-a-20-km-one-both-with-ai-at-the-wheel-ukraines-defense-ministry-says/" }
+          ],
+          "bullets": [
+            "Euromaidan Press reports on 13 December that Ukraine's Defence Ministry said on 11 December that ground robots have driven front-line routes with AI at the wheel. In August the 429th Achilles unmanned systems brigade tested robot autonomy in combat and its robots \"drove a 17-hour route\"; in October the Lava drone regiment of the 2nd Khartiia Corps of the National Guard ran a supply mission in which a robot \"drove itself over more than 90% of a route 20 km long,\" with an operator supervising.",
+            "The ministry said more than five Ukrainian engineering teams are building autonomy for supply robots, pairing laser sensors with 3D terrain data, and reported on 8 December that Ukrainian ground robots ran 203,019 supply and evacuation missions from January to November 2026, with a November record of 31,769.",
+            "These are ministry claims about its own forces, relayed by one outlet, and the runs described took place in August and October. Neither the ministry nor the report gives the robots' error rate, how often the operator intervened, or independent verification of the mission counts."
+          ],
+          "topics": ["military", "robotics", "autonomous-weapons"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Checkpoint-forensics update adds Tencent and Alibaba models to those fingerprinted to export-controlled Blackwell GPUs",
+          "sources": [
+            { "name": "Unemployment Labs", "url": "https://unemploymentlabs.com/checkpoint-forensics-2" }
+          ],
+          "bullets": [
+            "An update dated 14 December to a 12 December analysis adds Tencent's Hy4-flash (November 2026) and Alibaba's Qwen4-35B-A3B (December 2026) to the Chinese labs whose published weights carry a numerical fingerprint matching Nvidia Blackwell layouts. For Hy4-flash, \"119 entire rows of the token embedding table matched bit for bit under seed 3952 on the 152-SM layout,\" with cosine similarity of 0.999757 across 512 rows; for Qwen4-35B-A3B the 152-SM layout had the highest correlation of 22 layouts tested in all four row groups. The predecessors of both, Hy4-preview and Qwen3.8 (both August 2026), read as Hopper.",
+            "The method infers the GPU from the spacing of values in a model's starting weights: on the CUDA path studied, each streaming multiprocessor adds 2,048 threads to the random-number generator, so a 148-SM chip (B200 or B300) gives a spacing of 303,104 positions and a 152-SM chip (GB200 or GB300) gives 311,296. With Tencent and Alibaba added, the author counts six Chinese labs carrying the fingerprint; DeepSeek-V4.1-Flash matched Nvidia's arithmetic rather than a chip generation and is excluded from every Blackwell count.",
+            "The author's stated limits are the substance of the caveat: the fingerprint shows which hardware generated the starting weights and \"supports, but does not prove,\" that the same hardware trained the model; it does not establish where any chip is located, how it was obtained, or whether export controls were broken; a specially configured AMD alternative could produce the 152-SM layout; and for Qwen3.8-Flash-Next and eight Qwen3.5 models only the vision connector carries the fingerprint.",
+            "This is one researcher's analysis, published on a personal site and not peer reviewed, and no Chinese lab, Nvidia or any government has responded to it. This briefing covered the November instalment on 13 November."
+          ],
+          "topics": ["china", "export-controls", "chips", "nvidia", "open-weights"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source", "update"]
+        },
+        {
+          "headline": "Analysts urge Nvidia to cut its 2027 growth forecast as the chip index closes 37% below its June peak",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/14/an-nvidia-guidance-cut-could-help-chip-stocks-find-a-floor-klay-group.html" }
+          ],
+          "bullets": [
+            "CNBC reports that the Philadelphia Semiconductor Index \"closed Friday about 37% below its June 22 peak.\" Aadil Ebrahim, head of equities at Klay Group, argues Nvidia should cut its calendar 2027 revenue growth forecast from 75% to between 55% and 60% in the first quarter, expecting the initial reaction to be \"outright negative\" but a lower bar to let chip stocks find a floor.",
+            "The trigger is a business-model change: on Thursday 10 December Nvidia told the House Intelligence Committee it would rent rather than sell complete high-end AI chip systems to \"regional cloud providers.\" StoneX's Cody Acree estimates that shifts \"about 4.2% of fiscal 2028 revenue, or roughly $31 billion a year\" from upfront sales to rent, puts the net fiscal 2028 impact at $24.6 billion (3.3%) and cuts his growth estimate for that year to 70.2% from 76%. He cut his price target to $200 from $270.",
+            "These are analyst estimates and a proposal, not Nvidia guidance: the company has not revised its outlook of about 75% calendar 2027 growth, and CNBC does not report any Nvidia comment on the analysts' figures."
+          ],
+          "topics": ["nvidia", "chips", "compute", "earnings"],
+          "storylines": ["compute-money"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "C4ADS says Foxconn-linked entities appear among the chip transshipment intermediaries it is now examining",
+          "sources": [
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/" }
+          ],
+          "bullets": [
+            "C4ADS executive director Varun Vira told TechCrunch on 13 December that Foxconn-linked entities appear among the transshipment intermediaries in the nonprofit's data and \"merit a closer look,\" calling the public picture of restricted-chip diversion \"the tip of the iceberg.\"",
+            "The organisation behind the Megaspeed findings is small: a Washington nonprofit with 60 to 70 staff that reported about $15.2 million in revenue on its 2024 tax filing. Its September \"Covert Compute\" report described three routes — at least 56 restricted chips worth $1.7 million bought by universities and research institutions between July 2025 and January 2026; 50 export shipments worth about $13.4 million moved through Vietnam, India and Malaysia to Hong Kong and China from 2023 to 2025; and disguised buyers, where it placed Singapore-based Megaspeed, citing $4.6 billion in Nvidia imports from 2022 to 2025.",
+            "TechCrunch notes the report does not say that $4.6 billion in chips reached China, that Megaspeed denies wrongdoing, and that Nvidia says it has not found evidence of illicit transfers. C4ADS says its own figures \"almost certainly understate\" diverted volume.",
+            "The Foxconn lead is an unpublished claim made to one outlet, with no entity named, no numbers and no response from Foxconn."
+          ],
+          "topics": ["export-controls", "china", "chips", "nvidia"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Wikimedia says the AI-driven component shortage is tripling its hardware bill to about $13 million this year",
+          "sources": [
+            { "name": "Wikimedia Foundation", "url": "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/" },
+            { "name": "The Register", "url": "https://www.theregister.com/on-prem/2026/12/14/ai_tripled_our_hardware_bills_in_a_year_wails_wikimedia_foundation/5316307" }
+          ],
+          "bullets": [
+            "In a post dated 11 December, the Wikimedia Foundation says it has \"spent $4 to $5 million annually on hardware purchases alone,\" with spending \"rising to $13 million this fiscal year.\" It attributes the rise to \"a global shortage of memory chips\" and other components driven by demand from AI data centres. The Register reported the figures on 14 December.",
+            "The Foundation runs its own infrastructure — approximately 2,500 servers — rather than public cloud, hosting Wikipedia in more than 300 languages along with Wikimedia Commons and its other projects.",
+            "Its listed responses are adding suppliers, standardising server configurations to buy in bulk, pre-purchasing to lock in prices, substituting less-constrained components, retiring some servers earlier, and consolidating through containerisation and virtualisation.",
+            "This is one non-profit's own accounting of its costs, with no breakdown of how much of the increase is price per unit versus volume, and no independent verification. It is a measurable second-order cost of the AI buildout landing on an organisation that is not part of it."
+          ],
+          "topics": ["compute", "datacenters", "chips", "incidents"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Startups pay US oncologists about $3,000 each to train AI clones of themselves, then sell access to pharma",
+          "sources": [
+            { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/" }
+          ],
+          "bullets": [
+            "MIT Technology Review reports on 14 December that the startup Brox \"has brought more than 1,000 physicians on board,\" paying oncologists \"around $3,000 each for training a clone\" and dermatologists slightly less, then selling pharmaceutical companies access to the resulting digital twins for market research. Pfizer is a client and Brox \"charges companies $2 million a year for its highest tier of access to the clones.\"",
+            "The clones are dense in some specialties: about 400 dermatologist clones, roughly one for every 12 dermatologists Brox targets, and for metastatic colorectal cancer, 42 of the roughly 2,500 such oncologists in the US have made one. CEO Hamish Brocklebank says the clones answer with \"an 87% accuracy rate\" against their real counterparts, \"versus a generic AI baseline of 48%.\"",
+            "What the reporter saw in a demonstration is the substance of the concern: generated reports looked like traditional market research documents, \"complete with quotes attributed to digital twins that no doctor had actually uttered.\"",
+            "The accuracy figures are the company's own and are not independently verified; MIT Technology Review does not report how they were measured. One outlet has the story."
+          ],
+          "topics": ["healthcare", "deployment", "incidents"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Parkland Health says its monitoring caught a predictive algorithm drifting after a vendor model update",
+          "sources": [
+            { "name": "STAT", "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/" }
+          ],
+          "bullets": [
+            "Brett Moran, chief health officer at Parkland Health in Dallas, told STAT that after a model update the output of one of the hospital's predictive algorithms shifted, triggering a manual review: \"we identified that there was indeed a problem.\" Parkland temporarily suspended the tool, consulted the developer and made a fix before turning it back on.",
+            "The hospital tracks message volume, character count and average character length of generative-AI output, and its innovation centre monitors \"both the cadence and the content of AI-generated messages,\" along with model performance and bias. Monitoring also caught a deterioration-risk tool validated only for adults being used on a paediatric patient at the level-one trauma centre, because clinicians \"did not know better\"; Parkland stopped that use, revalidated the tool for that population and retrained staff.",
+            "Moran co-authored an October perspective in JAMA Health Forum warning of a \"two-tier AI ecosystem in health care\" in which rural and safety-net hospitals cannot afford the safeguards that make these tools safe to run.",
+            "This is one hospital's account of its own practice, reported by one outlet. STAT does not name the algorithms or the vendors, and gives no measure of how often drift is caught or missed."
+          ],
+          "topics": ["healthcare", "evals", "incidents", "deployment"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Canadian Medical Association puts $10 million over five years into a lab to independently evaluate health AI tools",
+          "sources": [
+            { "name": "BetaKit", "url": "https://betakit.com/cma-womens-college-hospital-launch-10-million-lab-to-test-ai-tools-in-healthcare/" }
+          ],
+          "bullets": [
+            "BetaKit reports on 14 December that the Canadian Medical Association and Toronto's Women's College Hospital are establishing the Health AI Evaluation Lab (CMA HAEL), backed by \"a five-year, $10-million investment from the CMA Foundation,\" to evaluate AI and digital health tools independently of the companies selling them.",
+            "CMA president Dr Bolu Ogunyemi said: \"AI is already changing healthcare, but adoption can't outpace evidence.\" The lab builds on Women's College Hospital's Institute for Health System Solutions and Virtual Care, which has completed more than 18 provincial and national evaluations of digital health tools in the past three years, and will start on Ontario infrastructure before extending to Québec and British Columbia.",
+            "The deployment is already ahead of the evidence: BetaKit cites the Canadian Institute for Health Information that about half of family physicians in Canada were using AI in their practice as of 2025, mostly for documentation, triage and care planning.",
+            "No timeframe was given for the expansion, no tools have been named for evaluation, and the announcement is carried by a single outlet."
+          ],
+          "topics": ["healthcare", "evals", "deployment"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "Hawley to introduce a No AI Chips to China Act barring AI technology exports, research and investment",
+          "sources": [
+            { "name": "CBS News", "url": "https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill/" }
+          ],
+          "bullets": [
+            "CBS News reported on 14 December that Senator Josh Hawley is introducing the No AI Chips to China Act on Monday. The bill would \"prohibit the export or diversion of artificial intelligence intellectual property and technology to China,\" \"restrict support to Chinese artificial intelligence,\" \"bar American companies from conducting AI research in China\" and \"ban U.S. investments in Chinese AI development.\"",
+            "Hawley told CBS: \"China is our biggest adversary. The way to 'win the AI race' is to quit giving them our most advanced technologies… This is a matter of putting our national security over the profits of the tech companies.\" He described it as \"the strongest chip ban proposed yet\" and said \"The Nvidia scandal demonstrates once again that Big Tech cannot be trusted to put the American people first.\"",
+            "CBS reports that at a classified House Intelligence Committee hearing last week, Nvidia CEO Jensen Huang said in his opening statement that \"recent reporting appears to confirm that, regrettably, NVIDIA chips have been diverted to China.\"",
+            "The bill text had not been published when CBS reported it; the story rests on an exclusive statement to one outlet, and no co-sponsors, committee referral or floor path is given."
+          ],
+          "topics": ["export-controls", "china", "us-federal-policy", "chips", "nvidia"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Microsoft's Brad Smith presses the incoming Congress to move faster on federal AI safety rules",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html" }
+          ],
+          "bullets": [
+            "Speaking on Fox News' \"The Sunday Briefing,\" Microsoft president Brad Smith argued that low public trust would hold AI back: \"If you can't deal with the bad things, if you can't give the public the confidence that we'll all be safe, it's really impossible to focus on the good things we need to advance as well.\" CNBC reports Microsoft asked Congress the previous week to enact AI safety legislation in the first half of 2027, in a proposal that includes letting federal officials block the release of advanced models they consider too dangerous.",
+            "Asked what could disrupt food, water or power within 60 days, Smith named AI-enabled cyberattacks as the biggest near-term threat, pointing to disrupted food deliveries at an Australian retailer and supermarket freezer outages in seven European countries, and arguing AI agents give individual attackers capabilities once limited to the most powerful governments.",
+            "CNBC sets this against the current wave: Maryland's governor declared a state of emergency on Friday after the state took its unemployment insurance portal offline, and the Associated Press, citing a government official, reported attacks hit unemployment systems in at least 17 states, with at least seven taking portals offline. In an October Reuters survey of 16 cybersecurity firms, most reported a sharp rise in breaches, many putting it at 30% to 100% against a year earlier.",
+            "This is a company making the case for a law it has drafted, on television. No bill has been introduced, and the legislative proposal is Microsoft's own."
+          ],
+          "topics": ["us-federal-policy", "microsoft", "cyber-defense", "incidents"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": ["company-claim", "update"]
+        },
+        {
+          "headline": "UN scientific panel brief sets out ten areas of AI risk to children, reported at about 70% generative-AI use among 9- to 16-year-olds",
+          "sources": [
+            { "name": "Inside AI", "url": "https://insideai.news/news/ai-policy-and-regulation/un-ai-child-safety-report/17063/" }
+          ],
+          "bullets": [
+            "Inside AI reported on 14 December that the UN's Independent International Scientific Panel on AI published a thematic brief on Sunday identifying ten distinct categories of AI risk to children, among them privacy violations, sexual exploitation, compulsive use, emotional dependence on chatbots, educational harms and commercial exploitation.",
+            "The figures Inside AI attributes to the panel: roughly 70% of 9- to 16-year-olds in Europe and Latin America have used generative AI, and 35% of 11- to 18-year-olds in England reported seeing self-harm content online, with two-thirds saying algorithmic feeds delivered it to them. Inside AI separately cites Pew Research Center that about 64% of US teenagers use chatbots and more than half use them for homework.",
+            "The panel's own site describes it as the first global scientific body on AI, established by UN General Assembly Resolution A/RES/79/325 on 26 August 2025, and lists a brief on AI and children alongside earlier ones on AI agents and loss of human control, on capacity-building and on AI and the environment.",
+            "The figures above are reported second-hand: the panel's brief is published as a PDF whose text could not be extracted from here, so this briefing has not read the document itself and links only the report it did read. Inside AI gives no figure for AI-generated child sexual abuse material, saying only that the report describes it as increasing."
+          ],
+          "topics": ["child-safety", "us-federal-policy", "evals"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "Anthropic's survey of 490,074 users: 32% want the company to develop AI more safely, 27% want better access",
+          "sources": [
+            { "name": "The Anthropic Institute", "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" }
+          ],
+          "bullets": [
+            "TechCrunch reported on 13 December that in Anthropic's study of what its users want the company to change, \"32% of respondents chose developing AI 'more safely,' the most popular answer,\" with improving access to AI second at 27%. The underlying study, published by The Anthropic Institute on 10 December, interviewed 490,074 people from 180 countries between 29 September and 7 October 2026, in interviews of about 15 minutes covering nine questions; 187,098 transcripts were made public with participants' permission.",
+            "The study reports a split between how people describe AI's effect on themselves and on others: 76% of anecdotes about their own economic situation described AI helping and 24% described it hurting, while for people around them 82% described AI hurting and 18% described it helping. About 6% of people in high-income countries explicitly called for a slowdown or pause, and 215,038 people mentioned relying on AI too much.",
+            "Anthropic says the sample is not representative of the public — participants were recruited through a pop-up shown to people already using Claude, and participation was opt-in. The study itself flags that the question wording listed work, school, healthcare and government as examples, which may have steered answers, and offers the third-person effect as one explanation for the gap between self and others."
+          ],
+          "topics": ["anthropic", "public-opinion", "labor"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    }
+  ]
+}
