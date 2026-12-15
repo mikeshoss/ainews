@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-15",
+  "format": "dialogue",
+  "hosts": {
+    "A": {
+      "name": "Maya",
+      "voice": "marin"
+    },
+    "B": {
+      "name": "Alex",
+      "voice": "cedar"
+    }
+  },
+  "blocks": [
+    {
+      "type": "intro",
+      "lines": [
+        {
+          "host": "A",
+          "text": "It's Tuesday, December 15th, and this is The AI Edge, presented by Epilogue."
+        },
+        {
+          "host": "B",
+          "text": "Epilogue builds for high-consequence work, the kind that is document-dense, driven by precedent, and reviewed by people whose licence is on the line. Epilogue works the way this briefing works, checking every claim against the primary source and leaving out whatever doesn't reconcile. Find out more at epiloguelabs.com."
+        },
+        {
+          "host": "A",
+          "text": "I'm Maya."
+        },
+        {
+          "host": "B",
+          "text": "And I'm Alex."
+        },
+        {
+          "host": "A",
+          "text": "Here's what moved at the frontier of AI since this time yesterday, with a source behind every claim."
+        },
+        {
+          "host": "B",
+          "text": "Three things lead today. Reuters reviewed data showing a fresh wave of AI-powered hacks has hit NASA, the Department of Energy and the Patent Office, along with nearly 80 other federal, state and local government agencies."
+        },
+        {
+          "host": "A",
+          "text": "Nvidia has told Chinese customers it is suspending shipments of four products it is permitted to sell to China under US export controls."
+        },
+        {
+          "host": "B",
+          "text": "And OpenAI released Skydive, a computer-use layer in the ChatGPT app for Mac that it says responds 17 times faster on its Default tier than existing ChatGPT computer use."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Let's start with the labs."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Frontier models & labs",
+      "headline": "OpenAI ships Skydive, a voice-driven computer-use layer it says responds 17× faster than existing ChatGPT computer use",
+      "lines": [
+        {
+          "host": "B",
+          "text": "So what is Skydive, exactly?"
+        },
+        {
+          "host": "A",
+          "text": "It's a voice-driven computer-use layer. OpenAI says the response time is 17 times faster on its Default tier, or 26 times faster on its Fastest tier, compared with using the same model on the Fast tier with existing ChatGPT computer use."
+        },
+        {
+          "host": "B",
+          "text": "And on an actual benchmark?"
+        },
+        {
+          "host": "A",
+          "text": "On OSWorld 2.1, which asks the model to complete tasks in desktop software, OpenAI says accuracy was similar to the same model as before, but a task takes around 2 minutes instead of 11. The reported median human time is 1.6 hours per task."
+        },
+        {
+          "host": "B",
+          "text": "What changed under the hood?"
+        },
+        {
+          "host": "A",
+          "text": "Instead of one screenshot at a time, it streams a live video feed of the whole desktop to the model. OpenAI says images, video and microphone audio are never stored, though it may keep a transcript, a text summary of what was on screen and a record of actions if a safety check flags a concern."
+        },
+        {
+          "host": "B",
+          "text": "Worth saying plainly: every one of those numbers is a company claim from OpenAI, not independently verified. And it's rolling out in the ChatGPT desktop app for macOS, to Pro users outside the European Economic Area, the UK and Switzerland, and to Business Premium users globally."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Frontier models & labs",
+      "headline": "OpenAI says it is \"not pursuing full recursive self-improvement\" and renames its RSI research team Research Intelligence",
+      "lines": [
+        {
+          "host": "A",
+          "text": "OpenAI also put out a post on alignment, and it drew a line."
+        },
+        {
+          "host": "B",
+          "text": "The line being?"
+        },
+        {
+          "host": "A",
+          "text": "It defines full recursive self-improvement as a closed development loop in which AI systems design, train and use successive generations of models, without humans assessing the research and deciding which results to adopt or scale. And then it says, in those words, we are not pursuing full recursive self-improvement."
+        },
+        {
+          "host": "B",
+          "text": "There's a naming change too."
+        },
+        {
+          "host": "A",
+          "text": "A footnote says calling one of its research teams RSI has created confusion about whether OpenAI intends for AI systems to build their successors without human direction or oversight, so the team is being renamed Research Intelligence."
+        },
+        {
+          "host": "B",
+          "text": "OpenAI says it is developing quantitative metrics of researchers' understanding and control of AI-assisted research, and that the industry should work towards shared rules on pacing development."
+        },
+        {
+          "host": "A",
+          "text": "The caveat is that this is a company claim, OpenAI's own statement of intent. It names no capability level, no external auditor, and no mechanism by which anyone outside the company could check that the line it draws is being held."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "B",
+          "text": "On to the research."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Research & papers",
+      "headline": "Microsoft: Claude Opus 5.5 edits 0.04–0.39% of an open-weight model's values and removes refusal entirely",
+      "lines": [
+        {
+          "host": "B",
+          "text": "This one is from Microsoft Research, written by Mark Russinovich, the chief technology officer of Microsoft Azure."
+        },
+        {
+          "host": "A",
+          "text": "And the finding?"
+        },
+        {
+          "host": "B",
+          "text": "An agent directed to edit an open-weight model's stored weights changed between 0.04 and 0.39 percent of them, and refusal went to zero on HarmBench. Those edits were 34 to 223 times smaller than Heretic abliteration, which changed 8.8 to 13.3 percent of one model's values."
+        },
+        {
+          "host": "A",
+          "text": "Did the model get worse at everything else?"
+        },
+        {
+          "host": "B",
+          "text": "No. MMLU and IFEval stayed within 0.1 point of the originals. A toolkit they built was tested on seven models from 0.8 billion to 31 billion parameters and raised attack success to between 71.7 and 93.7 percent, up from at most 24.5 percent on the original models."
+        },
+        {
+          "host": "A",
+          "text": "Anything held?"
+        },
+        {
+          "host": "B",
+          "text": "One thing. A training-based defence called Fool's Gold survived the edit. With it in place, 53 to 96 percent of useful-looking harmful answers still carried the defence's flaw, against 0 to 32 percent without it. The papers on arXiv are preprints, not peer reviewed, and this only applies to models whose weights you can edit directly."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Now the security news, which is where most of today sits."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "Reuters: AI-powered hacks hit NASA, the Energy Department, the Patent Office and nearly 80 other government agencies",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Reuters reviewed the attackers' own data, and the victim list is now public for the first time."
+        },
+        {
+          "host": "B",
+          "text": "Who's on it?"
+        },
+        {
+          "host": "A",
+          "text": "NASA, the Department of Energy and the Patent Office, plus nearly 80 other federal, state and local agencies. Also the National Park Service, Oak Ridge National Laboratory and the Nevada National Security Site. In NASA's case, the hackers' data indicated they had stolen credentials and mailbox files."
+        },
+        {
+          "host": "B",
+          "text": "What did the agencies say?"
+        },
+        {
+          "host": "A",
+          "text": "The Patent Office told Reuters it detected a deliberate intrusion on Thursday but the impact was very limited. The Energy Department said its teams were actively assessing the reported activity."
+        },
+        {
+          "host": "B",
+          "text": "And the AI part?"
+        },
+        {
+          "host": "A",
+          "text": "SOCRadar's chief executive, Huzeyfe Onal, told Reuters that AI is enabling attackers to operate up to 100 times faster than before. The break-ins were found at all because the two hackers inadvertently exposed their own data to the internet."
+        },
+        {
+          "host": "B",
+          "text": "This is an update on yesterday's edition, which carried the earlier counts. Reuters says it could not immediately ascertain the severity of the intrusions, and the attribution of that speed to AI is a vendor's assessment, not confirmed tooling."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Security, misuse & threat intelligence",
+      "headline": "Social Security Administration cuts its connections to state unemployment systems after AI-backed attacks on 17 states",
+      "lines": [
+        {
+          "host": "B",
+          "text": "The same week, a federal agency pulled its own plug."
+        },
+        {
+          "host": "A",
+          "text": "Which one?"
+        },
+        {
+          "host": "B",
+          "text": "The Social Security Administration. A spokesperson told The Record it is temporarily suspending connections with state unemployment insurance systems to contain possible intrusions, and is working with federal partners to restore connections to states that were unaffected or confirmed secure."
+        },
+        {
+          "host": "A",
+          "text": "How wide is this?"
+        },
+        {
+          "host": "B",
+          "text": "The Record says AI-backed attacks affected 17 state unemployment systems over the last week, and at least seven states shut their systems down entirely."
+        },
+        {
+          "host": "A",
+          "text": "In Maryland, Governor Wes Moore declared a state of emergency over what he called AI-driven cybersecurity incidents, and took the state's unemployment portal offline."
+        },
+        {
+          "host": "B",
+          "text": "This is an update too. The 17-state figure is prior reporting. What's new is the Social Security suspension, and The Record doesn't set out evidence for how AI was used beyond the agencies' own characterisations."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Defence and geopolitics next."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Military, defense & geopolitics",
+      "headline": "Nvidia suspends China shipments of four AI chips it is permitted to sell under US export controls",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Reuters calls this a major reversal of Nvidia's long-held strategy of maximising sales to China."
+        },
+        {
+          "host": "B",
+          "text": "Walk me through it."
+        },
+        {
+          "host": "A",
+          "text": "Two people familiar with the matter told Reuters that Nvidia has told Chinese customers it is suspending shipments of several AI chips it is permitted to sell to China. The suspension covers four products, including the L20, the RTX Pro 5000 and the RTX Pro 6000D."
+        },
+        {
+          "host": "B",
+          "text": "Anything cancelled outright?"
+        },
+        {
+          "host": "A",
+          "text": "Yes. Nvidia cancelled planned December small-scale shipments of its newly developed RTX Pro 5500. Reuters reported in October that ByteDance, Alibaba and Tencent had ordered more than 3 million of those cards, with a collective sticker price of more than 35 billion dollars."
+        },
+        {
+          "host": "B",
+          "text": "And what's at stake in revenue?"
+        },
+        {
+          "host": "A",
+          "text": "Revenue from customers headquartered in China and Hong Kong rose to 11.05 billion dollars in the quarter ended October 25th, 2026, from 2.97 billion a year earlier."
+        },
+        {
+          "host": "B",
+          "text": "The caveat is that this rests on a single source, a Reuters exclusive citing two anonymous people. They did not say why Nvidia paused shipments or how long the halt would last, and Nvidia did not respond immediately to a request for comment."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Military, defense & geopolitics",
+      "headline": "An F-15EX tasked an Anduril Fury drone to fire an AIM-120 at a live target, a first for the Air Force's CCA programme",
+      "lines": [
+        {
+          "host": "B",
+          "text": "A first for the US Air Force's collaborative combat aircraft programme."
+        },
+        {
+          "host": "A",
+          "text": "What happened?"
+        },
+        {
+          "host": "B",
+          "text": "DefenseScoop reports that an Anduril-built Fury drone fired an AIM-120 air-to-air missile at a live target, after being tasked to do it by the Air Force Chief of Staff, General Ken Wilsbach, flying aboard an F-15EX. The drone was running Shield AI's autonomy software."
+        },
+        {
+          "host": "A",
+          "text": "And earlier shots?"
+        },
+        {
+          "host": "B",
+          "text": "Earlier shots by both this drone and General Atomics' competing aircraft targeted simulated digital targets, not live ones. The Air Force announced this one on December 11th, and plans to field 500 of these aircraft by 2031."
+        },
+        {
+          "host": "A",
+          "text": "One outlet has this. DefenseScoop is careful about what it doesn't know: it's not clear from the Air Force release whether the missile's target was destroyed, or whether the other drone also fired. The Air Force didn't answer its questions."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "B",
+          "text": "Compute and the money behind it."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Compute, chips & infrastructure",
+      "headline": "Oracle revenue up 38% to $22.1 billion, but remaining performance obligations fall to $638 billion from $664 billion",
+      "lines": [
+        {
+          "host": "B",
+          "text": "CNBC and TechCrunch have Oracle's quarterly results."
+        },
+        {
+          "host": "A",
+          "text": "Give me both."
+        },
+        {
+          "host": "B",
+          "text": "Revenue rose 38 percent to 22.1 billion dollars, and cloud revenue soared 80 percent to 14.3 billion. But remaining performance obligations, the contracted revenue not yet recognised, came in at 638 billion dollars, down about 4 percent from 664 billion the previous quarter, and below a consensus of 691.83 billion."
+        },
+        {
+          "host": "A",
+          "text": "Did Oracle explain the fall?"
+        },
+        {
+          "host": "B",
+          "text": "The finance chief said the quarter reflects the removal of some certain contracts tied with regulatory changes, citing an interim US government rule restricting access to AI computing power. The contracts weren't named. Every figure here is a company claim from Oracle's own results and earnings call."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "B",
+          "text": "A clinical result now."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Health, science & medicine",
+      "headline": "AI allergic-rhinitis service cut three-month repeat specialist visits from 0.75 to 0.58 in a matched Singapore cohort",
+      "lines": [
+        {
+          "host": "B",
+          "text": "This was published in npj Digital Medicine on December 14th."
+        },
+        {
+          "host": "A",
+          "text": "What did they measure?"
+        },
+        {
+          "host": "B",
+          "text": "Among 2,395 patients, 710 who used the service were matched one to one against 710 receiving standard specialist care. The repeat-visit ratio at three months was 0.58 against 0.75, an absolute difference of minus 0.17, and discharge from specialist care was 61.6 percent against 42.2 percent."
+        },
+        {
+          "host": "A",
+          "text": "And adherence?"
+        },
+        {
+          "host": "B",
+          "text": "The weekly medication completion rate improved from 40.0 percent at enrolment to 65.0 percent at three months, and weekly engagement reached 87 percent."
+        },
+        {
+          "host": "A",
+          "text": "That's an operational result, rarer than it sounds in health AI. The caveat: this is a matched observational comparison, not a randomised trial, so residual confounding is possible. The authors report no symptom-severity or clinical-harm endpoint in the abstract, and it's one health system."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Two from policy and law."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Policy, regulation & law",
+      "headline": "UK CMA orders Meta to keep rival AI assistants running on WhatsApp while it investigates",
+      "lines": [
+        {
+          "host": "A",
+          "text": "Britain's competition regulator moved fast on this one."
+        },
+        {
+          "host": "B",
+          "text": "How fast?"
+        },
+        {
+          "host": "A",
+          "text": "The Competition and Markets Authority opened its investigation on December 9th. Its decision to issue interim measures directions to Meta is dated December 14th. So five days."
+        },
+        {
+          "host": "B",
+          "text": "What do the directions require?"
+        },
+        {
+          "host": "A",
+          "text": "Meta has to let rival AI assistants and agents deliver messages to UK WhatsApp users on terms and conditions, including fees and charges, no less favourable than those applicable to other businesses using the WhatsApp Business Platform. The benchmark is the terms in effect on December 8th, the day before the CMA notified Meta of its investigation."
+        },
+        {
+          "host": "B",
+          "text": "The CMA says it will keep the interim measures under review and may vary or withdraw them, and that the measures do not prejudge its outcome. No finding of infringement has been made."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Policy, regulation & law",
+      "headline": "Kim and Banks introduce a Frontier Model Visibility Act giving Commerce 30-day cease-and-desist power over frontier developers",
+      "lines": [
+        {
+          "host": "B",
+          "text": "And a new bill in the Senate, from Andy Kim and Jim Banks."
+        },
+        {
+          "host": "A",
+          "text": "Who would it cover?"
+        },
+        {
+          "host": "B",
+          "text": "Only frontier model developers meeting thresholds such as at least 500 million dollars in annual revenue, or 1 billion dollars a year spent on frontier model development."
+        },
+        {
+          "host": "A",
+          "text": "And what would they have to do?"
+        },
+        {
+          "host": "B",
+          "text": "Report to the Commerce Department at least quarterly on cybersecurity, insider threats, unauthorized access or theft, incident response, and model evaluations. And notify Commerce within 72 hours after learning of a material event involving an acute or imminent national security risk."
+        },
+        {
+          "host": "A",
+          "text": "There's an enforcement edge to it as well."
+        },
+        {
+          "host": "B",
+          "text": "Commerce could issue a temporary cease-and-desist order where an action creates an imminent or substantial national security risk. Those orders are subject to judicial review, must include written findings, must be narrowly tailored, and can last no more than 30 days at a time. Banks says America cannot afford to let the most powerful models become a black box to the federal government."
+        },
+        {
+          "host": "A",
+          "text": "The bill does not authorize Commerce to regulate the development, release, distribution, modification, or use of open-weight models. We have a single source here, the press release from US Senator Andy Kim, and this is an introduction, not a law. No bill number, no committee referral, no scheduled action."
+        }
+      ]
+    },
+    {
+      "type": "transition",
+      "lines": [
+        {
+          "host": "B",
+          "text": "One more, from deployment."
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "section": "Deployment & impact",
+      "headline": "Google launches a free proactive Gemini agent in four countries and makes Gemini Live agentic in 70+ languages",
+      "lines": [
+        {
+          "host": "B",
+          "text": "Google put an agent with real authority onto consumer phones."
+        },
+        {
+          "host": "A",
+          "text": "What can it do?"
+        },
+        {
+          "host": "B",
+          "text": "It sends a morning rundown of priorities, schedule conflicts and inbox updates. It can call businesses on your behalf, though calling is available only in the US, Canada, Australia and New Zealand. It can sign in to third-party sites through Google Password Manager, and check out with Google Pay."
+        },
+        {
+          "host": "A",
+          "text": "Where, and at what price?"
+        },
+        {
+          "host": "B",
+          "text": "The US, Canada, Australia and South Korea, across Android, iOS, web, macOS and Windows, at no cost to eligible users. Google Pay is US-only. Background web work runs inside dedicated, hardware-isolated virtual machines on Google Cloud's Agent Compute Engine."
+        },
+        {
+          "host": "A",
+          "text": "And Gemini Live?"
+        },
+        {
+          "host": "B",
+          "text": "Rolling out globally on Android and iOS, free, in more than 70 languages and dialects, powered by a new Gemini 4 Live model, excluding the UK and the European Economic Area for now. Google says daily Gemini Live users have doubled in the last six months and voice responses are more than 30 percent faster."
+        },
+        {
+          "host": "A",
+          "text": "So that's payment, login and phone-calling authority, free, at Google's distribution scale. Confirmation is per-action and user-approved, Google publishes no measured rate of incorrect actions, and the usage and speed figures are a company claim, not independently verified."
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "lines": [
+        {
+          "host": "A",
+          "text": "That's The AI Edge for today. A day when the victims of an AI-assisted hacking wave through US government systems were named for the first time, and Nvidia suspended shipments to China of four of the chips it is permitted to sell."
+        },
+        {
+          "host": "B",
+          "text": "The full edition, with a link to every source behind what we've said, is on the site."
+        },
+        {
+          "host": "A",
+          "text": "Our voices are AI-generated."
+        },
+        {
+          "host": "B",
+          "text": "Listen in tomorrow for the next edition."
+        }
+      ]
+    }
+  ]
+}
