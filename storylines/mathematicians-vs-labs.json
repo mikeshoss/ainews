@@ -127,6 +127,15 @@
         "A paper took the scale of the artefacts as its subject. Submitted on 9 December by authors at Amazon and UC San Diego, it opens: \"Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpoge and Claude: 17 million lines of Lean code that are far beyond the scale of human review.\" It proposes a test measuring whether a candidate proof's techniques transfer to other problems and reports that \"A single hacked ``proof'' enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not.\" A tally published on 12 December put AI-assisted solutions at 38 of the hundred most famous open problems in mathematics, up from 32 in a previous instalment."
       ],
       "changed": "The 7 December snapshot had six OpenAI manuscripts reported as unverified and an Anthropic mathematician said to have reached similar results without posting them. What is new is twelve further manuscripts with named conjectures, an archive of formal statements with no proofs released by the Anthropic-affiliated mathematician himself, an outside verification run at a university reporting module counts, line counts and a build time with its own stated limit, a first report that outside mathematicians have found bugs, and a paper arguing that a proof too large to read can be checked for transferability rather than read."
+    },
+    {
+      "date": "2026-12-21",
+      "text": [
+        "As of 21 December the kernels have checked more and the reading has not started. OpenAI's public mathematics repository added two dated entries inside the week. The 14 December entry says of four manuscripts: \"They prove Beal's conjecture, giving a new proof of Fermat's Last Theorem, and settle the Erdős–Mollin–Walsh conjecture on three consecutive powerful integers.\" The 19 December entry says four further manuscripts \"give proofs of the rank conjecture for every elliptic curve over ℚ\" and concedes: \"The rank result over ℚ leaves the leading coefficient undetermined in general.\" The full Birch and Swinnerton-Dyer formula is claimed only over global function fields. The pull request adding the work was merged on 20 December; its author wrote: \"I did not run Lean or Comparator locally.\"",
+        "The outside check this week is a kernel check, and it says so. Andrew Sutherland's page at MIT, updated 20 December, reports that OpenAI's repository holds Lean proofs stated as five comparator challenges and that, with a sixth challenge he extracted himself, \"all 48 checks passed, 8 for each challenge\". The page states its limit twice over: \"A kernel checks that the export is a valid Lean environment; it does not say what the theorems state\", and it lists what is outside the run — \"Not covered: the Riemann hypothesis for the symmetric powers of elliptic curves, claimed in the paper but not formalized according to the scope document.\" Nothing published this week checks the Beal or Fermat claim. Sutherland's separate page on the Alpöge–Anonymous–Claude proofs, updated 16 December, reports all 41 published statements proved, all its checks passing, and the same limitation: \"Whether those statements say what is intended is a separate question, not settled here.\"",
+        "The cost of the search was measured for the first time with disclosed budgets. Epoch AI published on 16 December that it spent \"about $4.5 million at API prices\" on 68 Erdős problems, giving two models 32 times the benchmark's default budget of $300 per problem. It reports: \"Returns to inference compute did not plateau. Each tenfold increase in budget solved about as many additional problems as the last.\" It also reports that \"Waiting 75 days for a better model beat the 32-fold inference scaling\", that a 32-agent swarm solved 25% of problems, and caveats that one model's \"results at 32 times the budget rest on only four to six solved problems\". Six problems with no previous published solution were solved and verified in Lean."
+      ],
+      "changed": "The 14 December snapshot had twelve further OpenAI manuscripts, an archive of formal statements with no proofs from the Anthropic-affiliated mathematician, an outside verification run reporting module and line counts, and a first report that outside mathematicians had found bugs. What is new is a claimed proof of Beal's conjecture and of Fermat's Last Theorem stated without qualification, a claimed rank result for Birch and Swinnerton-Dyer that OpenAI itself describes as leaving the leading coefficient undetermined, a second independent kernel run passing every check on the exports of that result while stating in terms that it does not establish what the theorems say, and a disclosed-budget inference-scaling experiment finding that returns had not plateaued."
     }
   ],
   "figures": [
@@ -263,6 +272,18 @@
       "label": "most famous open problems in mathematics with AI-assisted solutions announced, against 32 previously",
       "source": "Defenses in Depth",
       "url": "https://defensesindepth.bio/have-ais-built-new-mathematical-theories/"
+    },
+    {
+      "date": "2026-12-21",
+      "value": "48 of 48 checks",
+      "label": "Lean kernel checks passing on OpenAI's weak-BSD exports, 8 for each of six challenges, per Andrew Sutherland at MIT",
+      "url": "https://math.mit.edu/~drew/openai-bsd/"
+    },
+    {
+      "date": "2026-12-21",
+      "value": "about $4.5 million at API prices",
+      "label": "Epoch AI's inference-scaling spend on 68 Erdős problems",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics"
     }
   ],
   "questions": [
@@ -312,6 +333,11 @@
       "date": "2026-12-14",
       "question": "Will anyone outside the labs verify that the manuscripts prove what they claim, and will the Claude-assisted proofs be published at all?",
       "would_settle": "A referee report or paper by mathematicians outside OpenAI and Anthropic affirming one of the named conjectures, or Anthropic publishing the abc and Vojta proofs."
+    },
+    {
+      "date": "2026-12-21",
+      "question": "Will anyone outside the labs establish that the formally checked Lean statements say what the named conjectures say?",
+      "would_settle": "A referee report, a journal acceptance, or a signed statement by a named number theorist outside OpenAI and Anthropic that the Lean statements formalise the named conjectures."
     }
   ]
 }
