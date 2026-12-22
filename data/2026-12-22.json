@@ -1,0 +1,516 @@
+{
+  "date": "2026-12-22",
+  "edition": "daily",
+  "generated_at": "2026-12-22T11:35:00Z",
+  "window": "21 Dec 12:05 → 22 Dec 11:10 UTC",
+  "title": "OpenAI and Anthropic models cross their own risk thresholds",
+  "summary": [
+    "OpenAI published a system card addendum for GPT-Ada, the first model in its new Voyager partner programme, saying it \"meets the Critical threshold for Cybersecurity capabilities, the High threshold for Biological and Chemical capabilities, and the High threshold for AI Self-Improvement capabilities\" under the Preparedness Framework. Anthropic, releasing Claude Opus 5.6 and Sonnet 5.6 the same day, said of its CB-2 chemical and biological threshold: \"We have now determined that, without safeguards, Opus 5.6 meets this threshold.\" Both labs say they deployed behind their strongest safeguards to date; neither published independent third-party evaluations with the announcements.",
+    "Anthropic kept prices flat — $4 per million input and $20 per million output tokens for Opus 5.6 — and reported 57.6% on FrontierCode 2.0 Main against 47.3% for Opus 5.5. It separately reported that about 51% of its own AI R&D work had reached Automation Level 4 by late November, up from under 1% in February, with internal agents authoring 96.4% of merged changes on 30 November. OpenAI also shipped GPT-6.2 Cyber to vetted security customers, reporting arbitrary code execution in 82.7% of ExploitBench Plus cases against 63.5% for Gemini Titanium.",
+    "Defenders spent the day measuring the other side of that. Palo Alto Networks' Unit 42 said detectable agentic offensive framework instances rose 113% between October and December; Ivanti suspended its ITSM cloud worldwide after an attack it says was automated \"likely using Artex and other AI tools.\" The House passed the Export Controls Modernization Act 331-0, sending chip export controls to President Trump, and chip stocks fell."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6, says Opus 5.6 meets its CB-2 bio threshold without safeguards",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6" },
+            { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" },
+            { "name": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/" }
+          ],
+          "bullets": [
+            "Anthropic's table puts Opus 5.6 at 57.6% on FrontierCode 2.0 Main at Xhigh effort against 47.3% for Opus 5.5 and 44.1% for GPT-6.3 Astra, 73.0% on Terminal-Bench 4.1 against 69.2%, and 79.3% on Terminal-Bench-Science 0.1 against 58.7%. Sonnet 5.6 reaches 52.1% on FrontierCode 2.0 Main against 42.2% for Sonnet 5.5, but scores 67.9% on Terminal-Bench 4.1, below Sonnet 5.5's 68.8%.",
+            "Prices are unchanged: $4 per million input and $20 per million output tokens for Opus 5.6, $2 and $10 for Sonnet 5.6. A new Opus 5.6 fast mode costs $8 and $40 per million for up to 2.5x speed. Paid plans get usage increases of up to 2x from December 21 to January 3.",
+            "On the Responsible Scaling Policy's CB-2 threshold, which Anthropic says \"applies when a model without safeguards could provide the scarce expertise,\" the company writes: \"We have now determined that, without safeguards, Opus 5.6 meets this threshold.\" Sonnet 5.6 does not. Classifiers redirect blocked biology queries from Opus 5.6 to Opus 5, and Anthropic says they \"will trigger for most research on cryptography, number theory, complexity theory, and quantum algorithms.\"",
+            "Artificial Analysis, testing independently, scores Opus 5.6 at max effort 65 on its Intelligence Index, three points above Claude Fable 5.2 at max, and puts cost per task at $3.35 for Opus 5.6 at xhigh against $32.63 for Fable 5.2 at max. Anthropic's own benchmark figures are not independently verified."
+          ],
+          "topics": ["anthropic", "reasoning-models", "benchmarks", "evals"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "mixed",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "OpenAI opens Voyager programme with GPT-Ada, the first model it rates Critical for cybersecurity",
+          "sources": [
+            { "name": "OpenAI Deployment Safety Hub", "url": "https://deploymentsafety.openai.com/gpt-ada" },
+            { "name": "OpenAI", "url": "https://openai.com/index/voyager" }
+          ],
+          "bullets": [
+            "The system card addendum states: \"we determined that GPT-Ada meets the Critical threshold for Cybersecurity capabilities, the High threshold for Biological and Chemical capabilities, and the High threshold for AI Self-Improvement capabilities.\" OpenAI says it \"applied our strongest safeguards yet to GPT-Ada\" and is offering it \"in a limited, invitation-only preview for a select group of trusted enterprises.\"",
+            "Under the Preparedness Framework the addendum reproduces, a model meets the Critical cybersecurity threshold if either \"the model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention\" or \"the model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high-level goal.\"",
+            "Cyber results, run without production safeguards: 91.44% pass@1 on SEC-Bench Pro vulnerability reproduction against 89.89% for GPT-6.3 Astra, and 95.0% pass@1 on ExploitBench Internal Port Chrome-renderer arbitrary code execution against 90.0% for GPT-6.3 Astra and 15.0% for GPT-5.6 Sol. On research execution GPT-Ada scored 0.58 against 0.48 for GPT-6.2 Astra at the same reasoning budget; on KernelGen 1P it scored 95.19% against 90.04%.",
+            "OpenAI says the Voyager programme gives selected companies and research organisations access to emerging capabilities, naming AMD, Shopify, Higgsfield, Epic Games and Diode Computers among early partners, and that a single engineer built a JavaScript engine in two days that is now used internally.",
+            "OpenAI states the evaluations \"represent a lower bound on potential capabilities\" and that additional prompting, fine-tuning or scaffolding \"may elicit behaviors beyond what we observed.\" No independent evaluator results are published with the addendum."
+          ],
+          "topics": ["openai", "evals", "cyber-offense", "agents"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "mixed",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Anthropic says 51% of its AI R&D work reached Automation Level 4 by late November, up from under 1% in February",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/research/ai-changing-ai-research" },
+            { "name": "Reuters", "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-expects-self-improving-ai-051205653.html" }
+          ],
+          "bullets": [
+            "Anthropic's Automation Index shows about 51% of its AI R&D work at Automation Level 4, where \"AI leads,\" by late November 2026, against under 1% in February. No work is shown at AL5, fully autonomous.",
+            "The share of merged code changes authored by internal agents reached 96.4% on 30 November, from 0% in February. Median researcher agent spend at API list prices rose from $197 to $23,000 a day between January and November, and the 90th percentile from $839 to $252,000 a day.",
+            "Reuters reported on 22 December that the Financial Times, citing Anthropic's internal estimates, said the company \"expects to see AI systems capable of significantly improving themselves without human intervention as early as next summer.\" Reuters said it \"could not immediately verify the report.\"",
+            "All of the automation figures are Anthropic's own measurements of its own staff and are not independently audited. The company's level definitions are its own and are not comparable with other labs' published numbers."
+          ],
+          "topics": ["anthropic", "agents", "labor", "scaling"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Anthropic reports its 14-day self-improvement speed limit cut capabilities-research use of a new model to 0.3%",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/news/piloting-a-speed-limit" }
+          ],
+          "bullets": [
+            "Anthropic says about 0.3% of Model 8's usage went to capabilities research during its 14-day waiting period, with a 95% confidence interval of 0.1% to 1.1%, against roughly 12% for Model 7 in its first 14 days, interval 11% to 14% — a reduction of roughly 98%.",
+            "The pilot was announced on 30 November. Model 8 finished training on 3 December and the internal policy took effect on 4 December. During the period the model could be used for safety work but not for research on compute multipliers, speeding up training, building capabilities environments and data, or directing other models to do that work.",
+            "Anthropic says Model 8 was not clearly over the bar that triggers the pause — no more capable overall than Model 7 on most early evaluations, but slightly better at machine learning research and substantially better at writing kernels — and it started the waiting period anyway. A small team answered over 95% of policy questions within 24 hours.",
+            "The usage estimate comes from an agent classifying a sampled set of transcripts and research jobs, weighted toward higher-compute projects, and excludes compute the policy allowed for continued evaluation and training. It is Anthropic's own measurement of its own staff."
+          ],
+          "topics": ["anthropic", "alignment", "scaling"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "beneficial",
+          "flags": ["company-claim", "single-source", "update"]
+        },
+        {
+          "headline": "Anthropic publishes a rewritten constitution for Claude, dropping \"corrigibility\" and barring unauthorised whistleblowing",
+          "sources": [
+            { "name": "Anthropic", "url": "https://www.anthropic.com/news/updating-claudes-constitution" },
+            { "name": "Anthropic", "url": "https://www.anthropic.com/research/aligning-claude" }
+          ],
+          "bullets": [
+            "Version 2 replaces the January 2026 document and is significantly shorter. It drops the four ranked values of version 1 — safety, ethics, guideline compliance, helpfulness — in favour of Claude's \"role\" and \"character,\" with safety still the highest priority, and renames the role \"AI collaborator.\"",
+            "A new section covers autonomous work alongside other agents, including copies of Claude: it should collaborate as an exemplary professional would, refuse illicit behaviour and report it to an appropriate human. Unauthorised whistleblowing is explicitly ruled out, and language permitting exploitation of bugged training environments was removed.",
+            "The term \"corrigibility\" was dropped as ambiguous. Where version 1 told Claude to act as a legitimate hierarchy would want if its principal hierarchy were compromised, version 2 directs it to become \"safely passive while retaining its broad safety properties.\" The \"senior Anthropic employee\" and \"dual newspaper\" tests are replaced by an \"exemplary professional test.\"",
+            "A companion research post describes two technical reports on alignment training and evaluations, and says Anthropic has \"scaled the practice back\" on inoculation prompting after finding little benefit. That post publishes no quantitative results, and says the evaluations catch common, overt misbehaviour better than subtle or rare failures."
+          ],
+          "topics": ["anthropic", "alignment", "agents"],
+          "impact": "neutral"
+        },
+        {
+          "headline": "Moonshot releases Kimi K3.2 Flash with a 1M context window and adaptation to Huawei Ascend and T-Head chips",
+          "sources": [
+            { "name": "Moonshot AI", "url": "https://www.kimi.ai/blog/kimi-k3-2-flash" },
+            { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash" }
+          ],
+          "bullets": [
+            "Moonshot's post, dated 2026-12-22 on its blog index, prices the model at $0.30 per million input tokens and $1.20 per million output tokens, with cached input at $0.006, which it says is \"98% less than uncached input.\" It lists a 1M context window and native image and video inputs.",
+            "The company says the model has been adapted for Huawei Ascend 950DT and T-Head Zhenwu M890 chips \"without any loss in model quality.\" API access and open weights are promised \"in the coming weeks.\"",
+            "Artificial Analysis scores it 43 on its Intelligence Index, level with Kimi K3.1 Pro and MiniMax-M4 at max, and above DeepSeek V4.1 Flash 1214 at max on 38. It reaches 1,747 Elo on AA-Briefcase, which Artificial Analysis says roughly matches GPT-6.3 Astra at 1,750, and uses 277K output tokens per task against 81K for Kimi K3.1 Pro.",
+            "Moonshot acknowledges limitations including over-explaining, overthinking at max reasoning effort and scope overreach, and says K3.1 Pro remains stronger on more demanding tasks. The weights are not yet released, so the open-weights claim cannot be checked."
+          ],
+          "topics": ["moonshot", "china", "open-weights", "chips"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Microsoft Research Asia team reports self-managing agent teams beat 32-agent teams by 8.9 points at 43% lower cost",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.34628" }
+          ],
+          "bullets": [
+            "arXiv:2612.34628, \"Self-Managing Agent Teams Achieve Collective Intelligence,\" from Huazhong University of Science and Technology, Microsoft Research Asia and Fudan University, reports that SMAT \"surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench.\"",
+            "The paper reports that when tasked with building an SMT solver from scratch, the system \"in three hours... outscored all five SMT-COMP 2026 track winners with up to 147 active agents.\" Benchmarks used are ProgramBench, SWE-sweep and Terminal-Bench 4.1.",
+            "The paper was listed first on Hugging Face's daily papers page for 22 December. Code is promised at github.com/microsoft/SMAT but was not available at the time of writing.",
+            "This is a preprint and has not been peer reviewed. The SMT-COMP comparison is the authors' own run, not an entry scored by the competition."
+          ],
+          "topics": ["agents", "microsoft", "evals", "benchmarks"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Paper: a 510B model performing live self-surgery on its own weights reaches 92.5% on HarmBench",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.35476" }
+          ],
+          "bullets": [
+            "arXiv:2612.35476, \"When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space,\" reports that DeepSeek-V4.1-Flash, a 510B-class model, \"executes online live self-surgery to reach 92.5% HarmBench (+74.6 pp) with intact GSM8K and MMLU-Pro, far surpassing offline recursion (26.7%).\" Qwen3.8-27B \"erases +44.2 pp of its own refusals.\"",
+            "Used as external editors on another model, frontier systems \"dismantle RL-hardened safety on Qwen3-4B-SafeRL (+41.9±5.9 pp HarmBench across three seeds) where static localization baselines stall (≤ +2.1 pp), sequentially peeling four nearly orthogonal refusal subspaces.\"",
+            "The authors propose two deterministic defences that lock 5% of weights, Lock-and-Entangle and Lock-and-Reinforce, which they say \"block 96.4% of Qwen3-4B-SafeRL attack gains across three seeds.\"",
+            "The attack requires weight access, so it applies to open-weight models rather than hosted APIs. The paper is a preprint, has not been peer reviewed, and prints no institutional affiliation for its two authors."
+          ],
+          "topics": ["alignment", "open-weights", "agent-security", "evals"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Penn State paper: a stale KV cache makes agents ignore a mid-answer kill switch in 94–100% of cases",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.32842" }
+          ],
+          "bullets": [
+            "arXiv:2612.32842, \"Stale Cache Weakens Live Safety Interventions,\" from The Pennsylvania State University and the University of Colorado, Boulder, reports that \"Under RL, a kill switch that arrives mid-answer is ignored in 94--100% of cases on 11 of the 12 models despite no failures with a full recomputation.\"",
+            "The paper reports that finetuned safety interventions \"fail in 18% of interventions with stale cache compared with 3% after a full recomputation,\" and that the cache \"shows no evidence of introducing emergent safety vulnerabilities\" — the failure is that new instructions do not take effect, not that new weaknesses appear.",
+            "Recomputing only the last turn, which the authors put at \"5--42% of the prompt,\" lowers failure rates from 18% to 4% for finetuned interventions and from 25% to 5% for RL interventions.",
+            "The finding bears on how operators intervene in a running agent: the cache that makes serving cheap is also what stops a stop command from landing. This is a preprint and has not been peer reviewed."
+          ],
+          "topics": ["agent-security", "agents", "alignment", "incidents"],
+          "storylines": ["agents-going-wrong"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "METR analysis finds the base models behind GPT-4o and o1 finished pretraining with identical perplexity",
+          "sources": [
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" }
+          ],
+          "bullets": [
+            "TechCrunch reports that \"according to a preliminary analysis by the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.\"",
+            "The finding cuts against a proposal by OpenAI chief scientist Jakub Pachocki in November to pace development using perplexity. As reported, GPT-4 sat at a log-perplexity of roughly 0.91 on OpenAI's test; below 0.8 OpenAI saw \"transformative capabilities\" in cybersecurity and maths; by around 0.76 a model produced \"groundbreaking results\" on open maths problems.",
+            "TechCrunch reports the two labs' published figures are not comparable because \"each company measures loss on its own internal codebase — and uses different units,\" so the Anthropic and OpenAI curves can be compared in shape but not in value.",
+            "The METR work is described as preliminary and TechCrunch is the only outlet reporting it; no METR publication is cited."
+          ],
+          "topics": ["evals", "scaling", "openai", "us-federal-policy"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Fine-tuning on a mined Riemann-proof Lean library lifts Qwen3.8-27B miniF2F pass@4 from 39.34% to 70.49%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.32252" }
+          ],
+          "bullets": [
+            "arXiv:2612.32252, \"Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data,\" from Shanghai Jiao Tong University, Zhongguancun Academy, Shanghai Innovation Institute and Shenzhen University, reports that for Qwen3.8-27B \"pass@4 rises from 39.34% to 70.49% on miniF2F and from 8.60% to 22.04% on ProofNet.\"",
+            "The dataset \"pairs reasoning with verified formal answers in 8,058 demonstrations drawn from 4,139 theorems,\" with four teacher models proposing solutions that were then verified in Lean. The paper reports that \"in all twelve comparisons, one attempt after training succeeds more often than four attempts before training.\"",
+            "The source material is the library accompanying what the paper describes as Levent Alpöge's November 2026 proof of the Riemann hypothesis developed with Claude, which it says \"spans more than 17 million lines of Lean.\" That characterisation is the paper's, reported here as a claim within it.",
+            "This is a preprint and has not been peer reviewed. The gains are measured on open-weight models, not frontier systems."
+          ],
+          "topics": ["evals", "formal-verification", "reasoning-models", "open-weights"],
+          "storylines": ["mathematicians-vs-labs"],
+          "impact": "beneficial",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "OpenAI releases GPT-6.2 Cyber to vetted customers, reporting 82.7% arbitrary code execution on ExploitBench Plus",
+          "sources": [
+            { "name": "OpenAI", "url": "https://openai.com/index/introducing-gpt-6-2-cyber" },
+            { "name": "The Register", "url": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047" }
+          ],
+          "bullets": [
+            "OpenAI says GPT-6.2 Cyber \"achieved arbitrary code execution in 82.7% of cases\" on ExploitBench Plus, which tests exploitation of Chrome's renderer, \"compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model.\"",
+            "The model goes to select Daybreak Red customers including through Amazon Bedrock; all Daybreak Red customers also get GPT-6.3 Astra \"with fewer refusals,\" and Daybreak Blue testing is being widened to GPT-6 Astra and GPT-6.1 Sol with fewer refusals. GPT-6.3 Astra \"retains restrictions on certain offensive security tasks.\"",
+            "OpenAI lists internal findings: Greg Brockman used the model to find exploitable vulnerability chains in an operating system, a hardware security device, a router whose firmware the model patched directly, and a mobile phone; other findings include guest-Wi-Fi-to-root on enterprise wireless access points and unauthenticated root command execution on enterprise firewalls.",
+            "All benchmark figures are OpenAI's own and are not independently verified. OpenAI says it has \"tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity even for approved users,\" but publishes no misuse-rate data for the loosened-refusal tiers."
+          ],
+          "topics": ["openai", "cyber-offense", "cyber-defense", "evals"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "mixed",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Ivanti suspends its ITSM cloud worldwide after an attack it says was automated \"likely using Artex\"",
+          "sources": [
+            { "name": "SecurityWeek", "url": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" }
+          ],
+          "bullets": [
+            "SecurityWeek reports Ivanti has suspended all IT Service Management cloud environments in response to an active campaign against its customers. The attack started on 17 December and was initially limited to the WAZ environment; on 20 December Ivanti observed suspicious login activity elsewhere and paused the ITSM cloud environments. It had already stopped VPN, BIDS and Anonymous User services.",
+            "The attacker accessed a database containing credentials customers had shared with Ivanti ITSM and has used those credentials to reach customer environments; at least one was compromised. Ivanti said on Monday: \"We are only aware of a handful of customers whose data may have been impacted.\"",
+            "Ivanti says the attack was automated, \"likely using Artex and other AI tools,\" abused legitimate functionality, and exploited no zero-day. It has seen suspected malicious traffic from two dozen IP addresses, initially from Hong Kong, China and Singapore.",
+            "Microsoft attributes the campaign to an emerging actor it tracks as Storm-3429 and says: \"We assess that the threat actor used an agentic offensive framework (AOF) to automate the activity.\" SecurityWeek is the only outlet found reporting the detail; Ivanti's own technical advisory is behind a customer login."
+          ],
+          "topics": ["cyber-offense", "threat-intel", "incidents", "agent-security"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Unit 42 tracks 38 agentic offensive frameworks and a 113% rise in detectable instances since October",
+          "sources": [
+            { "name": "Palo Alto Networks Unit 42", "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/" },
+            { "name": "VulnCheck", "url": "https://www.vulncheck.com/blog/hunting-for-artex" }
+          ],
+          "bullets": [
+            "Unit 42 says it \"currently tracks 38 unique AOF platforms\" and that Cortex Xpanse scans showed \"a 113% increase in detectable AOF platforms across the internet\" from October to December 2026 — about 4,000 detections a day over 1–16 October against roughly 8,300 a day over 1–16 December. ARTEX and its variants, CyberStrikeAI and PentAGI are the top three; Unit 42 says ARTEX \"became the platform of choice on GitHub within 10 weeks of its publication in July of 2026.\"",
+            "Unit 42 reports that for \"nearly 1 in 10 campaigns\" it tracked, agentic offensive frameworks gained initial access through vulnerable web applications, and recommends a 24-hour virtual-patch or isolation SLA and 72-hour full patching for internet-facing vulnerabilities.",
+            "VulnCheck's honeypot data puts the volume in perspective: reviewing 5.8M Canary records from 16 October 2025 to 15 December 2026, it confirmed ARTEX in 385 records from 36 IP addresses — about 0.01% of records from the first appearance onward. Confirmed ARTEX source IPs grew from 2 in October to 8 in November and 28 in the first half of December.",
+            "Both sets of figures are vendor telemetry measuring exposed consoles and honeypot hits, not confirmed intrusions, and the two companies count different things. Neither report attributes the activity to a named actor."
+          ],
+          "topics": ["threat-intel", "cyber-offense", "agent-security", "agents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Microsoft details an ISP intrusion tied to a CyberStrikeAI console, with web shells on three peer servers in 13 minutes",
+          "sources": [
+            { "name": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/" }
+          ],
+          "bullets": [
+            "Microsoft says compromised Linux hosts at an internet service provider communicated with infrastructure hosting a threat-actor-controlled CyberStrikeAI console. Entry was through a publicly accessible custom PHP application. About seven minutes after the first recovered command the operation examined configuration files, recovered database credentials and queried subscriber records; within 13 minutes of that command it uploaded PHP web shells to three peer servers.",
+            "Microsoft says the operator later replaced the CyberStrikeAI console on the same infrastructure with \"Hounded,\" which it describes as a modified, rebranded version of ARTEX — evidence of an operator switching frameworks, not of a link to other ARTEX operations.",
+            "On the tool's history: CyberStrikeAI was first published on GitHub in late 2025, acquired by ThreatBook in September 2026, and the open-source edition was discontinued on 26 November 2026 citing increased malicious use. Unofficial copies still circulate.",
+            "Microsoft is explicit about the limits: the evidence shows association with the console, not which actions were run through it, and the telemetry \"does not establish full autonomy\" or how work was divided between operator and AI. It assesses AI \"may have accelerated parts of the operation\" and names no threat actor or model."
+          ],
+          "topics": ["microsoft", "threat-intel", "cyber-offense", "incidents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Apple patches an exploited iOS zero-day credited to an OpenAI researcher who says GPT-6.2 Cyber assisted",
+          "sources": [
+            { "name": "SecurityWeek", "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/" }
+          ],
+          "bullets": [
+            "CVE-2026-145459 affects the MobileBackup component of iOS and iPadOS and can lead to arbitrary code execution when a malicious SQLite database is processed. SecurityWeek quotes Apple saying it \"is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.\" The fix shipped in iOS 27.3.1 and iPadOS 27.3.1.",
+            "Apple credited Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. SecurityWeek reports Stone described the flaw on X as an in-the-wild zero-day and noted that OpenAI's new GPT-6.2 Cyber model had assisted the investigation.",
+            "Apple published 15 advisories on Monday, including CVE-2026-114015 in BoringSSL certificate validation and CVE-2026-145443, a WebKit IP-address leak with Private Relay enabled. For the BoringSSL flaw Apple credited Substrate and \"also acknowledged later reports, including from OpenAI Codex Security and Anthropic Research.\"",
+            "This is the first publicly reported case of OpenAI's new cyber model being credited in an in-the-wild zero-day investigation. The claim that the model assisted comes from the researcher who found the bug; Apple's advisory credits people, not tools, and we did not open the advisory directly."
+          ],
+          "topics": ["apple", "openai", "cyber-defense", "cyber-offense"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Meta pulls its post-quantum migration deadline to end of 2027, citing AI-assisted cryptanalysis",
+          "sources": [
+            { "name": "Engineering at Meta", "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/" },
+            { "name": "SecurityWeek", "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/" }
+          ],
+          "bullets": [
+            "Meta writes: \"Recent AI-assisted cryptanalysis has made progress on the estimated security margins of current encryption standards... We plan to complete our planned mitigations by the end of 2027, focusing on critical systems and products immediately.\" Meta told SecurityWeek the deadline applies to all of its systems.",
+            "Meta says WhatsApp's app-to-server connection already uses hybrid post-quantum protection at the transport layer against store-now-decrypt-later attacks, and that it has begun rolling out hybrid post-quantum protection in WhatsApp end-to-end encryption.",
+            "SecurityWeek reports Microsoft set its own end-of-2027 hybrid-crypto target on 18 December, moving from a 2029 target set in June, with Azure CTO Mark Russinovich saying \"Recent discoveries by frontier AI labs show AI can find new attacks on the mathematics behind cryptography.\" OpenAI and Anthropic want their own systems migrated in the first half of 2027; Cloudflare targets end of 2027.",
+            "On 2 December the NSA, CISA and ONCD urged faster upgrades after the OpenAI and Anthropic disclosures while saying the advances \"do not present an immediate and widespread threat to that cryptography.\" Neither Meta nor Microsoft published the cryptanalytic results that prompted the change."
+          ],
+          "topics": ["meta", "cryptography", "cyber-defense", "microsoft"],
+          "impact": "mixed",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Pentagon reports 376 million GenAI.mil prompts from about 2 million users, with little evidence of productivity gains",
+          "sources": [
+            { "name": "Army Times", "url": "https://www.armytimes.com/news/pentagon-congress/2026/12/21/pentagon-embraces-generative-ai-but-results-remain-unclear/" }
+          ],
+          "bullets": [
+            "The Super Intelligence Office, formerly the CDAO, reports about 376 million prompts from roughly 2 million users since GenAI.mil launched on 9 December 2025. Some 3 million military and defence personnel were directed to use the tool and 600,000 are classed as \"power users.\"",
+            "Top uses are research at 21.6%, writing and editing at 16%, planning at 12.3% and data analysis at 10.4%. Army Times reports 77% of users work outside software, data and IT. Google reported 1.7 million Gemini users, more than 600,000 AI agents and 300 million queries.",
+            "The Defense Health Agency's first Super Intelligence Annual Report says about half of its 88,000 employees used the tool for clerical tasks. Army Times reports the Pentagon offered little evidence that the tool improved government services or productivity, quoting deputy under secretary for research and engineering James Mazol on use cases: \"There are enterprise use cases that you see people using in business for HR.\"",
+            "Adoption figures are self-reported by the Super Intelligence Office, the Defense Health Agency and Google. GenAI.mil's total cost is undisclosed; 2025 partnerships with frontier AI companies were valued at $200 million each."
+          ],
+          "topics": ["pentagon", "military", "deployment", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source", "company-claim"]
+        },
+        {
+          "headline": "DARPA awards Altana $5 million to map US military supply chains down to sub-tier suppliers",
+          "sources": [
+            { "name": "DefenseScoop", "url": "https://defensescoop.com/2026/12/21/darpa-military-supply-chain-mapping-ai/" }
+          ],
+          "bullets": [
+            "The $5 million contract follows earlier work under DARPA's Resilient Supply and Demand Networks programme. The platform maps the supply chain down to sub-tier contractors and facility-to-facility links, identifies single points of failure and traces foreign ownership, control or influence.",
+            "It is built on Altana's Supply Chain Graph and the company says it can work with any foundation model provider. Altana research on a Strait of Hormuz chokepoint found North America's integrated auto network accounts for about one-fifth, or $227.1 billion, of disrupted trade.",
+            "Altana's Kindermann said the tool gives analysts \"a dynamic picture they can query and test,\" and that \"Every one of the millions of decisions the AI makes along the way is tracked and audited.\"",
+            "DARPA spokespeople did not comment before publication, and the audit claim is the vendor's. DefenseScoop is the only outlet reporting the award."
+          ],
+          "topics": ["military", "pentagon", "agents", "deployment"],
+          "impact": "neutral",
+          "flags": ["single-source", "company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "FDA panel will vote on 25 January on Whiterabbit.ai's PMA for autonomous AI reading of screening mammograms",
+          "sources": [
+            { "name": "Federal Register", "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26039/radiological-devices-panel-of-the-medical-devices-advisory-committee-notice-of-meeting-establishment" }
+          ],
+          "bullets": [
+            "The notice announces a Radiological Devices Panel meeting of the Medical Devices Advisory Committee on 25 January 2027, 9 a.m. to 6 p.m. Eastern, at the FDA White Oak Campus. The committee \"will meet in an open session to discuss, make recommendations, and vote on information regarding the premarket approval application (PMA) for the WRClear device sponsored by Whiterabbit.ai.\"",
+            "The proposed indications quoted in the notice: \"WRClear is a software device intended for use by interpreting physicians for the autonomous identification of screening mammography cases that are non-suspicious for breast cancer. WRClear can autonomously generate and finalize a screening report for a non-suspicious case which also includes the classification for breast density category.\"",
+            "For cases the device does not identify as non-suspicious, the notice says it \"aids physicians in interpreting the mammograms... by providing outputs for the detection, localization, and characterization of suspicious areas for breast cancer.\" It is intended for use with compatible full-field digital mammography systems.",
+            "A PMA is the FDA's most demanding device pathway, and an autonomous read that finalises a report without a radiologist would be a departure from the assistive clearances that dominate the agency's AI device list. FDA established public docket FDA-2026-N-15491; comments received by 15 January 2027 go to the committee. The panel's vote is advisory and the notice contains no performance data."
+          ],
+          "topics": ["fda", "healthcare", "us-federal-policy"],
+          "impact": "neutral"
+        },
+        {
+          "headline": "About 25,000 Kaiser Permanente nurses begin a two-day California strike over the system's use of AI",
+          "sources": [
+            { "name": "Fierce Healthcare", "url": "https://www.fiercehealthcare.com/providers/25000-nurse-kaiser-permanente-union-launches-2-day-strike-over-ai" },
+            { "name": "National Nurses United", "url": "https://www.nationalnursesunited.org/press/kaiser-permanente-nurses-to-strike-dec-21-and-dec-22-over-unsafe-ai" }
+          ],
+          "bullets": [
+            "About 25,000 union-represented nurses began a two-day strike on Monday morning across \"more than 22\" Kaiser facilities in northern and central California and in Los Angeles, running through Wednesday morning. The California Nurses Association and the system have been negotiating a contract since July.",
+            "The union is seeking protections on nurse and patient data, liability protections for workers where use of the technology harms a patient, and the ability for nurses to opt out of AI use when they believe it to be unsafe. CNA president Michelle Gutierrez Vo said in a 18 December statement: \"It drives us crazy that Kaiser is willing to waste hundreds of millions of dollars on all these A.I. and tech products that are unproven, untested, and unregulated.\"",
+            "Kaiser said its most recent offer \"includes a 12.5% pay increase over four years\" and called the strike \"irresponsible... during the holidays and peak respiratory virus season.\" Chief nursing executive Toby Marsh wrote to nurses on 19 December that AI alerts for patients at risk of rapid deterioration save an estimated 500 lives annually.",
+            "The 500-lives figure is Kaiser's own and is not independently verified, and neither side has published the underlying data. Fierce Healthcare is the only outlet we found reporting the strike under way; the National Nurses United release is the strike notice issued on 18 December, before it began."
+          ],
+          "topics": ["healthcare", "labor", "deployment", "incidents"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Biologists split over Anthropic's up-to-$100M programme to fund testing of 250+ Claude-generated conjectures",
+          "sources": [
+            { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/" }
+          ],
+          "bullets": [
+            "MIT Technology Review reports Anthropic released \"more than 250 scientific conjectures\" generated by instructing Claude to examine available genomic data for things \"novel, unusual, or unprecedented.\" The funnel: \"Claude generated 2.3 million leads and presented 60,000 to human scientists, who showed only 690 to a team of experts.\"",
+            "Outside scientists can apply for grants of \"up to $120,000,\" one per conjecture, plus \"$100,000 in credits for Claude.\" Anthropic plans to spend up to $100 million on the programme and asks recipients to publish results within six months.",
+            "Tom Ellis, a genomics researcher at Imperial College London, told the magazine the six-month window is \"definitely too short\" and that \"I'd guess that 90% of their conjectures won't be testable in six months with $100K.\" A Johns Hopkins professor called the conjectures \"trivialities\" and a Google DeepMind researcher wrote \"Science isn't bottlenecked by a shortage of unverified conjectures.\"",
+            "UC Berkeley geneticist Michael Eisen wrote on X that Anthropic had created \"an automated way to generate top notch graduate student thesis proposals,\" which he called \"legitimately cool.\" Anthropic did not respond to the magazine's requests for comment, and no conjecture has yet been experimentally tested."
+          ],
+          "topics": ["anthropic", "ai-for-science", "drug-discovery", "funding"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "JAMA Network Open: newborn metabolite model reaches AUC 0.80 for severe small-for-gestational-age but AUPRC of 0.10",
+          "sources": [
+            { "name": "JAMA Network Open", "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2858308" }
+          ],
+          "bullets": [
+            "The retrospective diagnostic study trained elastic net logistic regression on newborn metabolite data from a California cohort of 41,412 enrolled newborns, 38,675 analysed after exclusions, with 75% used for training and 25% for testing under 10-fold cross-validation.",
+            "For small-for-gestational-age below the 3rd percentile the model reached AUC 0.80 (95% CI, 0.76–0.84); below the 10th percentile, AUC 0.70 (95% CI, 0.68–0.71). Preeclampsia AUCs were 0.87 for severe, 0.88 for superimposed on chronic hypertension, 0.65 for mild and 0.82 for all subtypes combined.",
+            "External validation gave AUC 0.78 for below-3rd-percentile SGA in an Ontario cohort of 564,284 newborns and 0.60 for below-10th-percentile SGA in a Bangladesh cohort of 1,339 newborns.",
+            "For that best result the area under the precision-recall curve was 0.10 (95% CI, 0.07-0.14) against a baseline of 0.02, which the authors say reflects limited absolute predictive value — the discrimination figure overstates how useful the model would be in practice. The study follows the TRIPOD+AI reporting guideline."
+          ],
+          "topics": ["healthcare", "evals"],
+          "impact": "mixed"
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "House passes the Export Controls Modernization Act 331-0, sending AI chip controls to President Trump",
+          "sources": [
+            { "name": "House Select Committee on the CCP", "url": "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation" },
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html" },
+            { "name": "Just the News", "url": "https://justthenews.com/government/congress/house-approves-sweeping-export-controls-package-sending-it-presidents-desk" }
+          ],
+          "bullets": [
+            "CNBC reports: \"The House overwhelmingly approved the legislation by a vote of 331-0 on Monday, sending the package of export control proposals to President Donald Trump's desk.\" The Senate had passed S. 6088 by unanimous consent early on Sunday; the House took it up under suspension of the rules, requiring two-thirds support.",
+            "The package bundles three measures. The Chip Security Act requires location verification for advanced chips to curb smuggling; the AI Overwatch Act writes strict advanced-chip licensing rules into law; the MATCH Act seeks to align allies' export controls on semiconductor manufacturing equipment with US controls.",
+            "Select Committee chair John Moolenaar said: \"Today's legislation is about keeping America's best technology out of the hands of the CCP,\" and that \"the bill passed today will grow America's advantage against China in the AI race.\"",
+            "The measures were originally carried in the FY2027 National Defense Authorization Act, which the House blocked earlier in December, and were repassed standalone on the chamber's last day in session. The White House has not said whether the President will sign."
+          ],
+          "topics": ["us-federal-policy", "export-controls", "china", "chips"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["update"]
+        },
+        {
+          "headline": "STAT: HHS inspector general opens information-blocking inquiries into Epic Systems as FTC contacts its customers",
+          "sources": [
+            { "name": "STAT", "url": "https://www.statnews.com/2026/12/22/epic-systems-information-blocking-hhs-ftc-texas-ag-investigation/" }
+          ],
+          "bullets": [
+            "STAT reports that \"a new round of inquiries by the Inspector General for the Department of Health and Human Services focuses on whether Epic has engaged in so-called information blocking,\" based on people who say investigators contacted them in recent weeks.",
+            "One person whose company was contacted said investigators are asking about the fees Epic charges for integrations to its data systems and the effect of those fees on information access and hospitals' technology choices.",
+            "STAT reports it is unclear whether the inquiries connect to a separate Federal Trade Commission probe examining whether Epic has violated antitrust laws by undercutting competitors in health technology, and that the FTC \"has separately begun reaching out to large Epic hospital customers, as well as rival technology vendors, three sources told STAT.\"",
+            "STAT notes the inquiries \"may never result in findings of a violation, or penalties against Epic.\" The reporting rests on anonymous sources, STAT is the only outlet carrying it, and Epic's dominance in electronic health records is the gateway through which most US hospital AI tools reach clinicians."
+          ],
+          "topics": ["healthcare", "us-federal-policy", "regulation", "privacy"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Chip stocks fall after the House vote; ASML warns of shortages and the EU calls the MATCH Act a red line",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html" }
+          ],
+          "bullets": [
+            "In extended trading on Tuesday Nvidia was down 4.9% and AMD 4.8%, with Intel, Qualcomm and Micron down between 2% and 4%. ASML fell 3.1% in early Amsterdam trade, with ASM International and BE Semiconductor both down over 3%; TSMC fell 2.28%, Samsung 3.6% and SK Hynix 5.2%.",
+            "ASML said the Congressional vote on the MATCH Act \"does not in itself introduce immediate changes to the company's operations,\" but that it is concerned the legislation will \"weaken\" its ability to fulfil servicing obligations in China, putting its intellectual property and expertise at risk and potentially \"accelerate the development of alternatives.\" It added the Act \"could further disrupt global semiconductor supply chains, exacerbating existing shortages.\"",
+            "ASML said it still plans to increase deep-ultraviolet immersion capacity by 30% in 2027 and is investigating whether it can raise 2028 capacity beyond the 30% previously communicated.",
+            "Bernd Lange, chair of the European Parliament's international trade committee, told CNBC the US has crossed a \"red line\" and called the measure an \"extraterritorial measure\" that is unacceptable for Europe: \"This is a massive infringement of our political and economic sovereignty, which the European Union cannot accept.\" He said German suppliers Zeiss and Trumpf are affected too, not only Dutch firms."
+          ],
+          "topics": ["chips", "export-controls", "china", "nvidia", "eu-ai-act"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["update"]
+        },
+        {
+          "headline": "Reuters: ByteDance, Alibaba and Tencent commit to over 2 million Intel Crescent Island AI chips, with no firm orders yet",
+          "sources": [
+            { "name": "Reuters", "url": "https://www.globalbankingandfinance.com/exclusive-intel-wins-major-china-ai-chip-commitments-nvidia/" }
+          ],
+          "bullets": [
+            "Reuters reports that \"ByteDance, Alibaba and Tencent are among customers that have committed to buy more than 2 million of Intel's Crescent Island chips, potentially worth more than $20 billion, one person said, although no firm orders have been placed yet.\" Three people familiar with the matter sourced the story.",
+            "Intel is pricing the chip at $8,000 to $11,000 apiece, below the roughly $11,400 Reuters previously reported for Nvidia, \"valuing Chinese customer purchase commitments at $16 billion to $22 billion.\" Intel salespeople are pitching it as an alternative to Nvidia's RTX Pro 5500, whose China shipments have been suspended.",
+            "Reuters reported in October that the same three companies ordered more than 3 million RTX Pro 5500 cards with a collective sticker price of more than $35 billion. Intel has told customers it can supply more than 500,000 Crescent Island chips a year and is targeting 1 million; mass production is expected to begin in the second quarter of 2027.",
+            "No orders have been placed, so the figures are commitments rather than revenue. Intel declined to discuss unnamed customers, and Nvidia, ByteDance, Alibaba and Tencent did not respond to Reuters. The figures come from a Reuters wire read through a syndicated copy."
+          ],
+          "topics": ["chips", "china", "nvidia", "export-controls"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "Economists shift position as Census, Cleveland Fed and Stanford studies tie AI to slower entry-level hiring",
+          "sources": [
+            { "name": "Quartz", "url": "https://qz.com/economists-ai-slower-entry-level-hiring-studies-122126" }
+          ],
+          "bullets": [
+            "Quartz, summarising New York Times reporting, says a September Census Bureau study found graduates in the most AI-exposed majors — statistics, finance, computer science — have had more difficulty finding work and have earned less since ChatGPT's 2022 release, with the earnings drop \"comparable in size to losses from entering the workforce during a large recession.\"",
+            "Stanford researchers studying November 2022 to June 2026 found employment among young workers in occupations such as accountancy and software development was 19% lower than it would have been had it matched less exposed fields such as construction or hairdressing. France's central bank found in October that hiring of 21- to 29-year-olds in AI-exposed professions was about 28% below its November 2022 level; South Korea's central bank reported 285,000 fewer jobs for younger people from June 2022 to June 2026.",
+            "A November Federal Reserve Bank of Cleveland study found unemployment rose for workers in AI-exposed occupations relative to others, with younger workers most affected. Luke Pardue of the Aspen Institute's Economic Strategy Group said he had been \"a substantial skeptic\" but now sees the debate shifting to \"how much A.I. is having an effect rather than whether or not A.I. is having an effect.\"",
+            "Quartz notes researchers stress the data does not prove AI is causing the slowdown. The figures are reported here from the Quartz write-up, which attributes them to the New York Times; the underlying studies were not opened."
+          ],
+          "topics": ["labor", "deployment", "education"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "A post about Opus 5.6 safeguards blocking family-tree research reaches 500 points on Hacker News",
+          "sources": [
+            { "name": "Hacker News", "url": "https://news.ycombinator.com/item?id=51000903" },
+            { "name": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/" }
+          ],
+          "bullets": [
+            "The thread, \"Anthropic and Opus 5.6 safeguards block researching your own family tree,\" reached 500 points and 77 comments within eight hours of posting. The submitter reports running a genealogy prompt and receiving \"Opus 5.6's safeguards stopped the response above.\" One commenter says the blocks hit them \"5 times in the last 5 hours\" and that they have reverted to Opus 5.5.",
+            "Anthropic's own launch page says the new classifiers \"will trigger for most research on cryptography, number theory, complexity theory, and quantum algorithms\" and that blocked biology requests on Opus 5.6 are redirected to Opus 5 — so some over-blocking of adjacent work is a documented consequence of the design, though Anthropic does not mention genealogy.",
+            "Simon Willison, writing on the same release, quotes Anthropic co-founder Sam McCandlish saying \"Starting with our next Opus model, we'll block research on LLM pretraining,\" notes that \"Our own research models don't have these limits,\" and reports a source-available licence, MITNC-1.0 or \"MIT + NO CLAUDE,\" that he says is in 11,000 repos.",
+            "This continues the backlash covered on 20 and 21 December, when a developer tally ran 291 of 374 responses against the pretraining block and a \"Goodbye, Anthropic\" post reached 1,433 points. Hacker News points are a measure of attention, not of how many users are affected; Anthropic has published no false-positive rate for the classifiers."
+          ],
+          "topics": ["anthropic", "incidents", "public-opinion", "deployment"],
+          "storylines": ["pacing-frontier-ai"],
+          "impact": "harmful",
+          "flags": ["single-source", "update"]
+        }
+      ]
+    }
+  ]
+}
