@@ -136,6 +136,15 @@
         "The cost of the search was measured for the first time with disclosed budgets. Epoch AI published on 16 December that it spent \"about $4.5 million at API prices\" on 68 Erdős problems, giving two models 32 times the benchmark's default budget of $300 per problem. It reports: \"Returns to inference compute did not plateau. Each tenfold increase in budget solved about as many additional problems as the last.\" It also reports that \"Waiting 75 days for a better model beat the 32-fold inference scaling\", that a 32-agent swarm solved 25% of problems, and caveats that one model's \"results at 32 times the budget rest on only four to six solved problems\". Six problems with no previous published solution were solved and verified in Lean."
       ],
       "changed": "The 14 December snapshot had twelve further OpenAI manuscripts, an archive of formal statements with no proofs from the Anthropic-affiliated mathematician, an outside verification run reporting module and line counts, and a first report that outside mathematicians had found bugs. What is new is a claimed proof of Beal's conjecture and of Fermat's Last Theorem stated without qualification, a claimed rank result for Birch and Swinnerton-Dyer that OpenAI itself describes as leaving the leading coefficient undetermined, a second independent kernel run passing every check on the exports of that result while stating in terms that it does not establish what the theorems say, and a disclosed-budget inference-scaling experiment finding that returns had not plateaued."
+    },
+    {
+      "date": "2026-12-28",
+      "text": [
+        "As of 28 December the audits have a number. In a guest post on Anthropic's research blog dated 23 December, mathematician David Jordan reports that adversarial audits \"found 3,916 theorems and definitions with a critical or major error across the 11 libraries: 2,037 critical and 1,879 major\" — libraries from OpenAI, AxiomMath, DeepMind, Math, Inc., Meta and community projects, and Anthropic's own Lean proofs of the Riemann Hypothesis among them. Random spot checks conducted on 10 December found that \"about 1% of the 13,605 sampled theorems and definitions had a critical or major error, averaged over the libraries (from 0.2% to 1.6%)\". A critical error \"renders a certification completely meaningless\"; a major error \"renders a theorem and its formalization provably distinct\". Jordan names three failure modes in AI-written natural-language proofs and argues the danger is concentrated in definitions rather than proofs, because a Lean proof is machine-checked while a formalised statement can be quietly weakened. The post states the 3,916 findings \"were flagged as suspected discrepancies from the literature by our tools, and have not yet been confirmed by human inspection\".",
+        "A second audit went at a different body of work. Symbolic Software published a review on 23 December saying it went through all 222 cryptography and mathematics notes Anthropic released this month and listing the ten worst cases, reporting of one ML-DSA proof that \"The polynomial-oracle quantum reduction takes up to 2^165 field multiplications (2^167 for ML-DSA-87)\" against 2^112 for breaking MLWE at ML-DSA-44, and concluding the repository is what it previously called a \"Verification Facade\": \"thousands of lines of real, passing formal proofs that fail to establish the concrete security property the title advertises.\" Anthropic has not responded publicly and the review covers ten of the 222 notes.",
+        "The claims kept coming in the same days. OpenAI's math repository recorded an entry headed December 25, 2026 listing eight manuscripts and stating: \"For every abelian variety over a number field, we prove that the leading coefficient of its L-function at 1 is exactly the value predicted by Birch and Swinnerton-Dyer. The order of vanishing equals the Mordell-Weil rank.\" The same file notes that the 19 December entry \"leaves the leading coefficient undetermined in general\", and records a one-sentence correction to a generator count in the earlier finiteness paper. The Decoder wrote that \"Both proposed proofs still need to be independently reviewed and verified\". A preprint posted to arXiv on 24 December reports that a multi-agent system called Ramulus \"determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades\", proving \"in two different ways that the value is exactly 1.5934986...\" against best known bounds of 1.5932 from below and 1.5949 from above; the verification claim is the authors' own. No independent review of any of OpenAI's December manuscripts has been published."
+      ],
+      "changed": "The 21 December snapshot had a claimed proof of Beal's conjecture and Fermat's Last Theorem stated without qualification, a rank result for Birch and Swinnerton-Dyer that OpenAI itself described as leaving the leading coefficient undetermined, and a kernel run passing every check while stating it did not establish what the theorems say. What is new is a four-digit count of critical and major errors across eleven AI-generated Lean libraries, published by one lab about its rivals and itself and explicitly not yet confirmed by human inspection; a security firm's review concluding that a lab's cryptography proofs do not establish the property their titles advertise; the leading-coefficient gap now claimed closed in eight further manuscripts; and a four-decade-old constant reported settled by a multi-agent system with the authors as their own verifiers."
     }
   ],
   "figures": [
@@ -284,6 +293,20 @@
       "value": "about $4.5 million at API prices",
       "label": "Epoch AI's inference-scaling spend on 68 Erdős problems",
       "url": "https://epoch.ai/publications/inference-scaling-research-mathematics"
+    },
+    {
+      "date": "2026-12-23",
+      "value": "3,916",
+      "label": "theorems and definitions with a critical or major error flagged across 11 AI-generated Lean libraries, not yet confirmed by human inspection",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+    },
+    {
+      "date": "2026-12-23",
+      "value": "222",
+      "label": "cryptography and mathematics notes Anthropic released in December, of which Symbolic Software reviewed ten in detail",
+      "source": "Symbolic Software",
+      "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
     }
   ],
   "questions": [
@@ -338,6 +361,12 @@
       "date": "2026-12-21",
       "question": "Will anyone outside the labs establish that the formally checked Lean statements say what the named conjectures say?",
       "would_settle": "A referee report, a journal acceptance, or a signed statement by a named number theorist outside OpenAI and Anthropic that the Lean statements formalise the named conjectures."
+    },
+    {
+      "date": "2026-12-28",
+      "question": "Will anyone outside the labs confirm the 3,916 flagged errors, or establish that the Birch and Swinnerton-Dyer manuscripts prove what they claim?",
+      "would_settle": "A named mathematician or institution outside the labs publishing a check of a sample of the flagged theorems, or a referee report or journal acceptance on any of the eight manuscripts.",
+      "settled": null
     }
   ]
 }
