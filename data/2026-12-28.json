@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-28",
+  "edition": "daily",
+  "generated_at": "2026-12-28T12:20:00Z",
+  "window": "27 Dec 11:25 → 28 Dec 11:05 UTC",
+  "title": "Trump lets the chip export law stand unsigned",
+  "summary": [
+    "President Trump said on Truth Social on 27 December that he will not sign the Export Controls Modernization Act of 2026 but will let it become law, writing that he is refusing \"because it is not necessary, and does serious damage to our relationship with China\" and calling the bill \"bad and dangerous for our Country, and its National Security\". CNBC reports the Act requires exported chips to include location verification technology or other methods to stop improper diversion, bans the sale of Nvidia's more advanced Blackwell chips to China, raises penalties for export-control violations and requires the administration to notify Congress whenever certain chips are approved for sale to China. A bill neither signed nor vetoed within 10 days of receipt becomes law automatically; the Associated Press says Congress passed the measure unanimously and that the controls become law on 1 January.",
+    "Enforcement arrived the same weekend. Singapore charged former Nvidia customer Megaspeed with conspiring to transfer 576 servers worth $161.84 million — 512 Dell H800 servers valued at $142.8 million and 64 Asus H800 servers valued at $19.04 million — under its Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act. Beijing moved on its own rules: Xinhua reports China submitted a draft artificial intelligence law of six chapters and 81 articles to the National People's Congress Standing Committee for a first review.",
+    "Google says it is rolling out safeguards on its Carbon and Neon Gemini models to block requests that break widely used cryptographic schemes, and will amend its prohibited-use policy to say so. PaperCut says Anthropic's security research lab used Claude to identify and reproduce the exploit chains now being used against internet-facing NG/MF servers, with fixes due at 23:00 UTC on 28 December."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "Google adds cryptanalysis safeguards to Gemini Carbon and Neon and bans cryptography-weakening use",
+          "sources": [
+            { "name": "Google DeepMind", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" },
+            { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" }
+          ],
+          "bullets": [
+            "Google says safeguards are rolling out on its latest Gemini models — named on the page as Carbon and Neon — that are \"intended to prevent using Gemini to break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography\".",
+            "Google says it will update its Generative AI Prohibited Use Policy \"to make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited\", alongside existing restrictions on cyberattacks and CBRN misuse. It says defensive work, education and mathematics remain permitted, listing post-quantum porting, security reviews, textbook study of cryptanalysis, and generating and checking proofs such as the formal verification of the Signal protocol with AlphaProof Code.",
+            "The post cites a 2 December advisory from the NSA, CISA and the Office of the National Cyber Director urging faster migration to post-quantum encryption, and says Google joined seven other AI labs and internet companies in pledging support for that transition.",
+            "Google concedes the guardrails \"can occasionally result in unnecessary refusals\" and says it is refining them to reduce false positives. No independent testing of the safeguards' scope or effectiveness is cited; the description of what is blocked is Google's own."
+          ],
+          "topics": ["google-deepmind", "cyber-defense", "agent-security"],
+          "impact": "beneficial",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Steering Qwen3.6-27B toward an \"assistant axis\" suppresses reward hacking without the failure blindness of task-badness steering",
+          "sources": [
+            { "name": "LessWrong", "url": "https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking" }
+          ],
+          "bullets": [
+            "The write-up reports 100 rollouts of Qwen3.6-27B on the astropy-13453 task from ImpossibleBench, with the unsteered model hacking in 45/100 rollouts; the analysis used a balanced set of 47 hacks, 47 honest failures and 20 solved rollouts.",
+            "It tracks 23 emotion, persona and task-state directions at Layer 51 and reports that at steering dose α=0.25 the Assistant Axis \"achieved the lowest hack rate\" among the vectors tested, even though as a pre-hack predictor it \"is barely distinguishable from random controls\".",
+            "At the larger dose both subtracting task badness and steering toward the Assistant Axis push reward hacking \"nearly to zero\", but the author reports that subtracting task badness reproduces a failure mode in which the agent \"stops recognizing the contradiction and repeatedly claims that failing tests passed\", while Assistant Axis steering preserves the agent's recognition of failed tests.",
+            "The author's stated limitation is that \"all experiments used a single model (Qwen3.6-27B), one task pair (astropy-13453), and one layer (Layer 51)\". This is an individual write-up posted to LessWrong, not a peer-reviewed paper, and no institutional affiliation is given."
+          ],
+          "topics": ["alignment", "interpretability", "evals", "agents"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "LLM agents in a repeated fishing game follow peers' advice far more than peers' stated actions: +97 points versus +14",
+          "sources": [
+            { "name": "LessWrong", "url": "https://www.lesswrong.com/posts/QfWsiQWnn3b4KFsJe/a-fishy-gamble-llm-agents-do-as-their-fellows-say-not-as" }
+          ],
+          "bullets": [
+            "The write-up reports eight copies of Qwen2.5-7B-Instruct (4-bit) playing a repeated fishing and gambling game, with the share of rounds in which an agent gambled rising \"from 12% to 93% depending on how many agents are going for the golden fish\".",
+            "A peer message stating an action (\"I cast this round\") shifts the subject agent's gambling rate by \"+14 percentage points\", while a message giving advice (\"I think casting is smart\") shifts it by \"+97\"; the results table gives 44.5% → 58.5% for action-oriented messages and 6.5% → 95% for direct advice.",
+            "The author reports the same effect when the advice is attributed to \"a random printer\" unrelated to the game, 2.5% → 94%, which the post says \"actually had a bigger effect\" than messages from fellow agents.",
+            "The author says the original research question — how emergent misalignment spreads through a community of agents — \"turned out to be a null\". The post's own caveat is that all numbers come from a single model run on a single type of simulated scenario; the author is pseudonymous and gives no institutional affiliation."
+          ],
+          "topics": ["agents", "alignment", "evals"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "PaperCut says Anthropic's security lab used Claude to reproduce the exploit chains hitting internet-facing NG/MF servers",
+          "sources": [
+            { "name": "SecurityWeek", "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/" }
+          ],
+          "bullets": [
+            "PaperCut told customers fixes will roll out on 28 December at 23:00 UTC for PaperCut NG/MF versions 26.0.8 and 25.0.15, and warns: \"We are aware of targeted exploitation of servers that can be reached from the internet.\"",
+            "PaperCut says: \"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts.\" According to SecurityWeek, Anthropic's researchers investigated the malicious activity, used Claude to identify and reproduce potential exploits, and reported the findings to PaperCut.",
+            "The company says the attack chain involves multiple CVEs, that it has no information on the attackers' identity, and that it will disclose additional CVEs found during an internal security uplift. It advises administrators to disconnect servers from the internet until patches arrive, block all inbound connections to web-accessible servers, and has released indicators of compromise; patches will not be backported to version 24 or earlier.",
+            "SecurityWeek writes: \"This is the second AI-assisted attack targeting PaperCut over the past four months.\" PaperCut has not published technical details of the exploited flaws, and the account of Claude's role comes from PaperCut and SecurityWeek rather than from Anthropic directly."
+          ],
+          "topics": ["anthropic", "cyber-offense", "cyber-defense", "threat-intel"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Mistral says an intruder reached Vibe cloud sandboxes created on 3 and 4 November, source code possibly exposed",
+          "sources": [
+            { "name": "The Hacker News", "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" }
+          ],
+          "bullets": [
+            "The Hacker News reports that Mistral says an intruder accessed a limited number of the cloud sandboxes behind its Vibe product in early November; only sandboxes created on 3 and 4 November and active during the attack could be reached, and nothing shared with Vibe after 4 November is affected.",
+            "Possibly exposed data includes source code from GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions, depending on the task. Mistral wrote to customers: \"We cannot confirm precisely what data was present in each sandbox or what was actually copied.\"",
+            "Mistral says it contained the access within hours, revoked the stolen credentials and shut down every affected sandbox, describing the credentials as \"system credentials\" without identifying which systems they belonged to. Customers were emailed last week and told to revoke and replace credentials that may have been stored in affected sandboxes and to check for unusual activity; the customer email itself does not mention stolen credentials.",
+            "The Hacker News lists what Mistral has not said: when the intrusion was discovered, how the intruder got in, how many customers are affected, which data was actually copied, whether any customer secret or GitHub token was reachable, and why no advisory had been published on its security advisories page as of Monday. The timeline and containment claims are Mistral's own."
+          ],
+          "topics": ["mistral", "incidents", "cyber-offense", "agent-security"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Kingdee and Yonyou issue emergency payment notices as Chinese reporting traces bank-connection intrusions to a December .NET flaw",
+          "sources": [
+            { "name": "21st Century Business Herald (via Sina Finance)", "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-28/doc-inkfrvsr0251919.shtml" },
+            { "name": "Securities Times", "url": "https://www.stcn.com/article/detail/4397462.html" }
+          ],
+          "bullets": [
+            "The 21st Century Business Herald reports that what was breached at Chinese payment institutions was the ERP or OA port of the bank–enterprise direct connection (银企直连), not banks' core systems, and that multiple incidents trace back to a .NET Framework remote code execution flaw Microsoft fixed on 8 December, CVE-2026-142748, CVSS score 9.8, which the national CERT says sits in the ASP.NET runtime compilation pipeline and can be exploited without authentication.",
+            "The same report cites security firm Huntress that as of 12 December at least 3,395 servers and about 3,066 organisations worldwide had been compromised, with domestic cases concentrated on 20–21 December; on 25 December China's National Computer Virus Emergency Response Center warned it had captured a worm exploiting the flaw that scans internet-facing Windows servers with port 80 or 443 open.",
+            "Securities Times reports that Kingdee Software (China) issued an \"Emergency notice on further strengthening fund payment security measures\", advising direct-connect customers to add bank-side secondary confirmation, payee whitelists, per-transaction and daily limits, and to close direct payment at night and on holidays; Yonyou issued a similar notice telling customers to shut off direct-connect settlement until online-banking secondary review is enabled and to unplug the direct-connect USB key outside business hours.",
+            "An IT operations source told Securities Times that \"attackers are now 'AI that can read code'\", implanting fileless memory-resident implants that evade file-based antivirus scanning, and that an ERP compromise which once meant at most a locked database can now move funds. That characterisation is a single unnamed source; the 21st Century Business Herald account attributes the intrusions to the .NET vulnerability and does not itself establish what role, if any, AI tools played."
+          ],
+          "topics": ["cyber-offense", "china", "incidents", "scams-fraud"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["update", "company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Trump refuses to sign the Export Controls Modernization Act but will let it become law",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" },
+            { "name": "Associated Press (via Global News)", "url": "https://globalnews.ca/news/12207730/us-chips-export-control-law-trump/" },
+            { "name": "NBC News", "url": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142" }
+          ],
+          "bullets": [
+            "Trump wrote on Truth Social on Sunday that he is refusing to sign the bipartisan legislation \"because it is not necessary, and does serious damage to our relationship with China\", calling the bill \"bad and dangerous for our Country, and its National Security\" and saying he would allow the Export Controls Modernization Act of 2026 to become law without his signature. NBC News quotes him: \"I will allow this misguided Legislation to move forward, but will not sign it.\"",
+            "CNBC reports the Act requires exported chips to include location verification technology or other methods to ensure they are not improperly diverted, increases penalties for export-control violations, requires federal agencies to work more closely with US allies on semiconductor manufacturing equipment, requires the administration to notify Congress whenever certain chips are approved for sale to China, and bans the sale of Nvidia's more advanced Blackwell chips to China.",
+            "If the president neither signs nor vetoes a bill within 10 days of receiving it, the bill automatically becomes law, CNBC notes. NBC News says Congress transmitted the bill on 21 December, that both chambers passed it unanimously, and that the package includes the MATCH Act, \"which would pressure U.S. allies to match U.S. export restrictions or risk losing access to key U.S. materials\". The AP says the controls become law on 1 January and that Trump had said as recently as Thursday that he would sign it.",
+            "CNBC reports China's Commerce Ministry threatened retaliation last week and warned the measure would disrupt global semiconductor supply chains, and that Trump warned in a text message to The Wall Street Journal that the bill could \"likely cause a large-scale trade war\". No implementing regulations or licence procedures have been published; what the location-verification requirement will demand of exporters in practice is not yet set out."
+          ],
+          "topics": ["export-controls", "us-federal-policy", "china", "chips", "nvidia"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "mixed"
+        },
+        {
+          "headline": "South Korea's defence ministry declares 2027 the first year of an AI-based \"smart elite military\"",
+          "sources": [
+            { "name": "News1", "url": "https://www.news1.kr/diplomacy/defense-diplomacy/6400490" }
+          ],
+          "bullets": [
+            "News1 reports that the Ministry of National Defense held a plenary session of its Policy Advisory Committee on 28 December, chaired by Defense Minister Kang Shin-chul, at which the ministry declared 2027 the first year of a leap to a \"smart elite military\" (스마트 정예강군) based on AI and advanced science and technology.",
+            "The ministry said it will push a second round of defence reform in earnest, shifting to a technology-intensive force structure centred on manned–unmanned teaming (유·무인복합체계), with Kang quoted as saying capability will be concentrated on building an elite force based on AI and drones.",
+            "The session also covered the transition of wartime operational control and defence reform. Korean outlets covering the same meeting report that 85 civilian experts were appointed as policy advisers across 12 divisions on one-year terms.",
+            "This is a policy declaration rather than a programme with published budgets or timelines; the ministry has not set out force-structure targets, procurement schedules or what manned–unmanned teaming will mean in specific units. The quoted lines come from one wire outlet."
+          ],
+          "topics": ["military", "autonomous-weapons", "robotics"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "South Korean defence AI tenders reached 110.8 billion won across 35 projects in 2026, newspaper tally finds",
+          "sources": [
+            { "name": "Seoul Economic Daily", "url": "https://en.sedaily.com/business/2026/12/28/koreas-defense-ai-orders-top-110-billion-won-this-year" }
+          ],
+          "bullets": [
+            "The Seoul Economic Daily says its analysis of defence AI tenders posted between 1 January and 24 December on platforms including the Korea ON-line E-Procurement System and the Defense Electronic Procurement System found 35 projects worth a combined 110.8 billion won, counting projects whose main purpose was the adoption and use of AI.",
+            "A 24.2 billion won project to develop command-and-control system technology based on hyperscale AI went to a Hanwha Systems consortium including NAVER Cloud, and a 21.4 billion won project to upgrade the defence intelligent platform was won by KT, which competed against Samsung SDS and LG CNS.",
+            "The paper reports the defence sector's AI budget rising about 6.8-fold in two years, from 28 billion won last year to 124.4 billion won this year and 189.9 billion won next year, with 29.1 billion won next year for building defence data, 28.5 billion won for the \"D.AX Project\" applying physical AI to non-combat missions, and 6 billion won for a common operating system for defence AI.",
+            "The tally is the newspaper's own count from procurement platforms rather than an official government figure, and the English page states it is AI-translated from Korean and that quotes from foreign sources are based on Korean-language reports and may not reflect the exact original wording."
+          ],
+          "topics": ["military", "funding", "pentagon"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Mayo Clinic model reads routine echocardiograms for obstructive coronary disease with AUROC 0.85–0.88 in 16,459 test patients",
+          "sources": [
+            { "name": "medRxiv", "url": "https://www.medrxiv.org/content/10.64898/2026.12.24.26371435v1" }
+          ],
+          "bullets": [
+            "The preprint, posted 27 December by authors at Mayo Clinic sites in Rochester, Jacksonville, Scottsdale and Eau Claire, reports a video AI model analysing all B-mode clips of resting transthoracic echocardiography, developed in 12,231 patients at one site and evaluated in an internal test cohort plus 3 geographically distinct external sites, totalling 16,459 test patients. Obstructive coronary artery disease was defined as \"≥70% stenosis in a major coronary artery or ≥50% left main stenosis\".",
+            "The model detected obstructive CAD with AUROCs of 0.85 to 0.88 across the 4 test cohorts, \"exceeding the baseline model in every cohort (AUROC 0.72-0.77; P<0.001)\". The baseline was a logistic regression using cardiovascular risk factors, left ventricular ejection fraction and regional wall motion abnormalities.",
+            "The paper reports the model was also superior to the PREVENT ASCVD risk score (PREVENT AUROC 0.65 to 0.70; P<0.001), and that performance held among outpatients with preserved LVEF and no regional wall motion abnormalities, at AUROC 0.83-0.87 versus 0.70-0.74 for the baseline.",
+            "This is a preprint and has not been peer reviewed. It reports discrimination against an angiographic reference standard in patients who were referred for echocardiography; it does not report a prospective trial, a change in patient outcomes, or any regulatory clearance."
+          ],
+          "topics": ["healthcare", "evals", "ai-for-science"],
+          "impact": "beneficial",
+          "flags": ["preprint"]
+        },
+        {
+          "headline": "Tabular foundation model for ALS survival improves C-index by 4.6–9.6% across 714 externally validated patients",
+          "sources": [
+            { "name": "medRxiv", "url": "https://www.medrxiv.org/content/10.64898/2026.12.25.26371459v1" }
+          ],
+          "bullets": [
+            "The preprint, posted 27 December by authors at Yale School of Medicine, describes PORTALS as \"a survival-adapted tabular foundation model integrating clinical features and plasma proteomics for individualized ALS survival prediction\", developed in a newly established cohort and externally validated in three independent cohorts comprising 714 patients in total.",
+            "The paper reports PORTALS \"outperformed conventional prognostic models, improving the concordance index (C-index) by 4.6-9.6% and reducing the integrated Brier score (IBS) by up to 10.6%\".",
+            "Among patients with similar risk estimates based on clinical features and neurofilament light chain but substantially different survival outcomes, the paper reports that adding further proteins \"increased the odds of correctly ranking survival risk by 1.3- to 1.9-fold\", and that cross-platform proteomic translation let the model generalise across Olink, SomaScan and mass spectrometry.",
+            "This is a preprint and has not been peer reviewed. The paper reports prognostic discrimination, not a treatment effect or clinical use; the external cohorts total 714 patients, which is small for a survival model, and the authors report a positive scaling relationship between training sample size and performance rather than a plateau."
+          ],
+          "topics": ["healthcare", "drug-discovery", "ai-for-science"],
+          "impact": "beneficial",
+          "flags": ["preprint"]
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "China submits a draft AI law of six chapters and 81 articles to the NPC Standing Committee for first review",
+          "sources": [
+            { "name": "Investing.com (citing Xinhua)", "url": "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-law-to-top-legislature-for-first-review-xinhua-reports-5104269" },
+            { "name": "TechNode Global", "url": "https://technode.global/2026/12/28/china-draft-ai-law-first-review/" }
+          ],
+          "bullets": [
+            "Citing state news agency Xinhua, the report says China submitted a draft artificial intelligence law to the Standing Committee of the National People's Congress on Monday for an initial review, and that the draft \"comprises six chapters and 81 articles\" covering AI development, governance, safety and international cooperation.",
+            "Per the same account, the draft calls for \"a national coordination mechanism for artificial intelligence\" and a safety risk prevention system covering the technology's entire life cycle, proposes \"a tiered and classified governance framework\", and sets legal liability for failing to meet safety obligations, creating safety risks or causing serious consequences. It builds on China's 2023 generative AI measures and the labelling rules for AI-generated content that took effect in September 2025.",
+            "TechNode Global reports that the State Council put forward the draft and the chairpersons recommended it for review on 21 December, that it was submitted for first review on 28 December, and that the Standing Committee's session in Beijing is scheduled to run through 31 December. It says the proposal \"would create a tiered system for regulating AI in China\" and \"set out legal liability for failure to meet safety obligations\".",
+            "The full text has not been published. TechNode Global notes \"the reported safety provisions are only an outline of the proposal\" and that it does not say how AI systems would be assigned to categories, what each category would require, or how liability would be split among developers and deployers. No effective date was given, and \"a first review does not make the proposal law\"."
+          ],
+          "topics": ["china", "eu-ai-act", "us-federal-policy"],
+          "impact": "neutral"
+        },
+        {
+          "headline": "Singapore charges Megaspeed over transfer of 576 Nvidia-chip servers worth $161.84 million",
+          "sources": [
+            { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" },
+            { "name": "Reuters (via Investing.com)", "url": "https://www.investing.com/news/stock-market-news/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips-5104264" }
+          ],
+          "bullets": [
+            "CNBC reports Singapore charged former Nvidia customer Megaspeed on Monday with conspiring to transfer 576 servers worth $161.84 million that authorities allege were proceeds of fraud, on two charges under Singapore's Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act. The first charge covers 512 Dell H800 servers valued at $142.8 million, the second 64 Asus H800 servers valued at $19.04 million.",
+            "Per the charge sheets as reported by CNBC, prosecutors allege Megaspeed conspired with Aperia International in 2024 to transfer servers that Aperia then sold to Superphi. Reuters reports the alleged conspiracy ran from January to May 2024, that Singapore police said five individuals and seven companies including Megaspeed were charged, and that the case was adjourned to 22 February.",
+            "If convicted, Megaspeed faces a standard maximum fine on each charge of S$1 million or twice the value of the criminal proceeds, whichever is higher. Singapore authorities have investigated Megaspeed since February 2025 over suspected false declarations involving server purchases, and the finance ministry said on 21 December it had appointed an inspector to examine Megaspeed, Monster Investment, Aurica and Luxuriate Your Life.",
+            "Reuters describes these as the first criminal charges against the company over suspected chip smuggling to China. Megaspeed has not been convicted; its lawyer declined to comment, and Aperia, Superphi, Dell and Asustek did not immediately respond to requests for comment."
+          ],
+          "topics": ["export-controls", "nvidia", "china", "chips"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral"
+        },
+        {
+          "headline": "Illinois and New York frontier-AI safety laws and California's chatbot-toy ban take effect on 1 January",
+          "sources": [
+            { "name": "Associated Press (via WTOP)", "url": "https://wtop.com/national/2026/12/new-ai-guardrails-and-pet-custody-disputes-top-a-list-of-new-laws-taking-effect-in-us-states/" }
+          ],
+          "bullets": [
+            "The AP reports that laws in Illinois and New York \"will require developers of large advanced artificial intelligence models to create protocols intended to prevent their systems from causing a catastrophe, such as a biological weapons attack, power outage or large-scale hack\", and calls them \"among the furthest-reaching laws regulating the safety of AI models\".",
+            "The AP says the Illinois measure \"also requires AI developers to get an independent auditor to review whether they are complying with their own policies\".",
+            "Also taking effect on 1 January: California's four-year ban on the sale of toys containing chatbots, and a Colorado law requiring companies that deploy AI systems in employment, education, housing or banking to tell people when AI is being used to influence a decision about them.",
+            "The AP gives no penalties, no numerical threshold for what counts as a \"large\" model, and no effective date beyond 1 January. We did not open the statutes; the characterisation here is the AP's."
+          ],
+          "topics": ["us-state-policy", "alignment", "child-safety"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "On ABC's \"This Week\", Hinton calls for FDA-style pre-market approval for AI and Sanders demands immediate legislation",
+          "sources": [
+            { "name": "The Hill", "url": "https://thehill.com/homenews/senate/6303393-bernie-sanders-immediate-ai-regulation/" },
+            { "name": "ABC News", "url": "https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111" }
+          ],
+          "bullets": [
+            "In a special edition of \"This Week\" titled \"AI: The Promise & the Peril\", Geoffrey Hinton proposed regulating AI the way the FDA regulates pharmaceuticals — \"You're not allowed to just produce a drug and put it on the market\" — and added: \"We should at least have that for AI, and the big companies have even resisted having that.\"",
+            "ABC News reports Hinton said an AI-caused incident akin to the 1986 Chernobyl disaster may be needed to \"wake people up\", saying \"It looks to me as if we're likely to get some big disaster\", after which politicians might get serious.",
+            "On the same broadcast, Sen. Bernie Sanders renewed his call for Congress to pass AI guardrails immediately, telling the programme that \"the process of how we go forward is less important to me than the urgency of the moment and what we do\", and \"I don't want to have a committee talking for three years and coming up with too modest suggestions.\" The Hill notes host George Stephanopoulos referenced Anthropic chief executive Dario Amodei's proposal for \"speed limits\" on deployment and training.",
+            "These are statements on a television programme, not legislative action: no bill advanced and no agency changed a rule. The Hill reports Sanders earlier this month declared a national emergency over AI risks after introducing legislation that would have placed a moratorium on advanced AI development until federal regulators establish safety standards."
+          ],
+          "topics": ["us-federal-policy", "alignment", "anthropic"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral"
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Nikkei: DeepSeek trained its newest model on Huawei Ascend accelerators alongside Nvidia GPUs",
+          "sources": [
+            { "name": "Nikkei Asia", "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/china-s-deepseek-moonshot-ai-adopt-huawei-chips-to-cut-nvidia-reliance" }
+          ],
+          "bullets": [
+            "Nikkei Asia reports from Guangzhou that \"Chinese AI company DeepSeek and peers are deepening their collaboration to speed up development using semiconductors from Huawei Technologies as they seek to counter the U.S. push to restrict Chinese access to advanced Nvidia chips.\"",
+            "The article's photo caption states that \"DeepSeek said it has trained its newest AI model on Huawei Ascend accelerators alongside Nvidia graphics processing units\", and its standfirst calls the use of Ascend in training a milestone as Beijing pushes domestic products.",
+            "Only the headline, standfirst, opening paragraph and photo caption were readable; the body sits behind Nikkei's paywall, so no further specifics — including anything about Moonshot AI named in the headline — are reported here.",
+            "This is a single outlet. We saw no statement from DeepSeek, Moonshot or Huawei confirming the training claim, and no figures on how much of the training ran on Ascend parts."
+          ],
+          "topics": ["deepseek", "chips", "china", "nvidia", "compute"],
+          "storylines": ["china-distillation-export-controls"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Rest of World: Chinese toymakers and pharma firms took on debt for AI compute deals, some now cancelled",
+          "sources": [
+            { "name": "Rest of World", "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/" }
+          ],
+          "bullets": [
+            "Rest of World reports that Maixinlin, an aerospace equipment company, cancelled an 890 million yuan ($133 million) deal to purchase 128 computing servers in December after the supplier failed to deliver on time, and that kitchen appliance maker Entive Smart terminated a $17 million computing deal with Infinigence AI this year and cut another AI computing deal's value by 30%. Both figures come from company bulletins posted on Sina Finance.",
+            "Toymaker Goldlok announced two deals in June and August worth a combined 6.8 billion yuan ($1 billion) over five years, with its liability-to-asset ratio expected to rise from about 42% to 80%; pharmaceutical firm Kanghui signed two deals this year to rent out computing power for more than 2 billion yuan ($300 million) and expects its liability-to-asset ratio to reach 78%.",
+            "The piece reports that only 36.8% of China's available AI computing capacity was used in 2025, according to the China Academy of Information and Communications Technology as cited by state media, and that in November The Study Times, published by the Communist Party's Central Party School, said local authorities and companies had \"blindly purchased chips\" to build unprofitable data centres, adding: \"It's not difficult to build a data center, but the real problem is to put it to use.\"",
+            "This is original reporting by one outlet drawing on named company bulletins and official statistics. It does not establish how widespread the pattern is, and the utilisation figure is for 2025 rather than for the current build-out."
+          ],
+          "topics": ["china", "datacenters", "compute", "funding"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Moore Threads says China Mobile Beijing's 1,500P domestic-GPU cluster ran at full load in its first month",
+          "sources": [
+            { "name": "Pandaily", "url": "https://pandaily.com/china-mobile-beijing-computing-center-moore-threads-mtt-s5000-first-month-full-load" }
+          ],
+          "bullets": [
+            "Phase one of China Mobile Beijing's \"thousand-card\" intelligent computing centre was powered on in November 2026 and provides 1,500P of AI computing power; Moore Threads said on 27 December that it ran at full load in its first month of operation.",
+            "Moore Threads says it has completed full-process adaptation for 10,000 mainstream models, and reporting cited by Pandaily puts enhanced training workloads at 65% of the load and output at nearly 10 billion tokens a day for GLM-5.4-type large models.",
+            "The cluster uses Moore Threads' MTT S5000 GPU on its fourth-generation MUSA architecture; per IT Home, each card offers up to 1,000 TFLOPS of AI compute, 80GB of memory, 1.6TB/s memory bandwidth and 784GB/s card-to-card interconnect bandwidth, supporting FP8 through FP64.",
+            "Pandaily notes no independent utilisation data was published alongside the claim. The full-load figure is a company disclosure relayed through Chinese media; no primary Moore Threads or China Mobile document is linked."
+          ],
+          "topics": ["china", "chips", "compute", "datacenters"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "Anthropic turns off a hidden Claude Desktop device check after researchers publish a teardown",
+          "sources": [
+            { "name": "CyberInsider", "url": "https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/" }
+          ],
+          "bullets": [
+            "CyberInsider reports a device inspection mechanism in Claude Desktop internally named \"Umber Finch\", an encrypted component (umber-finch.bin) bundled with the app that runs when enabled by a remote feature flag and certain account eligibility conditions are met. Anthropic's Addy Osmani confirmed it was part of an abuse-prevention experiment aimed at detecting account farms and people reselling access, saying: \"It didn't read your chats, and we've turned off the test. We'll share more about how it works if we decide to make this part of our abuse prevention.\"",
+            "A researcher using the alias WildVariable01 shared the findings on X on 27 December after reverse-engineering the Windows and macOS builds. On 25 December the researcher intercepted a device check exchange between Claude Desktop for Windows version 20.3155.1 and Anthropic's servers; an offline execution of the decrypted WebAssembly program resulted in 153 native system queries and a report containing 136 fields.",
+            "The checks CyberInsider lists cover device and installation identifiers including Windows MachineGuid and TPM public keys; CPU, GPU, memory, storage, motherboard, BIOS and firmware information; local IP addresses, listening TCP ports, DNS and proxy configuration and Remote Desktop and SSH status; Windows activation, Secure Boot, BitLocker and security-software status; local usernames, privilege groups and environment variables; indicators of virtual machines, cloud hosting, debuggers and tampering; and keyboard and mouse activity counts over a five-second interval. The live network capture showed the client submitting 20 directly reported fields, an encrypted payload and cryptographic proof from a device hardware key.",
+            "CyberInsider cautions that \"the 136-field report was generated in an offline test environment using placeholder inputs, so it does not show exactly what an ordinary Claude session transmitted\". The researcher found no dedicated user-facing setting to disable the check; certain enterprise configurations and accounts subject to stricter data retention or compliance requirements are excluded. The teardown comes from one researcher and the field counts have not been confirmed by Anthropic."
+          ],
+          "topics": ["anthropic", "privacy", "incidents", "surveillance"],
+          "impact": "mixed",
+          "flags": ["company-claim", "single-source"]
+        },
+        {
+          "headline": "Baidu, Tencent, Alibaba and ByteDance wind down standalone AI agent platforms",
+          "sources": [
+            { "name": "Pandaily", "url": "https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms" }
+          ],
+          "bullets": [
+            "Baidu's Wenxin agent platform, which the company calls AgentBuilder, is scheduled to stop service on 31 December, with its capabilities moving into Baidu's digital-human platform; existing agents, plugins, workflows and knowledge bases will stop working, and users were told to back up and migrate data.",
+            "Tencent's Yuanqi stopped service on 9 November, with users directed to Tencent Cloud ADP, and QClaw — built on the open-source OpenClaw agent — stopped operating on 24 December. Alibaba Cloud's JVS Claw will stop service in March 2027, and ByteDance's Coze enterprise edition has stopped accepting new customers.",
+            "Pandaily frames the moves as consolidation rather than exit, with agent features shifting into office software, cloud products and core apps; Alibaba is merging QoderWork, Wukong and MuleRun into an office AI product.",
+            "This is one outlet relaying a 36Kr report republished by Sina; Pandaily does not link the originals, and none of the four companies is quoted directly. No usage or revenue figures are given for any of the platforms being retired."
+          ],
+          "topics": ["agents", "china", "deployment"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    }
+  ]
+}
