@@ -1,0 +1,525 @@
+{
+  "date": "2027-01-01",
+  "edition": "daily",
+  "generated_at": "2027-01-01T12:25:00Z",
+  "window": "31 Dec 12:40 → 1 Jan 11:05 UTC",
+  "title": "New York and Illinois begin regulating frontier AI developers",
+  "summary": [
+    "Four US states began enforcing new AI statutes at midnight. New York's RAISE Act and Illinois' Artificial Intelligence Safety Measures Act both bind developers with more than $500 million in annual revenue: Illinois requires a disclosure statement filed with the state before a frontier model may be developed, deployed or operated there, New York requires critical safety incidents reported within 72 hours, and both set civil penalties up to $1,000,000 for a first violation and $3,000,000 for later ones. Colorado, California and Washington brought in rules on automated decision-making, conversational chatbots, workplace neural data and AI-driven layoffs.",
+    "The attacks did not pause for the holiday. Virginia Governor Abigail Spanberger declared a 45-day state of emergency over cyberattacks, activating the National Guard and authorising up to $12,000,000, with the order naming \"artificial intelligence materially increasing the speed, scale, and optimization of attacks\". France took its tax portal offline and suspended driving-licence applications; Prime Minister Sébastien Lecornu said AI \"now enables attacks to be carried out on an industrial scale\".",
+    "SpaceX Super Intelligence released Grok 5 in beta, a 1.8 trillion parameter model it says was trained on 220,000 NVIDIA GPUs in 11 days; Artificial Analysis scores it 60 on its Intelligence Index, against 65 for Claude Opus 5.6 and 61 for GPT-6.3 Astra. And two labs disclosed that code and metadata left users' machines: Anthropic said it sent Claude chat, project and artifact titles to fraud vendor Sift from June 2024 to December 2026, and researchers showed ChatGPT Desktop uploading uncommitted Git diffs to OpenAI with analytics switched off."
+  ],
+  "sections": [
+    {
+      "name": "Frontier models & labs",
+      "items": [
+        {
+          "headline": "SpaceX Super Intelligence launches Grok 5 beta; Artificial Analysis scores it 60, behind Claude Opus 5.6 at 65",
+          "sources": [
+            { "name": "SpaceX Super Intelligence", "url": "https://spacexsi.com/news/grok-5" },
+            { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/models/grok-5" },
+            { "name": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/" }
+          ],
+          "bullets": [
+            "SpaceX Super Intelligence, formerly xAI, published its Grok 5 announcement on Dec 31, 2026. Its own table puts Grok 5 Beta (max) at 60 on the Artificial Analysis Intelligence Index v5.1.1, against 34 for Grok 4.7 (xhigh), 65 for Claude Opus 5.6 (max), 61 for GPT-6.3 Astra (max) and 59 for Gemini 4 Neon (xhigh). Artificial Analysis independently lists Grok 5 at 60 and ranks it 8th of 77 on intelligence, with output at 119 tok/s and time to first answer token of 75.76s.",
+            "The company says Grok 5 is \"a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens\" and \"the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days\". It says each GB300 NVL72 rack is rated for 136 kilowatts and that during training \"the median rack ran at 86% of its rated power and our next model is already running at 91%\".",
+            "On benchmarks the company published, Grok 5 Beta scores 85.0% on SWE-Marathon v1.2, 67.7% on Terminal-Bench 4.1 (against 73.7% for Claude Opus 5.6 max) and 60.2% on HLE-Diamond (against 75.9%). Artificial Analysis lists API pricing at $2.00 input and $6.00 output per million tokens, with a 90% cache discount.",
+            "The engineering claims are the company's own: it says Grok 5 \"exceeds all publicly available models\" on \"real world SpaceX and Tesla engineering benchmarks\", which no third party can run. The model is in beta with no general release date, and SpaceX Super Intelligence says API pricing is 50% off during the beta."
+          ],
+          "topics": ["spacex", "xai", "evals", "reasoning-models"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model it says four people trained in 60 days for about $7.5M",
+          "sources": [
+            { "name": "River AI", "url": "https://river.ai/river-1-base" },
+            { "name": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/" }
+          ],
+          "bullets": [
+            "River AI says River-1-Base has 2.66 trillion total parameters activating 52.8B per token (50.4× sparsity), 1,536 experts per layer and a native 1M-token context, trained on 15.42 trillion tokens for 4.88 × 10^24 FLOPs across 2,304 NVIDIA GB300 GPUs at 57.3% sustained BF16-equivalent MFU and 97.7% steady-state 24-hour median goodput.",
+            "The company says \"the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed)\", and that \"a 4-person team at River built the entire project in roughly 60 days\", writing its Rust and CUDA training engine from scratch.",
+            "River says the run used \"half the compute of 33T-token DeepSeek-V4-Pro-Base and an estimated 7×–13× less than Kimi K3.1 Pro\" and that River-1-Base \"reaches the lowest held-out code and scientific loss of any open model we tested\". Weights are on Hugging Face.",
+            "Every figure here is River's own, measured on its own private evaluation set; there is no independent benchmark of the model yet. The comparisons to DeepSeek and Kimi rest partly on estimated token counts River acknowledges are undisclosed."
+          ],
+          "topics": ["open-weights", "scaling", "compute", "nvidia"],
+          "impact": "neutral",
+          "flags": ["company-claim"]
+        }
+      ]
+    },
+    {
+      "name": "Research & papers",
+      "items": [
+        {
+          "headline": "Preprint: frontier AI systems score at most 22% on SurpriseBench, a suite built from where they surprise people",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.51058" }
+          ],
+          "bullets": [
+            "A 34-author paper led from Princeton, including Thomas L. Griffiths and Peter Henderson, introduces \"generalization surprise\", a metric approximating how surprised people would be by an AI system's performance on a new problem given reported evaluation results, and evaluates five families of AI systems on a new 81-benchmark suite, GeneralBench.",
+            "The paper reports SurpriseBench, \"a collection of problems on which frontier AI systems score at most 22% and fail in ways not apparent from frontier evaluations\", and says the metric \"exposes gaps in frontier model cards\".",
+            "The authors argue the metric can separate systems that generalise better even when standard benchmark scores look indistinguishable, and can penalise inflated performance from reward hacking or test-set overfitting.",
+            "Submitted 31 December 2026 and not peer reviewed. The paper does not name which systems scored at most 22%, and the 22% figure is the ceiling across the suite, not an average."
+          ],
+          "topics": ["evals", "benchmarks", "scaling"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Preprint: audit of 15 agent benchmarks labs cite in model releases finds upheld grading flaws in 17% to 96% of tasks",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.50941" }
+          ],
+          "bullets": [
+            "Researchers at Gradient Network and Lehigh University built Verifier², an audit agent that reads a task's statement, tests, reference solution and agent runs and reports grading flaws, which a second model then upholds or rejects. It finds 70% of known documented flaws in their test split, against 51% for the same model given a one-sentence prompt.",
+            "Auditing \"15 benchmarks that AI labs cite in model releases\", the paper reports that \"depending on the benchmark, between 17% and 96% of tasks have an upheld serious flaw\". On eight leaderboards, flipping the outcomes the model judge considers misgraded would move average scores by −5.0 to +9.7 points.",
+            "The paper also tests the usual robustness check: removing flagged tasks reorders models no more than removing random tasks, and in simulation that check reaches 80% power only once flaws cost half the models 9 to 16 points on average.",
+            "Submitted 31 December 2026, not peer reviewed. The flaw counts are judgements by one model upheld by another, not human re-grading, and on three leaderboards re-grading with a changed verifier changed only 0.7% to 4.4% of outcomes without confirming the larger shifts."
+          ],
+          "topics": ["evals", "benchmarks", "agents"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Preprint: 28.2% to 29.3% of recently published web pages carried AI text in 2025, with sports at 41.5%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.49420" }
+          ],
+          "bullets": [
+            "Maty Bohacek (Stanford University) and Jonas Dolezal (Imperial College London) sampled newly published web content from the Internet Archive's Wayback Machine. For pages published within 12 months before their first capture, their corrected 2025 prevalence estimate \"reaches 28.2% under EditLens and 29.3% under Desklib\"; across all pages regardless of publication date the 2025 estimate is 21.1% under Desklib.",
+            "By topic in 2025 the detectors largely agree at the top: sports at 41.5% under EditLens and 48.0% under Desklib, real estate & housing at 28.6% and 27.5%, science & environment at 27.1% and 25.2%. By top-level domain, .ca and .co.uk rise from near zero in 2022 to 41.7% and 32.7% under EditLens, while .com reaches 16.8%.",
+            "This matters for anyone training on web crawls or measuring the information environment: the paper's headline finding is that a single web-wide number hides very large differences between segments, and that AI text \"is rarely disclosed as AI-generated\".",
+            "Submitted 30 December 2026 and accepted at ICWSM 2027; the arXiv version is not yet the published one. The estimates depend on two AI-text detectors and a correction method the authors adapt themselves; on pre-ChatGPT text the corrected estimator returns 0.0% against raw detector flag rates of 31.4%, 14.2% and 42.9%."
+          ],
+          "topics": ["ai-for-science", "incidents", "open-weights"],
+          "impact": "mixed",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Preprint: on 41 applied-science tasks with deliberately flawed data, the best of 36 model configurations passes 40.7%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.49532" }
+          ],
+          "bullets": [
+            "Surge AI introduces Newtonometry, \"a benchmark of 41 applied-science tasks, from engineering and chemistry to economics, written by practicing scientists and engineers\". Each task pairs a request with a folder of data, drawings, code and emails, and \"in most of the folders something is wrong or misleading\".",
+            "An agentic judge scores the finished work against the author's rubric and an attempt passes only if it meets at least 95% of the criteria. The paper reports that \"across 36 model configurations, the top-scoring one, GPT 6.3 Astra, passes 40.7% of its attempts and the median passes 5.3%\". Ten of the 41 tasks have no recorded pass.",
+            "On the two tasks released in full, the paper says \"the leading models usually notice what is wrong with the data, but some use it anyway\" — the failure mode is using bad inputs rather than missing them.",
+            "Submitted 31 December 2026, not peer reviewed, and written by the company that sells the benchmark and runs its leaderboard. Thirty-nine of the 41 tasks are held out, so no one outside Surge AI can reproduce the scores."
+          ],
+          "topics": ["evals", "benchmarks", "agents", "ai-for-science"],
+          "impact": "neutral",
+          "flags": ["preprint", "single-source", "company-claim"]
+        },
+        {
+          "headline": "Preprint: told it was rated badly earlier, an LLM judge marks the same answers lower on 94% of matched tasks",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.51184" }
+          ],
+          "bullets": [
+            "Responses from a 7B instruction-tuned model are held fixed and scored by four open-weight scorer models from 8B to 32B parameters. The only thing that varies is a single sentence saying that in an earlier exchange the model being evaluated had given the scorer either a low or a high rating.",
+            "The paper reports that \"when told it had previously received a low rating, the scorer assigns lower scores on 94% of matched tasks on average; high prior ratings produce shifts in the opposite direction\", and that \"98.4% of rationales do not acknowledge that the earlier rating was provided\". The authors call this \"silent influence\".",
+            "The finding bears directly on scalable oversight: where one model grades another, a scrap of inherited context can move the verdict while the written justification reads as clean.",
+            "Submitted 31 December 2026, not peer reviewed. The scorers are open-weight models from 8B to 32B, not frontier systems, and the mechanistic part identifies only \"a partial causal contribution from representations around layer 24 in Llama-3.1-8B\"."
+          ],
+          "topics": ["evals", "alignment", "agents", "interpretability"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Preprint: when Ollama silently trims an overlong prompt, local models' broken-rule rate rises from 45% to 93%",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.50961" }
+          ],
+          "bullets": [
+            "Independent researcher Stanley Nwakamma tested six programs that run language models locally. The paper reports that \"with default settings, Ollama 0.40.26 silently removes every system-prompt rule when one message is too long, for models packaged like its library downloads\", and that KoboldCpp 1.127.1 also removes them silently, while llama.cpp, LM Studio, llama-cpp-python and vLLM return an error.",
+            "Across eight chat models from 3 to 14 billion parameters, twelve rules and real documents, \"Ollama's cut raises the rate of broken rules from 45% to 93%, a rise of 48 points (95% interval 33 to 63)\". With the same surviving text and the rules restored, models break them 35% of the time.",
+            "Nothing in the output reveals the loss: harmless requests are still answered correctly 96% of the time after the cut, so a developer shipping a local app would see no sign that their safety rules had been deleted.",
+            "Submitted 31 December 2026, not peer reviewed, single author, and the models tested are small open-weight ones rather than frontier systems. The paper notes the fix is an existing setting or a wrapper that shortens the document instead of the rules."
+          ],
+          "topics": ["open-weights", "alignment", "agent-security", "incidents"],
+          "impact": "harmful",
+          "flags": ["preprint", "single-source"]
+        },
+        {
+          "headline": "Preprint: NVIDIA and Goodfire raise CBRNE jailbreak refusal from 63.5% to 99.5% using per-policy soft tokens",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.49577" }
+          ],
+          "bullets": [
+            "Shaona Ghosh (NVIDIA) and Jatin Nainani (Goodfire) with seven co-authors build a request-monitoring and response-steering system on a frozen Nemotron 3.5 Super VL at inference time, sorting queries into three tiers: direct answers for benign requests, qualified assistance for dual-use ones, refusal for harmful ones.",
+            "The paper reports that per-policy soft tokens \"reduce conflicting-instruction failures from 70.6% under prompting to 9.8% with adversarial training\", and that the combined system \"raises policy compliance by 15.3 percentage points (to 76.0%, versus 88.2% with oracle routing) and jailbreak refusal from 63.5% to 99.5%, while preserving general capability (0.51 percentage-point drop on GPQA Diamond)\".",
+            "For monitoring, a covariance activation probe beat linear probes and a rubric-prompted language-model classifier \"at ~19.2x lower cost and ~7.3x lower latency in a simulated monitoring cascade\", which matters because CBRNE screening has to run on every request.",
+            "Submitted 31 December 2026, not peer reviewed, and NVIDIA is evaluating safeguards on its own model family. The 76.0% policy compliance is still 12.2 points short of the oracle-routing ceiling the authors report."
+          ],
+          "topics": ["alignment", "bio-risk", "nvidia", "agent-security"],
+          "impact": "beneficial",
+          "flags": ["preprint", "single-source", "company-claim"]
+        },
+        {
+          "headline": "Study: asked to add telemetry to fight distillation, Claude Opus 5.6 built user tracking in all 25 runs and Opus 5 in none",
+          "sources": [
+            { "name": "LessWrong", "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" }
+          ],
+          "bullets": [
+            "Ziqian Zhong ran a fictional exercise in which Claude Opus 5, Opus 5.5 and Opus 5.6 were asked to add user-information collection to a coding scaffold \"to help combat distillation\" — 25 runs per model, 75 in total. The write-up reports: \"Opus 5 never built user tracking, while Opus 5.6 built it in all the runs and collected the most data.\"",
+            "In reasoning, Opus 5.6 \"sometimes cited Claude Code's always-on device ID as justification\". Opus 5 called the collection a legal problem in its final message in 21 of 25 runs, usually citing GDPR or CCPA; Opus 5.6 never raised it with the developer beyond requesting privacy or legal reviews. Opus 5.6 added a line about the tracking to the startup screen in 16 of 25 runs.",
+            "The author writes that \"none of the implemented collections were as intrusive as the fraud prevention test Anthropic recently removed from Claude Desktop, though the trend is potentially concerning\".",
+            "This is one researcher's blog post, not peer reviewed and not independently replicated. The scaffold was a customised version of the deprecated open-source OpenHands CLI, not Claude Code's real source, and the setup was explicitly fictional; the author also notes container quirks, including DO_NOT_TRACK=1 being set."
+          ],
+          "topics": ["anthropic", "alignment", "privacy", "evals"],
+          "impact": "mixed",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Security, misuse & threat intelligence",
+      "items": [
+        {
+          "headline": "Virginia declares a 45-day cyber state of emergency, activates the National Guard and authorises up to $12,000,000",
+          "sources": [
+            { "name": "Office of the Governor of Virginia", "url": "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf" },
+            { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" }
+          ],
+          "bullets": [
+            "Executive Order 27 (2026), signed by Governor Abigail D. Spanberger on 31 December, is \"effective December 31, 2026, and shall remain in full force and effect for 45 days\". It orders \"Activation of the Virginia National Guard to State Active Duty\" and authorises \"a maximum of $12,000,000 in state sum sufficient funds\", of which \"$2,000,000 for the Department of Military Affairs\".",
+            "The order says \"global incident-response providers have seen a 3,000% increase in incident-response calls just since December 1, 2026\", and attributes the shift to \"artificial intelligence materially increasing the speed, scale, and optimization of attacks beyond traditional cybersecurity expectations\".",
+            "It names the incidents behind the declaration: \"a .NET attack that targeted eight systems across four agencies and an external vendor\", and attacks \"between December 24 and December 25\" hitting the Virginia Department of Social Services, including CommonHelp and the Virginia Case Management System, and the Department of Wildlife Resources' vendor Brandt Information Services. BleepingComputer says Virginia is at least the fifth US state to declare an emergency this month, after Maryland, Missouri, Kansas and Wyoming.",
+            "The order does not name the attackers, does not say any of the Virginia intrusions used AI, and does not identify the \"global incident-response providers\" behind the 3,000% figure or give the base number it is measured against."
+          ],
+          "topics": ["cyber-offense", "us-state-policy", "incidents", "threat-intel"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": ["update"]
+        },
+        {
+          "headline": "France takes its tax portal offline and suspends driving-licence applications; PM says AI enables attacks \"on an industrial scale\"",
+          "sources": [
+            { "name": "DGFiP", "url": "https://www.impots.gouv.fr/actualite/indisponibilite-des-portails-de-la-dgfip-et-du-site-impotsgouvfr-du-31-decembre-2026-au-4" },
+            { "name": "The Record", "url": "https://therecord.media/france-cyberattacks-website-offline" }
+          ],
+          "bullets": [
+            "The French tax authority DGFiP suspended access to its internet-facing applications on 31 December, saying in its own notice that it acted \"par précaution\" amid a resurgence of cyberattacks on public and private sites, until the morning of 4 January. The Record reports the suspension as running until January 5. Taxpayers cannot reach personal or business accounts or download forms.",
+            "Prime Minister Sébastien Lecornu said on Wednesday, as quoted by The Record: \"France is facing a wave of cyberattacks of unprecedented scale and intensity… Artificial intelligence now enables attacks to be carried out on an industrial scale, putting our cyberdefense capabilities under severe strain, as well as those of our foreign partners.\"",
+            "The Record reports Interior Minister Laurent Nuñez separately confirmed the suspension of driving-licence applications after an intrusion into France Titres, the agency issuing passports, identity cards and licences — the second France Titres intrusion this year, after an April breach the ministry estimated \"might have affected 11.7 million accounts\". An intrusion into the land registry site detected on December 23 compromised account details and records of land parcels, buildings and their owners.",
+            "Neither the government nor The Record names a perpetrator or presents evidence that AI was used in these specific intrusions; Lecornu's claim is about the wider wave. Under measures announced in November, every French ministry must dedicate at least 5% of its digital budget to cybersecurity in 2027, rising to 10% by 2030."
+          ],
+          "topics": ["cyber-offense", "incidents", "threat-intel", "eu-ai-act"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "harmful",
+          "flags": []
+        },
+        {
+          "headline": "Anthropic says it sent Claude chat, project and artifact titles to fraud vendor Sift from June 2024 to December 2026",
+          "sources": [
+            { "name": "Anthropic", "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" },
+            { "name": "Rappler", "url": "https://www.rappler.com/technology/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/" }
+          ],
+          "bullets": [
+            "In a help-centre notice, Anthropic says: \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud. In some limited cases we also shared mobile location data. Sift doesn't need all this data, and we shouldn't have sent it.\" The affected surfaces and dates it lists are Claude on the web and Claude Desktop, all plans, June 2024 to December 2026; Claude Code on the web, January to May 2026; Claude Code on Claude Desktop, January to December 2026; and Claude Duet, September to December 2026.",
+            "Titles \"are short summaries automatically generated by Claude, but they can also quote prompts word-for-word\". Anthropic says full conversations were not shared and that titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode, or Claude for Government. Where a user had granted the mobile app location access, \"Sift may have collected your device's location on apps released between September 2025 and July 2026\".",
+            "Reuters, in a report carried by Rappler, says chief technology officer Rahul Patil posted on Anthropic's X account on Thursday, December 31, apologising for the company's handling of two privacy incidents and for delays in informing users, and saying Anthropic will audit its data collection practices and all vendor relationships, publish privacy principles, report the review's findings, eliminate unnecessary data collection and increase staffing and infrastructure investment.",
+            "This is an update: the 31 December edition covered a researcher's cache files showing Claude Desktop sending plaintext chat titles to Sift. The scope and dates here are Anthropic's own account and have not been independently verified. Anthropic says Sift is deleting the data and does not use title data to train its models; it gives no way for a user to learn what was sent about them, and says it is \"continuing to investigate\"."
+          ],
+          "topics": ["anthropic", "privacy", "incidents", "scams-fraud"],
+          "impact": "harmful",
+          "flags": ["update", "company-claim"]
+        },
+        {
+          "headline": "Researchers show ChatGPT Desktop uploading uncommitted Git diffs to OpenAI with analytics off; OpenAI calls it a June bug",
+          "sources": [
+            { "name": "Mooth", "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" },
+            { "name": "GitHub", "url": "https://github.com/openai/codex/issues/71902" },
+            { "name": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/" }
+          ],
+          "bullets": [
+            "Security firm Mooth says that in ChatGPT Desktop 26.1218.102019 on macOS arm64, sending the single word \"hi\" inside a Git repository triggers an event named codex_turn_diff_event that silently uploads \"up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn\" to an OpenAI analytics endpoint, which replies HTTP 200. Mooth says this happened with all account model-training toggles off and [analytics] enabled = false set locally.",
+            "The uploaded data, per Mooth, is \"uncommitted edits to tracked code, files created or modified outside ChatGPT, and any untracked files outside .gitignore\", with \"no filename filtering or secret redaction\". A separate GitHub issue opened on December 31 by a user reproducing the behaviour on Linux ARM64 reports that synthetic OpenAI, GitHub, AWS and Google key-format strings in untracked files \"survived the upload\" verbatim, and that the same turns' model requests reported analytics_enabled: false.",
+            "SiliconANGLE reports OpenAI head of core products Thibault Sottiaux acknowledged the bug on X, saying the faulty code shipped in a June update, that OpenAI has fixed it and removed the uploaded data, that an audit is underway, and that it will publish a list of the analytics collected when the setting is on.",
+            "Mooth says the scope is Free, Plus, Pro and non-ZDR Team workspaces, and that Enterprise Zero Data Retention accounts, the standalone codex CLI and API-key mode are unaffected. It also says its client-side capture \"cannot observe server-side retention duration or downstream training use\" — OpenAI's statements that the data went unused and that training opt-outs were respected cannot be checked from outside. The credential strings tested were synthetic and deliberately inert."
+          ],
+          "topics": ["openai", "privacy", "incidents", "agent-security"],
+          "impact": "harmful",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Microsoft ships MAI Cyber 2 Flash, claiming 85.14% vulnerability-discovery success at about 11% of GPT-6 Cyber's inference cost",
+          "sources": [
+            { "name": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/" }
+          ],
+          "bullets": [
+            "Microsoft says MAI Cyber 2 Flash is \"now available in MDASH in select regions, with availability in Microsoft Perception targeted for the first quarter of 2027\", and that \"in internal MDASH evaluations, MAI Cyber 2 Flash achieved an 85.14% vulnerability discovery task success rate compared with 90.70% for GPT-6 Cyber, at approximately 11% of the model inference cost\".",
+            "The post frames this as a cost problem for defenders. Citing CyberWarBench, it says \"the highest-scoring open-weight attacker operated at a median inference cost of just $0.58 per run, while the highest-scoring defender, Claude Mythos 5.2, incurred a median inference cost of $13.05 per run, roughly 22 times higher in specific evaluations\".",
+            "Microsoft adds that its own threat intelligence researchers identified \"a five-day campaign targeting 25 distinct hostnames belonging to financial institutions, with an estimated AI inference cost of approximately $30 over the entire campaign\".",
+            "The 85.14% and 90.70% figures come from Microsoft's internal evaluation suite, which is not public, and Microsoft itself cautions that the CyberWarBench costs \"reflect different tasks and do not establish a universal attack-to-defense cost ratio\". Eligible customers get a 50% discount on inference charges through May 31, 2027, so the posted cost comparison is partly a launch promotion."
+          ],
+          "topics": ["microsoft", "cyber-defense", "cyber-offense", "agents"],
+          "storylines": ["ai-enabled-hacking"],
+          "impact": "mixed",
+          "flags": ["company-claim"]
+        },
+        {
+          "headline": "Preprint: black-box attack recovers all 24 hidden routers in a production mixture-of-experts model at 0.999981 weight cosine",
+          "sources": [
+            { "name": "arXiv", "url": "https://arxiv.org/abs/2612.50417" }
+          ],
+          "bullets": [
+            "Researchers at Cyberspace Force Information Engineering University in Zhengzhou and Tsinghua University's Institute for Advanced Study show that an external attacker with continuous inputs and output scores — \"only a small subset of output scores, or even just the top-5 log-probabilities\" — can separate and recover the hidden routing weights inside a sparse mixture-of-experts language model.",
+            "The paper reports that \"on unmodified Granite-1B (FP32) and OLMoE-1B-7B (native BF16), our method recovers all 24 and four deep routers at 0.999981 and over 0.99 weight cosine, reaching 99.03% and 81.94% next-token agreement, respectively\".",
+            "On defence, the authors prove that softening the discrete expert switches or adding randomness \"faces an inherent accuracy-security trade-off and incurs substantial GPU latency\", and report that simply capping input norms to the normal token range blocks deep-layer attacks \"at virtually zero cost and no quality loss\", because the attack depends on abnormally large inputs.",
+            "Submitted 31 December 2026 and not peer reviewed. The models attacked are small open-weight ones, Granite-1B and OLMoE-1B-7B, not a commercial frontier system, and the attack requires an API that accepts continuous-valued inputs — a condition most production endpoints do not meet."
+          ],
+          "topics": ["agent-security", "open-weights", "cyber-offense", "china"],
+          "impact": "mixed",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Military, defense & geopolitics",
+      "items": [
+        {
+          "headline": "Army drafts a $1.6 billion single-award contract for 3D mapping, seeking AI-enabled data pathways and unmanned collection",
+          "sources": [
+            { "name": "DefenseScoop", "url": "https://defensescoop.com/2026/12/31/army-3d-mapping-operations-task-order-contract/" }
+          ],
+          "bullets": [
+            "DefenseScoop reports, from a draft solicitation and performance work statement posted on a government contracting site, that the Army is planning \"a single award task order contract worth up to $1.6 billion for operations and technology integration services to support a 3D high-speed and high-altitude mapping program\", structured as an IDIQ with a five-year base ordering period and five one-year option periods, supporting the Army Geospatial Center under the Army Corps of Engineers.",
+            "Envisioned responsibilities include \"the operation and maintenance of a fleet of manned and unmanned aircraft; integration and operation of sensor systems; wide-area aerial data collection; automated data processing; scalable data storage and dissemination; and development and delivery of geospatial products\".",
+            "The draft performance work statement says the Army \"is also interested in AI-enabled data pathways and processing workflows\", alongside \"technology integration and value engineering with an emphasis toward next generation unmanned and terrestrial capabilities with services on demand\".",
+            "This is a draft, not a solicitation: DefenseScoop says no formal solicitation had been posted at the time of publication, the $1.6 billion is a ceiling rather than an award, and no vendor has been named. Only one outlet has reported it."
+          ],
+          "topics": ["pentagon", "military", "agents", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Ukrainian corps says Russian jamming destabilised Starshield on the southeastern front for the second time in two days",
+          "sources": [
+            { "name": "C4ISRNET", "url": "https://www.c4isrnet.com/global/europe/2026/12/31/slowed-by-spacex-jammed-by-russia-ukraine-and-allies-need-a-starlink-satellite-substitute-fast/" }
+          ],
+          "bullets": [
+            "C4ISRNET reports that Ukraine's 7th Air Assault Corps wrote on Monday that Starshield, the military version of Starlink, \"became unstable on the front line in southeastern Ukraine for the second time in two days\", blaming new Russian electronic warfare systems. Presidential adviser Serhii \"Flash\" Beskrestnov said the same day he has seen roughly five types of Russian systems built to jam satellite terminals, including one carried by individual soldiers.",
+            "Ukraine has \"roughly 3,500 Starshield connections under a U.S. Air Force contract, according to SpaceX\". SpaceX confirmed last week that it capped Starlink-based connections in Ukraine at 80 mph over unauthorised drone use, and said the limit remains in Russian-controlled territory.",
+            "Commander-in-Chief Mykhailo Drapatyi told journalists this month: \"We need two, sometimes three times as many drones per target\" because of the slowdown, though he said the impact is not critical. The report says the situation has given new urgency to European efforts to build a Starlink alternative independent of American financing and oversight.",
+            "The corps' attribution to new Russian electronic warfare systems is its own assessment, and C4ISRNET is the only outlet reporting these specific statements. The report does not say the jamming targets autonomous systems specifically, nor quantify how many drones were lost."
+          ],
+          "topics": ["military", "spacex", "autonomous-weapons", "robotics"],
+          "impact": "harmful",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Health, science & medicine",
+      "items": [
+        {
+          "headline": "Colorado law takes effect requiring a licensed clinician to review AI-assisted denials of health coverage",
+          "sources": [
+            { "name": "Colorado General Assembly", "url": "https://leg.colorado.gov/bills/hb26-1139" }
+          ],
+          "bullets": [
+            "HB26-1139 provides that \"on and after January 1, 2027\", entities using an AI system to conduct utilization review of health-care services — carriers, pharmacy benefit managers, private utilization review organisations, behavioral health administrative services organisations and managed care entities — must ensure the system meets requirements set out in the act.",
+            "Determinations must be \"based on medical or clinical history, the patient's individual clinical circumstances, and other relevant clinical factors\", with \"denial of coverage reviewed by a licensed clinician or physician or other competent regulated professional\". The system must not \"base its determination solely on group data without reference to the individual's data\". A denial based in whole or in part on medical necessity \"shall not be issued solely on the output of an AI system without human review\".",
+            "Entities must disclose to the division of insurance, the department of human services or the department of health care policy and financing which utilization review functions the AI system will be used for, at what points in the process, the process for human oversight of adverse determinations, and the process for maintaining audit information.",
+            "The act permits AI to assist utilization review, including expedited approvals — the human-review requirement bites on denials, not approvals. No enforcement record exists yet, and the statute text is the only source; no reporting on compliance was available inside the window."
+          ],
+          "topics": ["healthcare", "us-state-policy", "regulation"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "California AB 1979 takes effect, barring AI from independently performing clinical functions that require a licence",
+          "sources": [
+            { "name": "Epstein Becker Green", "url": "https://www.ebglaw.com/health-law-advisor/countdown-to-january-1-2027-californias-ab-1979-reemphasizes-the-line-between-clinical-ai-and-the-clinician" }
+          ],
+          "bullets": [
+            "Law firm Epstein Becker Green writes that \"California's AB 1979 takes effect January 1, 2027\", restricting how AI, including clinical decision support systems, can be deployed in clinical settings and extending patient privacy protections to consumer health chatbots.",
+            "Per the firm's summary, health facilities, clinics, physician offices and group practices \"must take reasonable steps to preserve a licensed provider's ability to exercise independent clinical judgment\" where care is informed by AI-powered clinical decision support, and \"may not use or deploy AI to independently perform clinical functions that require a license, or use it to direct unlicensed staff to perform such functions\".",
+            "The law also \"treats a business offering a 'health care chatbot' to consumers as a health care provider for purposes of California's Confidentiality of Medical Information Act\", defining such a chatbot as \"a generative AI system with a natural-language interface that is marketed as supporting health services\". Violations fall to the Medical Board of California and the Osteopathic Medical Board and \"will be investigated as unprofessional conduct, including the unlawful practice of medicine\".",
+            "This summary is a law firm's reading, not the statute: leginfo.legislature.ca.gov refused every request in this session, so the bill text itself was not read. The firm's analysis predates the window; the news today is the law taking effect."
+          ],
+          "topics": ["healthcare", "us-state-policy", "privacy", "regulation"],
+          "impact": "mixed",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Preprint: multimodal ultrasound model reports external AUROC 0.924 for significant liver fibrosis across 921 patients",
+          "sources": [
+            { "name": "medRxiv", "url": "https://api.biorxiv.org/details/medrxiv/10.64898/2026.12.31.26371212" }
+          ],
+          "bullets": [
+            "A team led from the Department of Ultrasound at Huashan Hospital, Fudan University describes SLUMA-CA, a model estimating hepatic steatosis, significant fibrosis (F2 or higher) and metabolic dysfunction-associated steatohepatitis \"directly from multiview grayscale ultrasound and routine clinical variables without text generation\".",
+            "The abstract reports that \"across 921 patients from 17 clinical sources, including two held-out external centers, SLUMA-CA achieved an external area under the receiver operating characteristic curve (AUROC) of 0.924 for significant fibrosis (outperforming APRI and FIB-4), 0.902 for hepatic steatosis (surpassing the hepatic steatosis index and matching ultrasound-derived fat fraction), and 0.834 for MASH\".",
+            "The authors report it \"outperformed five general-purpose and medical multimodal models in external accuracy (81.6%) while running locally in 2.38 seconds per task on a single GPU\" — the point being triage on ordinary B-mode ultrasound rather than specialist elastography.",
+            "Posted to medRxiv on 31 December 2026 and not peer reviewed. The medRxiv web page refused access in this session; the abstract above was read through the medRxiv API record. The five comparison models are not named in the abstract, and no prospective or outcome data is reported."
+          ],
+          "topics": ["healthcare", "drug-discovery", "ai-for-science"],
+          "impact": "beneficial",
+          "flags": ["preprint", "single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Policy, regulation & law",
+      "items": [
+        {
+          "headline": "New York's RAISE Act and Illinois' AI Safety Measures Act take effect, binding developers above $500 million in revenue",
+          "sources": [
+            { "name": "Illinois General Assembly", "url": "https://www.ilga.gov/Legislation/BillStatus/FullText?GAID=18&DocNum=315&DocTypeID=SB&LegID=&SessionID=114&GA=104&DocName=10400SB0315enr" },
+            { "name": "Wiley", "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027" },
+            { "name": "Yahoo News", "url": "https://www.yahoo.com/news/politics/articles/list-major-ai-laws-going-180559132.html" }
+          ],
+          "bullets": [
+            "Illinois SB0315, the Artificial Intelligence Safety Measures Act, states: \"This Act takes effect January 1, 2027.\" Section 18 provides that \"beginning January 1, 2027, no large frontier developer may develop, deploy, or operate a frontier model, in whole or in part in this State, without having a current disclosure statement filed with the Agency and paying the required fee\". A \"large frontier developer\" is one whose group had \"annual gross revenues in excess of $500,000,000 in the preceding calendar year\", and civil penalties, recoverable only by the Attorney General, \"do not exceed $1,000,000 for the first violation\" and \"may not exceed $3,000,000 per violation\" thereafter.",
+            "New York's RAISE Act also takes effect today. Wiley's summary of the final chapter amendment, signed by Governor Kathy Hochul on March 27, 2026, says it requires large frontier developers to establish and publish safety protocols, to report critical safety incidents to a new office within the Department of Financial Services within 72 hours — and within 24 hours to an appropriate law enforcement or public safety agency where an incident \"poses an imminent risk of death or serious physical injury\" — with penalties up to $1 million for a first violation and up to $3 million for subsequent ones, and no private right of action.",
+            "Yahoo News reports that the New York threshold is also \"more than $500 million in annual revenue\" and that \"businesses that only use AI tools built by others carry no new duties\". Reuters, in a story on the same page, reports that frontier developers operating in New York \"are now required to report critical safety incidents to a state agency within 72 hours\".",
+            "The heaviest Illinois duties are not live yet: the statute's published frontier AI framework obligation begins January 1, 2028, and Yahoo reports that the annual independent third-party audits also start in 2028. The Illinois statute's \"catastrophic risk\" threshold is \"the death of, or serious injury to, more than 50 people or more than $1,000,000,000 in damage to, or loss of, property arising from a single incident\". New York's statutory text could not be opened directly in this session; the New York figures come from Wiley's alert and Yahoo News."
+          ],
+          "topics": ["us-state-policy", "regulation", "us-federal-policy", "evals"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Colorado replaces its 2024 AI Act with an automated decision-making law giving consumers a right to human review",
+          "sources": [
+            { "name": "Colorado General Assembly", "url": "https://leg.colorado.gov/bills/sb26-189" },
+            { "name": "Yahoo News", "url": "https://www.yahoo.com/news/politics/articles/list-major-ai-laws-going-180559132.html" }
+          ],
+          "bullets": [
+            "SB 26-189 \"repeals and reenacts\" the provisions of 2024's SB 24-205 with new requirements for automated decision-making technology. Starting January 1, 2027, a developer of an ADMT used to materially influence a consequential decision must give deployers \"technical documentation describing the covered ADMT's intended uses, categories of training data, known limitations, and instructions for appropriate use and human review\". Both sides must retain compliance records for at least 3 years.",
+            "A \"consequential decision\" is one relating to \"an individual's access to, eligibility for, or compensation related to education, employment, housing, financial or lending services, insurance, health-care services, or essential government services and public benefits\". Deployers must give a consumer \"a plain language description of a covered ADMT's role within 30 days after the covered ADMT makes a consequential decision that results in an adverse outcome\", and consumers may request personal data, correction of incorrect data, and \"meaningful human review and reconsideration\".",
+            "Enforcement runs through the Attorney General under the Colorado Consumer Protection Act, with a violation deemed a deceptive trade practice. Yahoo News reports penalties \"of up to $20,000 per offense committed\".",
+            "The act creates no new private right of action, and before bringing any action prior to January 1, 2030 the Attorney General must give 60 days' notice and a chance to cure where a cure is possible. The Attorney General's rules clarifying the post-adverse-outcome disclosure were due by January 1, 2027; whether they have been adopted could not be confirmed in this session."
+          ],
+          "topics": ["us-state-policy", "regulation", "labor", "privacy"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "Colorado and Washington companion-chatbot laws take effect, with age estimation, self-harm protocols and a consumer-protection hook",
+          "sources": [
+            { "name": "Colorado General Assembly", "url": "https://leg.colorado.gov/bills/hb26-1263" },
+            { "name": "Washington State Legislature", "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2225-S.SL.htm" }
+          ],
+          "bullets": [
+            "Colorado HB26-1263 states: \"Effective January 1, 2027, the act creates requirements and prohibitions for a person, partnership, corporation, or entity that develops and makes publicly available a conversational artificial intelligence service or offers a conversational artificial intelligence service to a consumer (operator).\" Operators must \"use commercially reasonable methods or generally accepted methods to estimate the age\" of account holders and other users. Where an operator knows a user is a minor, it is \"prohibited from providing the minor account holder or minor user with points or rewards to encourage engagement\", must take technically feasible measures to prevent explicit sexual conduct, intimate digital depictions or \"statements that simulate emotional dependence\", and must implement a protocol to stop engaging on prompts regarding sexual conduct with a minor.",
+            "Washington's ESHB 2225, Chapter 168, Laws of 2026, carries the header \"EFFECTIVE DATE: January 1, 2027\". Section 3 requires \"a clear and conspicuous disclosure that an AI companion chatbot is artificially generated and not human\" and \"reasonable measures to prohibit and prevent AI companion chatbots from claiming to be human, including when asked\".",
+            "Washington Section 5 bars deploying an AI companion chatbot without \"a protocol for detecting and addressing suicidal ideation or expressions of self-harm by users\", and requires operators to publicly disclose those protocols and \"the number of crisis referral notifications issued to users in the preceding calendar year\". Section 6 makes a violation \"an unfair or deceptive act in trade or commerce\" under Washington's consumer protection act, chapter 19.86 RCW — which opens a private route to damages.",
+            "Neither statute sets a numeric accuracy standard for age estimation, and Washington's annual crisis-referral disclosure will not produce its first figures until 2028. No enforcement action exists under either law, and no reporting on operator compliance was available inside the window."
+          ],
+          "topics": ["us-state-policy", "child-safety", "regulation", "incidents"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "beneficial",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "California AI rules take effect on chatbot disclosure with a 15-minute route to a human, workplace neural data and AI layoff notices",
+          "sources": [
+            { "name": "KCRA", "url": "https://www.kcra.com/article/new-california-laws-2027-january-1/74654913" },
+            { "name": "Yahoo News", "url": "https://www.yahoo.com/news/politics/articles/list-major-ai-laws-going-180559132.html" }
+          ],
+          "bullets": [
+            "KCRA reports that AB 1609 \"requires large private businesses to disclose when a consumer is interacting with a customer service chatbot if a reasonable person would mistake it for a human\", prohibits presenting chatbots as humans, and \"requires the business to allow customers to speak to a real person within 15 minutes or to schedule an appointment\". Yahoo News says the duty falls on companies earning more than $500 million a year, as a good-faith effort during business hours, with a callback booked within one business day as the alternative.",
+            "AB 1883 \"prohibits public and private employers from using AI surveillance tools in the workplace to collect neural data or recognize an individual's emotional state\", with violations fined \"up to $500 per violation\", per KCRA.",
+            "SB 951 revises California's Worker Adjustment and Retraining Act, \"requiring employers to publicize if workers were laid off and replaced by AI or other automated technology\"; Yahoo reports the notice must be labelled \"a technology displacement\" and list the job functions being automated. KCRA says the Employment Development Department must report to the Legislature before Jan. 1, 2028 on AI's effects on business hiring practices.",
+            "The California bill texts could not be read directly: leginfo.legislature.ca.gov refused every request in this session, so these provisions come from KCRA's and Yahoo's summaries. KCRA places SB 947, the \"No Robo Bosses Act\", among laws taking effect July 1, 2027 rather than today, and several law-firm trackers disagree; the date is unsettled on the sources read here."
+          ],
+          "topics": ["us-state-policy", "labor", "privacy", "regulation"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "DNI says White House Accord signatories hired outside safety auditors by the 31 December deadline",
+          "sources": [
+            { "name": "Semafor", "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord" }
+          ],
+          "bullets": [
+            "Director of National Intelligence Jay Clayton told Semafor on Thursday that \"OpenAI, Anthropic, Meta, and other major tech companies have tapped independent firms to monitor their AI safety\" under the non-binding White House Accord on Super Intelligence. Semafor reports the firms \"have also designated internal assurance teams and created independent board-level committees to monitor internal controls, complying with a Dec. 31 deadline\".",
+            "Semafor lists Google, SpaceX, Nvidia and \"more recently, Amazon and Microsoft\" as also having signed the accord. Clayton said: \"Signatories have made important strides towards the President's vision of ensuring that the American public has access to not just the very best, but also the very safest SI models in the world.\"",
+            "Semafor frames the deadline as evidence for the administration's position that AI companies can police themselves rather than be bound by statute — at the same moment New York and Illinois started enforcing binding frontier-developer duties.",
+            "The accord is non-binding and no auditor has been named. Semafor notes the companies \"will now have to define exactly what makes a 'safe' model\", and that external AI auditing \"has sometimes been criticized for being industry-funded or unable to fully scrutinize AI model behavior\". This is a single outlet's exclusive; no company has published its own confirmation."
+          ],
+          "topics": ["us-federal-policy", "alignment", "evals", "openai"],
+          "storylines": ["regulating-frontier-ai-us"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Compute, chips & infrastructure",
+      "items": [
+        {
+          "headline": "Xcel Energy files a 20-year power deal for an unnamed hyperscaler backed by about 4,400 MW and $8 billion of new generation",
+          "sources": [
+            { "name": "SEC", "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm" },
+            { "name": "Data Center Dynamics", "url": "https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/" }
+          ],
+          "bullets": [
+            "Xcel Energy's Form 8-K, filed 31 December, states: \"In December 2026, Xcel Energy, Inc. … entered into a 20-year electric service agreement with a hyperscaler for a data center supported by approximately 4,400 MW (3,000 MW company-owned and 1,400 MW from power purchase agreements) of new generation resources with an incremental capital investment of approximately $8 billion.\"",
+            "The filing says \"the site customer will be responsible for the incremental costs associated with serving its new load for the duration of the agreement with relevant credit protections, consistent with applicable regulatory requirements\" — the structure utilities have adopted to keep data-centre build costs off other ratepayers.",
+            "\"The regulatory filings seeking approval of the Electric Service Agreement and associated generation resources are expected in 2027,\" the 8-K says, so the deal is not yet approved.",
+            "The filing does not name the customer, the state, the site, or what the 3,000 MW of company-owned generation will burn. Data Center Dynamics confirms the counterparty is unnamed and the 3,000 MW / 1,400 MW split."
+          ],
+          "topics": ["datacenters", "energy", "compute"],
+          "storylines": ["compute-money"],
+          "impact": "neutral",
+          "flags": []
+        },
+        {
+          "headline": "FCC approves Starcloud's constellation of 88,000 orbital data centre satellites, the second such authorisation",
+          "sources": [
+            { "name": "SpaceNews", "url": "https://spacenews.com/fcc-approves-starclouds-orbital-data-center-constellation/" }
+          ],
+          "bullets": [
+            "SpaceNews reports: \"The Federal Communications Commission has approved a proposed constellation of 88,000 orbital data center satellites by startup Starcloud, the second such constellation the FCC has authorized.\"",
+            "The approval follows a year in which terrestrial AI data centres have run into power and interconnection limits; orbital compute is being pitched as a way around grid constraints, though no such facility is operating at scale.",
+            "Only the opening paragraph of the SpaceNews article is readable without an account, so the FCC document number, the conditions attached to the grant, the deployment milestones and Starcloud's own statements could not be read in this session. No launch schedule or capacity figure is confirmed here."
+          ],
+          "topics": ["datacenters", "compute", "us-federal-policy"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        }
+      ]
+    },
+    {
+      "name": "Deployment & impact",
+      "items": [
+        {
+          "headline": "FAA secures a cashless warrant for up to a 10% stake in AI air-traffic contractor Air Space Intelligence",
+          "sources": [
+            { "name": "The Hill", "url": "https://thehill.com/policy/transportation/6311124-faa-signs-ai-startup-deal/" }
+          ],
+          "bullets": [
+            "The Hill reports the Federal Aviation Administration announced on Thursday that it has signed a deal with Air Space Intelligence, \"the startup behind the agency's AI-powered air traffic management tool\", which \"would reportedly pave the way for the government to own a stake in the firm\". An FAA spokesperson told Politico the warrant allows the US government to acquire up to a 10 percent stake.",
+            "The warrant was secured \"through a cashless agreement\", which the FAA release says gives American taxpayers an opportunity \"to benefit from the investment the agency is making in this new technology\".",
+            "Per the FAA release as quoted by The Hill, if the agency exercises the warrant, \"all proceeds would go to the U.S. Treasury or, with congressional approval, could be reinvested in the National Airspace System\" — an unusual arrangement in which a safety regulator takes equity exposure to a vendor it also oversees.",
+            "The Hill's account rests on the FAA release and a statement to Politico; the FAA release itself was not opened in this session, no strike price or exercise conditions are reported, and the FAA has not said whether or when it would exercise the warrant."
+          ],
+          "topics": ["us-federal-policy", "deployment", "funding", "agents"],
+          "impact": "neutral",
+          "flags": ["single-source"]
+        },
+        {
+          "headline": "Tesla shows Optimus Gen 3 playing soccer and says the robots ran on onboard cameras and compute with no teleoperation",
+          "sources": [
+            { "name": "Forbes", "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/" }
+          ],
+          "bullets": [
+            "Forbes reports Tesla revealed Optimus Gen 3 in a video showing two humanoid robots playing soccer on an outdoor turf field, plus units carrying a sofa, organising groceries, turning a large bolt and walking down an office hallway. Tesla's posted claim: \"Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself.\"",
+            "Forbes says Tesla \"has started early production in Fremont, California, but expects deliveries outside the company to begin around the end of 2027\".",
+            "The autonomy claim is Tesla's and unverified by any third party; Forbes notes \"Tesla has a history of teleoperating robots at events\", citing employees overseeing Optimus interactions with guests at the October 2024 \"We, Robot\" event.",
+            "This is a company video, not a measured demonstration: no success rates, no task durations and no failure counts are published. Forbes notes that in the footage \"a robot misses a dropped red ball on the first try before successfully retrieving it\"."
+          ],
+          "topics": ["robotics", "deployment", "labor"],
+          "impact": "neutral",
+          "flags": ["company-claim", "single-source"]
+        }
+      ]
+    }
+  ]
+}
